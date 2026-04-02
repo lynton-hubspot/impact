@@ -1,0 +1,36 @@
+<!--
+  templateType: section
+  label: Image Link Gallery
+  description: "Full width section with left hand heading and large gallery with linked images."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/image-link-gallery.png
+-->
+
+{% dnd_section
+  full_width=true,
+  padding={'top': 140, 'bottom': 140},
+  background_image={
+    'backgroundPosition': 'BOTTOM_CENTER',
+    'backgroundSize': 'cover',
+    'imageUrl': get_asset_url('../../assets/images/impact-home-slider-bg.svg')
+  }
+%}
+  {% dnd_module path="../modules/Image Gallery",
+    heading={
+      "cta": [
+        {
+          "color": "tertiary",
+          "text": "Learn More"
+        }
+      ]
+    },
+    styles={
+      "module": {
+        "dark_mode": true
+      },
+      "heading": {
+        "eyebrow_color": "--accent"
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

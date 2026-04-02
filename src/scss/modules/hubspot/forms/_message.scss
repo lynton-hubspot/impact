@@ -1,0 +1,19 @@
+.theme-form {
+  &--message {
+    &-center {
+      .submitted-message {
+        text-align: center;
+      }
+    }
+
+    &-right {
+      .submitted-message {
+        text-align: right;
+      }
+    }
+  }
+}
+
+.submitted-message {
+  color: var(--base-color);
+}

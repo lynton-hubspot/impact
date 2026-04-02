@@ -1,0 +1,30 @@
+<!--
+  templateType: section
+  label: Subscription Banner
+  description: "Banner with form to subscribe to a blog, newsletter, etc."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/subscription-banner.png
+-->
+
+{% dnd_section
+  max_width=620,
+  padding={'top': 80, 'bottom': 100},
+  background_image={
+    'backgroundPosition': 'BOTTOM_CENTER',
+    'backgroundSize': 'cover',
+    'imageUrl': get_asset_url('../../assets/images/paper-texture-bg.png')
+  }
+%}
+  {% dnd_module path="../modules/Theme Form"
+    heading={
+      "heading": "Don't Miss Another Cause",
+      "heading_level": "h2",
+      "subheading": "Join Our Newsletter To Stay In The Know"
+    },
+    styles={
+      "boxin": false,
+      "field_radius": theme.global.buttons.corners,
+      "label_position": "inset"
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

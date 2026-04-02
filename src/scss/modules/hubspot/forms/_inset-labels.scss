@@ -1,0 +1,112 @@
+.theme-form--label-inset {
+  .hs-form-field + .hs-form-field {
+    margin-top: 1.75rem;
+  }
+
+  [class*=form-columns] + [class*=form-columns] {
+    margin-top: 1.75rem !important;
+
+    .hs-form-field {
+      margin-top: 0;
+    }
+  }
+
+  .hs-fieldtype-text,
+  .hs-fieldtype-textarea {
+    display: flex;
+    flex-direction: column;
+
+    > label {
+      position: absolute;
+      top: 0.35em;
+      left: 1em;
+      padding: 0.7em;
+      transition: 0.2s;
+      cursor: text;
+      pointer-events: none;
+      white-space: nowrap;
+      width: 100%;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      line-height: 1;
+      color: var(--placeholders-color);
+
+    }
+
+    &.hs-input-focused {
+      > label {
+        padding: 0;
+        font-size: .75em;
+        margin-top: 0;
+        top: -1.5em;
+        color: var(--labels-color);
+      }
+    }
+
+    .hs-field-desc {
+      order: 1;
+      margin-top: 0.25rem;
+      text-align: right;
+    }
+
+    legend {
+      margin-bottom: 0;
+    }
+
+    .hs-richtext {
+      padding-bottom: 1rem;
+    }
+
+    ::placeholder {
+      opacity: 0;
+    }
+
+    .hs-fieldtype-checkbox,
+    .hs-fieldtype-file,
+    .hs-fieldtype-radio,
+    .hs-fieldtype-select {
+      > label {
+        position: static;
+        font-size: 1rem;
+        white-space: normal;
+        padding: 0;
+        line-height: inherit;
+      }
+    }
+
+    + .hs-form-field {
+      margin-top: 1.75rem;
+    }
+  }
+
+  .text--center {
+    .hs-fieldtype-text,
+    .hs-fieldtype-textarea {
+      display: flex;
+      flex-direction: column;
+
+      > label {
+        left: 0;
+      }
+    }
+  }
+
+  .text--right {
+    .hs-fieldtype-text,
+    .hs-fieldtype-textarea {
+      display: flex;
+      flex-direction: column;
+
+      > label {
+        left: 0;
+        right: 1em;
+      }
+    }
+  }
+
+  .hs-fieldtype-select {
+    > label {
+      display: none;
+    }
+  }
+}

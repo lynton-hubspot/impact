@@ -1,0 +1,29 @@
+.resource-listing {
+  position: relative;
+
+  .skip-link {
+    top: -1.5em;
+    left: 0;
+  }
+
+  .thumbnail-link {
+    &__image {
+      border-radius: var(--custom-radius, var(--boxin-radius));
+      aspect-ratio: var(--aspect-ratio, 3.25/2);
+    }
+
+    &__category {
+      margin-bottom: 0;
+    }
+
+    &__title {
+      margin-top: 5px;
+    }
+  }
+
+  &__heading {
+    padding-bottom: 1.5rem;
+    margin-bottom: 3rem;
+    border-bottom: var(--borders);
+  }
+}

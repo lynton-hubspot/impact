@@ -1,0 +1,3790 @@
+[
+  {
+    "label": "Global Settings",
+    "name": "global",
+    "type": "group",
+    "children": [
+      {
+        "label": "Maximum content width",
+        "name": "max_width",
+        "help_text": "This sets the default width of your content. You will still be able to change content width of sections within their Styles tab's alignment and spacing settings.",
+        "type": "number",
+        "display": "text",
+        "suffix": "px",
+        "max": 2500,
+        "min": 800,
+        "default": 1360
+      },
+      {
+        "label": "Colors",
+        "name": "colors",
+        "type": "group",
+        "children": [
+          {
+            "label": "Primary Accent",
+            "name": "accent",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "alternate_names": ["primary_color"],
+            "default": {
+              "color": "#1595AA"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[0]"
+              }
+            }
+          },
+          {
+            "label": "Primary Accent Hover",
+            "name": "accent_hover",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "alternate_names": ["secondary_color"],
+            "default": {
+              "color": "#369CAC"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[1]"
+              }
+            }
+          },
+          {
+            "label": "Secondary Accent",
+            "name": "secondary_accent",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "help_text": "Background color for primary style buttons.",
+            "default": {
+              "color": "#FFBB34"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[2]"
+              }
+            }
+          },
+          {
+            "label": "Secondary Accent Hover",
+            "name": "secondary_accent_hover",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#FFAA00"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[3]"
+              }
+            }
+          },
+          {
+            "label": "Tertiary Accent",
+            "name": "tertiary_accent",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "help_text": "Used for progress in progress bars.",
+            "default": {
+              "color": "#6782DE"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[4]"
+              }
+            }
+          },
+          {
+            "label": "Light Background",
+            "name": "background_light",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#F6F4EF"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[5]"
+              }
+            }
+          },
+          {
+            "label": "Dark Background",
+            "name": "background_dark",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#171616"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[6]"
+              }
+            }
+          },
+          {
+            "label": "Text",
+            "name": "text",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#000000"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[6]"
+              }
+            }
+          },
+          {
+            "label": "Text Alternative",
+            "name": "alternative_text",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "help_text": "Used for headers and other important text.",
+            "default": {
+              "color": "#271641"
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "brand_settings.colors[7]"
+              }
+            }
+          },
+          {
+            "label": "Errors",
+            "name": "errors",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ff0000"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Fonts",
+        "name": "fonts",
+        "type": "group",
+        "children": [
+          {
+            "label": "Primary Font",
+            "name": "primary_font",
+            "type": "font",
+            "visibility": {
+              "hidden_subfields": {
+                "size": true,
+                "styles": true
+              }
+            },
+            "load_external_fonts": true,
+            "alternate_names": ["body_font"],
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            },
+            "default": {
+              "fallback": "serif",
+              "font": "Sora",
+              "font_set": "GOOGLE",
+              "variant": "400"
+            }
+          },
+          {
+            "label": "Secondary Font",
+            "name": "secondary_font",
+            "type": "font",
+            "visibility": {
+              "hidden_subfields": {
+                "size": true,
+                "styles": true
+              }
+            },
+            "load_external_fonts": true,
+            "alternate_names": ["heading_font"],
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.alternative_text.color"
+              }
+            },
+            "default": {
+              "fallback": "serif",
+              "font": "Vollkorn",
+              "font_set": "GOOGLE",
+              "variant": "800"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Buttons",
+        "name": "buttons",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "name": "uppercase",
+            "type": "boolean",
+            "help_text": "All characters in the button will be changed to uppercase.",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "load_external_fonts": true,
+            "inherited_value": {
+              "property_value_paths": {
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set"
+              }
+            },
+            "visibility": {
+              "hidden_subfields": {
+                "color": true,
+                "styles": true
+              }
+            },
+            "default": {
+              "size": 20,
+              "size_unit": "px",
+              "variant": "800"
+            }
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font size",
+            "required" : false,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "suffix": "px",
+            "type" : "number",
+            "min" : 12,
+            "max" : 100,
+            "inline_help_text": "",
+            "help_text": "",
+            "default": 18
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.1,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.16
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0.02
+          },
+          {
+            "label": "Border Radius",
+            "name": "corners",
+            "type": "number",
+            "display_width": "half_width",
+            "required": false,
+            "suffix": "px",
+            "min": 0,
+            "max": 50,
+            "default": 30
+          },
+          {
+            "label": "Border Width",
+            "name": "border_width",
+            "type": "number",
+            "display_width": "half_width",
+            "required": false,
+            "suffix": "px",
+            "min": 0,
+            "max": 10,
+            "default": 2
+          },
+          {
+            "label": "Horizontal Padding",
+            "name": "horizontal_padding",
+            "type": "number",
+            "display": "text",
+            "suffix": "px",
+            "max": 100,
+            "min": 0,
+            "default": 32
+          },
+          {
+            "label": "Vertical Padding",
+            "name": "vertical_padding",
+            "type": "number",
+            "display": "text",
+            "suffix": "px",
+            "max": 100,
+            "min": 0,
+            "default": 15
+          }
+        ]
+      },
+      {
+        "name": "borders",
+        "label": "Borders",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "style",
+            "label": "",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "border",
+            "allow_custom_border_sides": false,
+            "default": {
+              "top": {
+                "width": { "value": 1, "units": "px" },
+                "opacity": 100,
+                "style": "solid",
+                "color": "#C2D2D5"
+              },
+              "right": {
+                "width": { "value": 1, "units": "px" },
+                "opacity": 100,
+                "style": "solid",
+                "color": "#C2D2D5"
+              },
+              "bottom": {
+                "width": { "value": 1, "units": "px" },
+                "opacity": 100,
+                "style": "solid",
+                "color": "#C2D2D5"
+              },
+              "left": {
+                "width": { "value": 1, "units": "px" },
+                "opacity": 100,
+                "style": "solid",
+                "color": "#C2D2D5"
+              }
+            }
+          },
+          {
+            "label": "Radius",
+            "name": "radius",
+            "type": "number",
+            "display": "text",
+            "suffix": "px",
+            "max": 100,
+            "min": 0,
+            "default": 20
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "<br>Default settings for borders, horizontal rules, and other design-centric lines.",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "box_shadow",
+        "label": "Box Shadows",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "label": "Color",
+            "name": "color",
+            "type": "color",
+            "default": {
+              "color": "#000000",
+              "opacity": 10
+            }
+          },
+          {
+            "label": "Offset X",
+            "name": "offset_x",
+            "type": "number",
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "px",
+            "max": 100,
+            "min": 0,
+            "default": 0
+          },
+          {
+            "label": "Offset Y",
+            "name": "offset_y",
+            "type": "number",
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "px",
+            "max": 100,
+            "min": 0,
+            "default": 10
+          },
+          {
+            "label": "Blur Radius",
+            "name": "blur_radius",
+            "type": "number",
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "px",
+            "max": 100,
+            "min": 0,
+            "default": 10
+          },
+          {
+            "label": "Spread Radius",
+            "name": "spread_radius",
+            "type": "number",
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "px",
+            "max": 100,
+            "min": 0,
+            "default": 0
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "<br>Default settings for any box-shadows in the theme. Leave \"Color\" empty to remove all box shadows.",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  },
+  {
+    "label": "Website Header",
+    "name": "header",
+    "type": "group",
+    "children": [
+      {
+        "id": "sticky",
+        "name": "sticky",
+        "label": "Sticky Header",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+      },
+      {
+        "name" : "height",
+        "label" : "Height",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "suffix": "px",
+        "min" : null,
+        "max" : null,
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : 80
+      },
+      {
+        "name" : "sticky_height",
+        "label" : "Sticky Height",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "suffix": "px",
+        "min" : null,
+        "max" : null,
+        "inline_help_text": "",
+        "help_text": "The height the header changes to when scrolling down the page.",
+        "default" : 80,
+        "visibility": {
+          "controlling_field": "sticky",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        }
+      },
+      {
+        "label": "Menu Links",
+        "name": "menu_links",
+        "type": "group",
+        "children": [
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set"
+              }
+            },
+            "default": {
+              "size": 18,
+              "size_unit": "px",
+              "variant": "800",
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": 2
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0.02
+          },
+          {
+            "label": "Force Uppercase",
+            "name": "uppercase",
+            "help_text": "All characters in the link will be changed to uppercase.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Hover Color",
+            "name": "hover_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Child Menu Links",
+        "name": "child_menu_links",
+        "type": "group",
+        "children": [
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "load_external_fonts": true,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set",
+                "variant": "theme.global.fonts.primary_font.variant"
+              }
+            },
+            "default": {
+              "size": 16,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": 2
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "label": "Force Uppercase",
+            "name": "uppercase",
+            "help_text": "All characters in the link will be changed to uppercase.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Hover Color",
+            "name": "hover_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            }
+          },
+          {
+            "label": "Dropdown Background Color",
+            "name": "background_color",
+            "type": "color",
+            "default": {
+              "color": "#ffffff",
+              "opacity": 100
+            }
+          }
+        ]
+      },
+      {
+        "label": "Search",
+        "name": "search",
+        "type": "group",
+        "children": [
+          {
+            "label": "Search Field Background Color",
+            "name": "background_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.background_light.color"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "footer",
+    "label": "Website Footer",
+    "children": [
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "load_external_fonts": true,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set",
+                "variant": "theme.global.fonts.primary_font.variant"
+              }
+            },
+            "default": {
+              "size": 14
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.1,
+            "max": 3,
+            "step": 0.01,
+            "default": 2.14
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "label": "Link Color",
+            "name": "link_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            }
+          },
+          {
+            "label": "Link Hover Color",
+            "name": "link_hover_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "label": "Menu Links",
+        "name": "menu_links",
+        "type": "group",
+        "children": [
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set"
+              }
+            },
+            "default": {
+              "size": 18,
+              "size_unit": "px",
+              "variant": "800"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": 2
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Force Uppercase",
+            "name": "uppercase",
+            "help_text": "All characters in the link will be changed to uppercase.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Hover Color",
+            "name": "hover_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Child Menu Links",
+        "name": "child_menu_links",
+        "type": "group",
+        "children": [
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "load_external_fonts": true,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "size": "theme.typography.body_text.text_font.size",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set"
+              }
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.85
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "label": "Force Uppercase",
+            "name": "uppercase",
+            "help_text": "All characters in the link will be changed to uppercase.",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Hover Color",
+            "name": "hover_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Typography",
+    "name": "typography",
+    "type": "group",
+    "children": [
+      {
+        "label": "Body Text",
+        "name": "body_text",
+        "type": "group",
+        "children": [
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set",
+                "variant": "theme.global.fonts.primary_font.variant"
+              }
+            },
+            "default": {
+              "size": 18,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.25,
+            "max": 3,
+            "step": 0.01,
+            "default": 2
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 16
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Heading One (H1)",
+        "name": "heading_one",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in H1s will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.secondary_font.color",
+                "fallback": "theme.global.fonts.secondary_font.fallback",
+                "font": "theme.global.fonts.secondary_font.font",
+                "font_set": "theme.global.fonts.secondary_font.font_set",
+                "variant": "theme.global.fonts.secondary_font.variant"
+              }
+            },
+            "default": {
+              "size": 72,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.14
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 52
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Heading Two (H2)",
+        "name": "heading_two",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in H2s will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.secondary_font.color",
+                "fallback": "theme.global.fonts.secondary_font.fallback",
+                "font": "theme.global.fonts.secondary_font.font",
+                "font_set": "theme.global.fonts.secondary_font.font_set",
+                "variant": "theme.global.fonts.secondary_font.variant"
+              }
+            },
+            "default": {
+              "size": 50,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.2
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 45
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Heading Three (H3)",
+        "name": "heading_three",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in H3s will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set"
+              }
+            },
+            "default": {
+              "size": 40,
+              "size_unit": "px",
+              "variant": "800"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.25,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.42
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 35
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Heading Four (H4)",
+        "name": "heading_four",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in H4s will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.secondary_font.color",
+                "fallback": "theme.global.fonts.secondary_font.fallback",
+                "font": "theme.global.fonts.secondary_font.font",
+                "font_set": "theme.global.fonts.secondary_font.font_set",
+                "variant": "theme.global.fonts.secondary_font.variant"
+              }
+            },
+            "default": {
+              "size": 32,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.25,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.31
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 28
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Heading Five (H5)",
+        "name": "heading_five",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in H5s will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.secondary_font.color",
+                "fallback": "theme.global.fonts.secondary_font.fallback",
+                "font": "theme.global.fonts.secondary_font.font",
+                "font_set": "theme.global.fonts.secondary_font.font_set",
+                "variant": "theme.global.fonts.secondary_font.variant"
+              }
+            },
+            "default": {
+              "size": 26,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.25,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.42
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 21
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Heading Six (H6)",
+        "name": "heading_six",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in H6s will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set",
+                "variant": "theme.global.fonts.secondary_font.variant"
+              }
+            },
+            "default": {
+              "size": 20,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.25,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.42
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 18
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Blockquote",
+        "name": "blockquote",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in blockquotes will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.secondary_font.color",
+                "fallback": "theme.global.fonts.secondary_font.fallback",
+                "font": "theme.global.fonts.secondary_font.font",
+                "font_set": "theme.global.fonts.secondary_font.font_set",
+                "variant": "theme.global.fonts.secondary_font.variant"
+              }
+            },
+            "default": {
+              "size": 32,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.25,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.4
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 24
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Eyebrow",
+        "name": "eyebrow",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in eyebrows will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.alternative_text.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set",
+                "variant": "theme.global.fonts.primary_font.variant"
+              }
+            },
+            "default": {
+              "size": 20,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.25,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.5
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0.25
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 16
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Subheadline",
+        "name": "subheadline",
+        "type": "group",
+        "children": [
+          {
+            "label": "Force Uppercase",
+            "help_text": "All characters in subheadlines will be changed to uppercase.",
+            "name": "uppercase",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "label": "Font",
+            "name": "text_font",
+            "type": "font",
+            "required": true,
+            "load_external_fonts": true,
+            "visibility": {
+              "hidden_subfields": {
+                "styles": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set",
+                "variant": "theme.global.fonts.primary_font.variant"
+              }
+            },
+            "default": {
+              "size": 26,
+              "size_unit": "px"
+            }
+          },
+          {
+            "label": "Line Height",
+            "name": "line_height",
+            "type": "number",
+            "required": true,
+            "display": "text",
+            "display_width": "half_width",
+            "min": 1.25,
+            "max": 3,
+            "step": 0.01,
+            "default": 1.7
+          },
+          {
+            "label": "Letter Spacing",
+            "name": "letter_spacing",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "display_width": "half_width",
+            "suffix": "em",
+            "min": -5,
+            "max": 5,
+            "step": 0.01,
+            "default": 0
+          },
+          {
+            "name" : "mobile",
+            "label" : "Mobile Font Size",
+            "type" : "number",
+            "required" : true,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "min" : 12,
+            "max" : 100,
+            "default" : 21
+          },
+          {
+            "label": "Mobile Line Height",
+            "name": "mobile_line_height",
+            "type": "number",
+            "required": false,
+            "display": "text",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "default": null
+          },
+          {
+            "label": "Dark Mode Color",
+            "name": "dark_mode",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Links",
+        "name": "links",
+        "type": "group",
+        "children": [
+          {
+            "label": "Color",
+            "name": "link_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            }
+          },
+          {
+            "label": "Hover Color",
+            "name": "link_hover_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            }
+          },
+          {
+            "label": "Dark Mode Link Color",
+            "name": "dark_mode_link",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "Dark Mode Link Hover Color",
+            "name": "dark_mode_link_hover",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Buttons",
+    "name": "buttons",
+    "type": "group",
+    "children": [
+      {
+        "label": "Primary",
+        "name": "primary_colors",
+        "type": "group",
+        "children": [
+          {
+            "type": "color",
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            }
+          },
+          {
+            "type": "color",
+            "name": "text_hover",
+            "label": "Text Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            }
+          },
+          {
+            "type": "color",
+            "name": "background",
+            "label": "Background",
+            "required": false,
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.secondary_accent.color"
+              }
+            },
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "type": "color",
+            "name": "background_hover",
+            "label": "Background Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.secondary_accent_hover.color"
+              }
+            },
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "type": "color",
+            "name": "border",
+            "label": "Border",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.buttons.primary_colors.background.color"
+              }
+            },
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "type": "color",
+            "name": "border_hover",
+            "label": "Border Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.buttons.primary_colors.background_hover.color"
+              }
+            },
+            "default": {
+              "opacity": 100
+            }
+          }
+        ]
+      },
+      {
+        "label": "Secondary",
+        "name": "secondary_colors",
+        "type": "group",
+        "children": [
+          {
+            "type": "color",
+            "name": "text",
+            "label": "Text",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.global.colors.accent"
+            }
+          },
+          {
+            "type": "color",
+            "name": "text_hover",
+            "label": "Text Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "type": "color",
+            "name": "background",
+            "label": "Background",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": null
+            }
+          },
+          {
+            "type": "color",
+            "name": "background_hover",
+            "label": "Background Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent_hover.color"
+              }
+            },
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "type": "color",
+            "name": "border",
+            "label": "Border",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            }
+          },
+          {
+            "type": "color",
+            "name": "border_hover",
+            "label": "Border Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent_hover.color"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Tertiary",
+        "name": "tertiary_colors",
+        "type": "group",
+        "children": [
+          {
+            "type": "color",
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "type": "color",
+            "name": "text_hover",
+            "label": "Text Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "type": "color",
+            "name": "background",
+            "label": "Background",
+            "required": false,
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": null
+            }
+          },
+          {
+            "type": "color",
+            "name": "background_hover",
+            "label": "Background Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.global.colors.accent_hover"
+            }
+          },
+          {
+            "type": "color",
+            "name": "border",
+            "label": "Border",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            }
+          },
+          {
+            "type": "color",
+            "name": "border_hover",
+            "label": "Border Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent_hover.color"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Link",
+        "name": "link_button",
+        "inline_help_text": "<br>A plain link button.",
+        "type": "group",
+        "children": [
+          {
+            "type": "color",
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            }
+          },
+          {
+            "type": "color",
+            "name": "text_hover",
+            "label": "Text Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent_hover.color"
+              }
+            }
+          },
+          {
+            "type": "color",
+            "name": "dark_text",
+            "label": "Text (Dark Mode)",
+            "required": false,
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "type": "color",
+            "name": "dark_text_hover",
+            "label": "Text Hover (Dark Mode)",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Form",
+        "name": "form",
+        "inline_help_text": "<br>Sets the colors for form buttons.",
+        "type": "group",
+        "children": [
+          {
+            "type": "color",
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.primary_colors.text"
+            }
+          },
+          {
+            "type": "color",
+            "name": "text_hover",
+            "label": "Text Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.primary_colors.text_hover"
+            }
+          },
+          {
+            "type": "color",
+            "name": "background",
+            "label": "Background",
+            "required": false,
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.primary_colors.background"
+            }
+          },
+          {
+            "type": "color",
+            "name": "background_hover",
+            "label": "Background Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.primary_colors.background_hover"
+            }
+          },
+          {
+            "type": "color",
+            "name": "border",
+            "label": "Border",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.primary_colors.border"
+            }
+          },
+          {
+            "type": "color",
+            "name": "border_hover",
+            "label": "Border Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.primary_colors.border_hover"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Form (Dark Mode)",
+        "name": "form_dark",
+        "inline_help_text": "<br>Sets the colors of form buttons in the Theme Form module when it is set to dark mode",
+        "type": "group",
+        "children": [
+          {
+            "type": "color",
+            "name": "text",
+            "label": "Text",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.tertiary_colors.text"
+            }
+          },
+          {
+            "type": "color",
+            "name": "text_hover",
+            "label": "Text Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.tertiary_colors.text_hover"
+            }
+          },
+          {
+            "type": "color",
+            "name": "background",
+            "label": "Background",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.tertiary_colors.background"
+            }
+          },
+          {
+            "type": "color",
+            "name": "background_hover",
+            "label": "Background Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.tertiary_colors.background_hover"
+            }
+          },
+          {
+            "type": "color",
+            "name": "border",
+            "label": "Border",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.tertiary_colors.border"
+            }
+          },
+          {
+            "type": "color",
+            "name": "border_hover",
+            "label": "Border Hover",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "default_value_path": "theme.buttons.tertiary_colors.border_hover"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Forms",
+    "name": "forms",
+    "type": "group",
+    "children": [
+      {
+        "name": "fields",
+        "label": "Fields",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "label": "Label Text",
+            "name": "label_text",
+            "type": "font",
+            "load_external_fonts": true,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set"
+              }
+            },
+            "default": {
+              "size": 16
+            }
+          },
+          {
+            "label": "Help Text",
+            "name": "help_text",
+            "type": "font",
+            "load_external_fonts": true,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set"
+              }
+            },
+            "default": {
+              "size": 12
+            }
+          },
+          {
+            "label": "Input Text",
+            "name": "input_text",
+            "type": "font",
+            "load_external_fonts": true,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color",
+                "fallback": "theme.global.fonts.primary_font.fallback",
+                "font": "theme.global.fonts.primary_font.font",
+                "font_set": "theme.global.fonts.primary_font.font_set"
+              }
+            },
+            "default": {
+              "size": 15
+            }
+          },
+          {
+            "label": "Input Placeholder Text",
+            "name": "placeholders_text",
+            "type": "font",
+            "load_external_fonts": true,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.forms.fields.input_text.color",
+                "fallback": "theme.forms.fields.input_text.fallback",
+                "font": "theme.forms.fields.input_text.font",
+                "font_set": "theme.forms.fields.input_text.font_set",
+                "size": "theme.forms.fields.input_text.size"
+              }
+            }
+          },
+          {
+            "label": "Background Color",
+            "name": "bg_color",
+            "type": "color",
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "style",
+                "label": "",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "border",
+                "allow_custom_border_sides": false,
+                "inherited_value": {
+                  "default_value_path": "theme.global.borders.style"
+                }
+              },
+              {
+                "name" : "radius",
+                "label" : "Radius",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "type" : "number",
+                "suffic": "px",
+                "min" : null,
+                "max" : null,
+                "inline_help_text": "",
+                "help_text": "",
+                "default": 0
+              },
+              {
+                "label": "Focus Color",
+                "name": "focus_color",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                },
+                "inherited_value": {
+                  "property_value_paths": {
+                    "color": "theme.global.colors.accent.color"
+                  }
+                }
+              },
+              {
+                "label": "Error Color",
+                "name": "error_color",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                },
+                "inherited_value": {
+                  "property_value_paths": {
+                    "color": "theme.global.colors.errors.color"
+                  }
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "input",
+            "label": "Text Input/Dropdown Select",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name" : "height",
+                "label" : "Height",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "type" : "number",
+                "suffix": "px",
+                "min" : 35,
+                "max" : 65,
+                "inline_help_text": "",
+                "help_text": "",
+                "default" : 50
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "multiline",
+            "label": "Multiline Text",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name" : "height",
+                "label" : "Height",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "type" : "number",
+                "suffix": "px",
+                "min" : 35,
+                "max" : null,
+                "inline_help_text": "",
+                "help_text": "",
+                "default" : 120
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "choice",
+            "label": "Checkbox/Radio",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "label": "Label Text",
+                "name": "text",
+                "type": "font",
+                "load_external_fonts": true,
+                "inherited_value": {
+                  "default_value_path": "theme.forms.fields.label_text"
+                }
+              },
+              {
+                "label": "Checked Background Color",
+                "name": "bg_color_checked",
+                "type": "color",
+                "inherited_value": {
+                  "default_value_path": "theme.global.colors.accent"
+                }
+              },
+              {
+                "name" : "height",
+                "label" : "Height",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "type" : "number",
+                "suffix": "px",
+                "min" : 17,
+                "max" : 35,
+                "inline_help_text": "",
+                "help_text": "",
+                "default" : 17
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "errors",
+            "label": "Error Messages",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "label": "Text",
+                "name": "text",
+                "type": "font",
+                "load_external_fonts": true,
+                "inherited_value": {
+                  "property_value_paths": {
+                    "fallback": "theme.global.fonts.primary_font.fallback",
+                    "font": "theme.global.fonts.primary_font.font",
+                    "font_set": "theme.global.fonts.primary_font.font_set"
+                  }
+                },
+                "default": {
+                  "size": 12,
+                  "color": "white"
+                }
+              },
+              {
+                "name": "bg_color",
+                "label": "Background Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "default": {
+                  "color": "#FF0000",
+                  "opacity": 100
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "gdpr",
+            "label": "GDPR",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "label": "Text",
+                "name": "text",
+                "type": "font",
+                "load_external_fonts": true,
+                "inherited_value": {
+                  "property_value_paths": {
+                    "color": "theme.global.fonts.primary_font.color",
+                    "fallback": "theme.global.fonts.primary_font.fallback",
+                    "font": "theme.global.fonts.primary_font.font",
+                    "font_set": "theme.global.fonts.primary_font.font_set"
+                  }
+                },
+                "default": {
+                  "size": 12
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "label": "Boxed In Form",
+        "name": "boxin",
+        "type": "group",
+        "children": [
+          {
+            "name": "dark_mode",
+            "label": "Dark Mode",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "help_text": "Check if background is a dark color.",
+            "default": false
+          },
+          {
+            "label": "Background Color",
+            "name": "bg_color",
+            "type": "color",
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "name": "spacing",
+            "label": "Spacing",
+            "required": false,
+            "locked": false,
+            "type": "spacing",
+            "inline_help_text": "",
+            "help_text": "",
+            "visibility": {
+              "hidden_subfields": {
+                "margin": true
+              }
+            },
+            "default": {
+              "padding": {
+                "top": {
+                  "value": 10,
+                  "units": "%"
+                },
+                "right": {
+                  "value": 10,
+                  "units": "%"
+                },
+                "bottom": {
+                  "value": 10,
+                  "units": "%"
+                },
+                "left": {
+                  "value": 10,
+                  "units": "%"
+                }
+              }
+            }
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "style",
+                "label": "",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "border",
+                "allow_custom_border_sides": false,
+                "inherited_value": {
+                  "default_value_path": "theme.global.borders.style"
+                }
+              },
+              {
+                "label": "Radius",
+                "name": "radius",
+                "type": "number",
+                "inline_help_text": "",
+                "required": false,
+                "suffix": "px",
+                "min": 0,
+                "max": 50,
+                "inherited_value": {
+                  "default_value_path": "theme.global.borders.radius"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "label": "Box Shadow",
+            "name": "box_shadow",
+            "type": "group",
+            "children": [
+              {
+                "label": "Color",
+                "name": "color",
+                "type": "color",
+                "default": {
+                  "color": "#000000",
+                  "opacity": 10
+                }
+              },
+              {
+                "label": "Offset X",
+                "name": "offset_x",
+                "type": "number",
+                "display": "number",
+                "max": 100,
+                "min": 0,
+                "default": 5
+              },
+              {
+                "label": "Offset Y",
+                "name": "offset_y",
+                "type": "number",
+                "display": "number",
+                "max": 100,
+                "min": 0,
+                "default": 10
+              },
+              {
+                "label": "Blur Radius",
+                "name": "blur_radius",
+                "type": "number",
+                "display": "number",
+                "max": 100,
+                "min": 0,
+                "default": 25
+              },
+              {
+                "label": "Spread Radius",
+                "name": "spread_radius",
+                "type": "number",
+                "display": "number",
+                "max": 100,
+                "min": 0,
+                "default": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Dark Mode",
+        "name": "dark_mode",
+        "type": "group",
+        "children": [
+          {
+            "label": "Labels Color",
+            "name": "labels",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "Help Text Color",
+            "name": "help",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "Input Text Color",
+            "name": "input",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.fonts.primary_font.color"
+              }
+            }
+          },
+          {
+            "label": "Placeholder Color",
+            "name": "placeholders",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.forms.fields.input_text.color"
+              }
+            }
+          },
+          {
+            "label": "Radio/Checkbox Color",
+            "name": "choice",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "Errors Color",
+            "name": "errors",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "GDPR Color",
+            "name": "gdpr",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "Field Background Color",
+            "name": "field_background_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "Border Color",
+            "name": "border_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.secondary_accent.color"
+              }
+            }
+          },
+          {
+            "label": "Border Focus Color",
+            "name": "border_focus_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            }
+          },
+          {
+            "label": "Error Background Color",
+            "name": "error_background_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.errors.color"
+              }
+            }
+          },
+          {
+            "label": "Error Text Color",
+            "name": "error_text_color",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "label": "Boxed Form",
+            "name": "boxed",
+            "type": "group",
+            "children": [
+              {
+                "label": "Background Color",
+                "name": "background_color",
+                "type": "color",
+                "inherited_value": {
+                  "property_value_paths": {
+                    "color": "theme.global.colors.text.color"
+                  }
+                }
+              },
+              {
+                "label": "Border Color",
+                "name": "border_color",
+                "type": "color",
+                "inherited_value": {
+                  "property_value_paths": {
+                    "color": "theme.global.colors.background_light.color"
+                  }
+                }
+              },
+              {
+                "label": "Box Shadow Color",
+                "name": "box_shadow_color",
+                "type": "color",
+                "default": {
+                  "color": "#273941",
+                  "opacity": 10
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Lists",
+    "name": "lists",
+    "type": "group",
+    "children": [
+      {
+        "id": "bullet_type",
+        "label" : "Bullet Style",
+        "name" : "bullet_type",
+        "display" : "select",
+        "choices" : [ ["25CF","Disc"],["25CB","Circle"],["25A0","Square"]],
+        "type" : "choice",
+        "default" : "25A0"
+      },
+      {
+        "label": "Vertical Spacing",
+        "name": "vertical_spacing",
+        "help_text": "Sets the spacing between each list item",
+        "type": "number",
+        "display": "text",
+        "suffix": "px",
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "label": "Bullet Color",
+        "name": "bullet_color",
+        "type": "color",
+        "visibility": {
+          "hidden_subfields": {
+            "opacity": true
+          }
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.colors.accent.color"
+          }
+        }
+      },
+      {
+        "label": "Bullet Color (Dark Mode)",
+        "name": "bullet_color_dark",
+        "help_text": "Sets color for bullets in a Theme Rich Text module when it is set to dark mode.",
+        "type": "color",
+        "visibility": {
+          "hidden_subfields": {
+            "opacity": true
+          }
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.colors.accent.color"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "Sliders",
+    "name": "sliders",
+    "type": "group",
+    "children": [
+      {
+        "label": "Arrow Color",
+        "name": "arrow_color",
+        "type": "color",
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.colors.text.color"
+          }
+        },
+        "default": {
+          "opacity": 100
+        }
+      },
+      {
+        "label": "Arrow Color Hover",
+        "name": "arrow_color_hover",
+        "type": "color",
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.colors.text.color"
+          }
+        },
+        "default": {
+          "opacity": 100
+        }
+      },
+      {
+        "label": "Pagination Inactive Color",
+        "name": "pagination_color",
+        "type": "color",
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.borders.style.top.color"
+          }
+        },
+        "default": {
+          "opacity": 100
+        }
+      },
+      {
+        "label": "Pagination Active Color",
+        "name": "pagination_color_active",
+        "type": "color",
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.colors.text.color"
+          }
+        },
+        "default": {
+          "opacity": 100
+        }
+      },
+      {
+        "label": "Dark Mode",
+        "name": "dark_mode",
+        "type": "group",
+        "children": [
+          {
+            "label": "Arrow Color",
+            "name": "arrow_color",
+            "type": "color",
+            "default": {
+              "color": "#ffffff",
+              "opacity": 100
+            }
+          },
+          {
+            "label": "Arrow Color Hover",
+            "name": "arrow_color_hover",
+            "type": "color",
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            },
+            "default": {
+              "color": "#ffffff",
+              "opacity": 100
+            }
+          },
+          {
+            "label": "Pagination Inactive Color",
+            "name": "pagination_color",
+            "type": "color",
+            "default": {
+              "color": "#ffffff",
+              "opacity": 100
+            }
+          },
+          {
+            "label": "Pagination Active Color",
+            "name": "pagination_color_active",
+            "type": "color",
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            },
+            "default": {
+              "opacity": 100
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "icons",
+    "label": "Icons",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "color",
+        "label": "Color",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "color",
+        "visibility": {
+          "hidden_subfields": {
+            "opacity": true
+          }
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.colors.text.color"
+          }
+        }
+      },
+      {
+        "name": "hover_color",
+        "label": "Hover Color",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "color",
+        "visibility": {
+          "hidden_subfields": {
+            "opacity": true
+          }
+        },
+        "inherited_value": {
+          "property_value_paths": {
+            "color": "theme.global.colors.accent.color"
+          }
+        }
+      },
+      {
+        "name": "enclosed",
+        "label": "Enclosed Icon",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name" : "radius",
+            "label" : "Border Radius",
+            "required" : false,
+            "locked" : false,
+            "display" : "text",
+            "suffix": "px",
+            "step" : 1,
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 100
+          },
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            }
+          },
+          {
+            "name": "hover_color",
+            "label": "Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "name": "border",
+            "label": "Border",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "border",
+            "allow_custom_border_sides": false
+          },
+          {
+            "name": "border_hover_color",
+            "label": "Border Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": null
+            }
+          },
+          {
+            "name": "bg_color",
+            "label": "Background Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": null
+            }
+          },
+          {
+            "name": "bg_hover_color",
+            "label": "Background Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.text.color"
+              }
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "Icons enclosed with a background.",
+        "default": {}
+      },
+      {
+        "name": "dark_mode",
+        "label": "Dark Mode",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": "#ffffff"
+            }
+          },
+          {
+            "name": "hover_color",
+            "label": "Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global.colors.accent.color"
+              }
+            }
+          },
+          {
+            "name": "enclosed",
+            "label": "Enclosed Icon",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "color",
+                "label": "Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                },
+                "default": {
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "name": "hover_color",
+                "label": "Hover Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                },
+                "default": {
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "name": "border",
+                "label": "Border",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "border",
+                "allow_custom_border_sides": false
+              },
+              {
+                "name": "border_hover_color",
+                "label": "Border Hover Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                },
+                "default": {
+                  "color": null
+                }
+              },
+              {
+                "name": "bg_color",
+                "label": "Background Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                },
+                "default": {
+                  "color": null
+                }
+              },
+              {
+                "name": "bg_hover_color",
+                "label": "Background Hover Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                },
+                "inherited_value": {
+                  "property_value_paths": {
+                    "color": "theme.global.colors.accent.color"
+                  }
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "Icons enclosed with a background.",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  }
+]

@@ -1,0 +1,873 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "OUR IMPACT IN THE LAST YEAR"
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": true,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "id": "stats",
+    "name": "stats",
+    "label": "Stats",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": "stats.title",
+      "default": 4
+    },
+    "children": [
+      {
+        "id": "stats.icon",
+        "name": "icon",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "stats.icon.type",
+            "name": "type",
+            "label": "Type",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "none",
+                "None"
+              ],
+              [
+                "fontawesome",
+                "FontAwesome"
+              ],
+              [
+                "image",
+                "Image"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "none"
+          },
+          {
+            "id": "icon",
+            "name": "icon",
+            "label": "Icon",
+            "type": "icon",
+            "visibility": {
+              "controlling_field": "stats.icon.type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "fontawesome"
+            },
+            "default": {
+              "name": "laptop",
+              "unicode": "f109",
+              "type": "SOLID"
+            }
+          },
+          {
+
+            "id": "stats.icon.image",
+            "name": "image",
+            "label": "Image",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "responsive": false,
+            "resizable": true,
+            "show_loading" : false,
+            "type": "image",
+            "visibility": {
+              "controlling_field": "stats.icon.type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "image"
+            },
+            "default": {
+              "src": "",
+              "alt": null,
+              "loading": "disabled"
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "stats.counter",
+        "name": "counter",
+        "label": "Counter",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "stats.counter.start_number",
+            "name" : "start_number",
+            "label" : "Start Number",
+            "required" : true,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 0
+          },
+          {
+            "id": "stats.counter.end_number",
+            "name" : "end_number",
+            "label" : "End Number",
+            "required" : true,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 300
+          },
+          {
+            "id": "stats.counter.speed",
+            "name" : "speed",
+            "label" : "Speed",
+            "required" : true,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "suffix": " seconds",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 3
+          },
+          {
+            "id": "stats.counter.thousands",
+            "name": "thousands",
+            "label": "Include Comma Separators",
+            "required": false,
+            "locked": false,
+            "type": "boolean",
+            "inline_help_text": "Adds comma separators for thousands, millions, etc.",
+            "help_text": "",
+            "default": true
+          },
+          {
+            "id": "stats.counter.text_before",
+            "name": "text_before",
+            "label": "Text Before Number",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "ex. $,  £, JP¥",
+            "help_text": "",
+            "default": null
+          },
+          {
+            "id": "stats.counter.text_after",
+            "name": "text_after",
+            "label": "Text After Number",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "ex. %, k",
+            "help_text": "",
+            "default": null
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "stats.title",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Founded in a Basement"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "icon": {
+          "type": "image",
+          "image": {
+            "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg')}}"
+          }
+        },
+        "counter": {
+          "start_number": 2000,
+          "end_number": 2018,
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Your Amazing Stat<br>Goes Here"
+      },
+      {
+        "icon": {
+          "type": "image",
+          "image": {
+            "src": "{{ get_asset_url('../../assets/images/faucet-icon.svg')}}"
+          }
+        },
+        "counter": {
+          "start_number": 0,
+          "end_number": 5,
+          "text_after": "k",
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Your Amazing Stat<br>Goes Here"
+      },
+      {
+        "icon": {
+          "type": "image",
+          "image": {
+            "src": "{{ get_asset_url('../../assets/images/hands-icon.svg')}}"
+          }
+        },
+        "counter": {
+          "start_number": 0,
+          "end_number": 50,
+          "text_after": "+",
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Your Amazing Stat<br>Goes Here"
+      },
+      {
+        "icon": {
+          "type": "image",
+          "image": {
+            "src": "{{ get_asset_url('../../assets/images/gallons-icon.svg')}}"
+          }
+        },
+        "counter": {
+          "start_number": 1,
+          "end_number": 800,
+          "text_after": "k",
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Your Amazing Stat<br>Goes Here"
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "dark_mode",
+            "label": "Dark Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if this module appears against a dark background.",
+            "default": false
+          },
+          {
+            "name": "add_overlap",
+            "label": "Add Overlap",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "overlap",
+                "label": "Overlap",
+                "required": false,
+                "locked": false,
+                "display": "radio",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "below",
+                    "Overlap Section Below"
+                  ],
+                  [
+                    "above",
+                    "Overlap Section Above"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": null
+              },
+              {
+                "name": "overlap_height",
+                "label": "Overlap Height",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "Amount of the element you want to be in the overlap.",
+                "help_text": "",
+                "choices": [
+                  [
+                    "one-fourth",
+                    "One Fourth"
+                  ],
+                  [
+                    "one-third",
+                    "One Third"
+                  ],
+                  [
+                    "half",
+                    "Half"
+                  ],
+                  [
+                    "two-thirds",
+                    "Two Thirds"
+                  ],
+                  [
+                    "three-fourths",
+                    "Three Fourths"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "half"
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "Have this element overlap the section above or below it.",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "background",
+            "label": "Background",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "bg_type",
+                "name": "bg_type",
+                "label": "Background Type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "help_text": "",
+                "choices": [
+                  [
+                    "color",
+                    "Color"
+                  ],
+                  [
+                    "gradient",
+                    "Gradient"
+                  ],
+                  [
+                    "image",
+                    "Image"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": null
+              },
+              {
+                "name": "bg_color",
+                "label": "Background Color",
+                "helptext": "Sets a color behind the content",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "bg_type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "color"
+                },
+                "default": {
+                  "color": "#ffffff",
+                  "opacity": 100
+                }
+              },
+              {
+                "name": "bg_gradient",
+                "label": "Background Gradient",
+                "helptext": "Sets a gradient behind the content",
+                "required": false,
+                "type": "gradient",
+                "visibility": {
+                  "controlling_field": "bg_type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "gradient"
+                },
+                "default": {
+                  "colors": [
+                    {
+                      "color": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      }
+                    },
+                    {
+                      "color": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "side_or_corner": {
+                    "verticalSide": "BOTTOM",
+                    "horizontalSide": null
+                  }
+                }
+              },
+              {
+                "name": "bg_image",
+                "label": "Background Image",
+                "helptext": "Sets an image behind the content",
+                "required": false,
+                "type": "backgroundimage",
+                "visibility": {
+                  "controlling_field": "bg_type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "src": null,
+                  "background_position": "MIDDLE_CENTER",
+                  "background_size": "cover"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "padding",
+            "label": "Padding",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "desktop",
+                "label": "Desktop",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": null,
+                      "units": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "mobile",
+                "label": "Mobile",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": null,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          },
+          {
+            "name": "eyebrow_color",
+            "label": "Eyebrow Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "default",
+                "Default"
+              ],
+              [
+                "--text-color",
+                "Text"
+              ],
+              [
+                "--alt-text",
+                "Text Alternative"
+              ],
+              [
+                "--accent",
+                "Accent"
+              ],
+              [
+                "--secondary-accent",
+                "Secondary Accent"
+              ],
+              [
+                "--tertiary-accent",
+                "Tertiary Accent"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "default"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "styles.counter",
+        "name": "counter",
+        "label": "Counter",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "animation",
+            "label": "Animation",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "none",
+                "None"
+              ],
+              [
+                "in",
+                "Fade In"
+              ],
+              [
+                "up",
+                "Fade In Up"
+              ],
+              [
+                "right",
+                "Fade In Right"
+              ],
+              [
+                "down",
+                "Fade In Down"
+              ],
+              [
+                "left",
+                "Fade In Left"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "in"
+          },
+          {
+            "id": "styles.text.alignment",
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "center"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "id": "styles.icon",
+        "name": "icon",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "id": "styles.icon.height",
+            "name" : "height",
+            "label" : "Max Height",
+            "required" : false,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "suffix": "px",
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : 150
+          },
+          {
+            "id": "styles.icon.color",
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "Only applicable to FontAwesome icons.",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": null
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

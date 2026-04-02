@@ -1,0 +1,71 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/fonts";
+
+.faq-question {
+  $block: &;
+
+  border-bottom: var(--borders);
+
+  &:first-child {
+    border-top: var(--borders);
+  }
+
+  &__question-wrapper {
+    list-style: none;
+
+    &::marker {
+      display: none;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__question {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+    list-style: none;
+    cursor: pointer;
+
+    @include font(h6);
+
+    &::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      display: block;
+      border-bottom: 2px solid var(--h6-color);
+      border-right: 2px solid var(--h6-color);
+      transform: rotate(45deg);
+      margin-left: auto;
+      transition: 0.2s transform;
+      flex-shrink: 0;
+      margin-right: 15px;
+
+      #{$block}[open] & {
+        transform: rotate(-135deg);
+      }
+    }
+
+    &-text {
+      padding-left: 15px;
+      padding-right: 25px;
+    }
+  }
+
+  &__answer {
+    padding-bottom: 20px;
+    padding-left: 15px;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}

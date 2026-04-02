@@ -1,0 +1,43 @@
+<!--
+  templateType: section
+  label: Two Column - Image Right
+  description: "Simple two columns with text on the left and image on the right."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/two-col-image-right.png
+-->
+
+{% dnd_section padding={{ context.padding || "{'top': 60, 'bottom': 60}" }} %}
+  {% dnd_module path="../modules/Two Column - Text and Image"
+    text={
+      "heading":"Impact the World Around You",
+      "cta": [
+        {
+          "color": "primary",
+          "text": "Donate Now",
+          "link": {
+            "url": {
+              "href": "https://www.example.com"
+            }
+          }
+        },
+        {
+          "color": "secondary",
+          "text": "Learn More",
+          "link": {
+            "url": {
+              "href": "https://www.example.com"
+            }
+          }
+        }
+      ]
+    },
+    layout={
+      "placement": "right"
+    },
+    styles={
+      "image": {
+        "animation": "left"
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

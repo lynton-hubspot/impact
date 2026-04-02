@@ -1,0 +1,13 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/feature-items.svg",
+  "label": "Feature Items",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A set of featured items such as benefits, services, etc. Each item can include an icon, text, and CTA."
+}

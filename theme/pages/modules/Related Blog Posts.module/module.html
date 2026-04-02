@@ -1,0 +1,128 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{% set post = module.styles.posts %}
+
+{%- call components.styles([module.styles.heading.bottom_border.css, post.border.style.css, post.border.radius.css, post.bg_color.color, post.box_shadow.color.color]) -%}
+  .related-posts {
+    {{ fields.borders(module.styles.heading.bottom_border, "heading-border", border_sides=["border-bottom"]) }}
+    {{ fields.borders(post.border.style, "post-border") }}
+    {{ fields.variable(post.bg_color.color, fields.field_color(post.bg_color), "post-background") }}
+    {{ fields.variable(post.bg_color.color || post.border.style.css, "2rem", "post-padding") }}
+    {{ fields.box_shadow(post.box_shadow, "post-box-shadow") }}
+    {{ fields.variable(post.image.radius, post.image.radius ~ "px", "custom-radius") }}
+    {{ fields.variable(post.image.aspect_ratio, post.image.aspect_ratio, "aspect-ratio") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "related-posts") %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "related-posts__heading") }}
+
+  {% macro related_post(blog_post) %}
+    <div class="related-blog-item
+                click-control-item
+                image-hover--{{ module.styles.posts.image.hover_animation }}">
+
+      {% if module.layout.show_thumbnail %}
+        <div class="related-blog-item__image">
+          <img src="{{ resize_image_url(blog_post.featured_image || blog_post.image.src, 700) }}" alt="" loading="lazy" class="image-hover--image" />
+        </div>
+      {% endif %}
+
+      {% call modules.theme_text(blog_post, post.text, "related-blog-item__info", custom_text=true, ctas = false) %}
+        {% if module.layout.show_date || module.layout.show_tag %}
+          <p class="eyebrow">
+            {% if module.layout.show_date %}
+              {% if module.layout.date_format %}
+                {{ blog_post.publish_date|datetimeformat(module.layout.date_format) }}
+              {% else %}
+                {{ blog_post.publish_date_localized || blog_post.date }}
+              {% endif %}
+            {% endif %}
+
+            {{ "|" if (module.layout.show_date && module.layout.show_tag) }}
+
+            {% if module.layout.show_tag %}
+              {{ blog_post.tag_list[0].name || blog_post.tag }}
+            {% endif %}
+          </p>
+        {% endif %}
+
+        <h3 class="h6">
+          {% if blog_post.url %}
+            <a href="{{ blog_post.url }}" class="click-control-element">
+              {{ blog_post.name }}
+            </a>
+          {% else %}
+            {{ fields.link_field(blog_post.link, blog_post.title, class = "click-control-element") }}
+          {% endif %}
+        </h3>
+
+        {% if module.layout.show_summary %}
+          <p class="summary">
+            {% set summary = blog_post.summary %}
+
+            {% if !module.manual_entry %}
+              {% if module.layout.summary_type == 'summary' %}
+                {% set summary = blog_post.post_summary %}
+              {% elif module.layout.summary_type == 'body' %}
+                {% set summary = blog_post.post_body %}
+              {% elif module.layout.summary_type == 'meta' %}
+                {% set summary = blog_post.meta_description %}
+              {% endif %}
+            {% endif %}
+
+            {% if module.layout.summary_words > 0 %}
+              {{ summary|striptags|truncate(module.layout.summary_words, True) }}
+            {% else %}
+              {{ summary|striptags }}
+            {% endif %}
+          </p>
+        {% endif %}
+      {% endcall %}
+    </div>
+  {% endmacro %}
+
+  {% if module.posts.blogs|length > 0 %}
+    {% set ids = module.posts.blogs|join(",") %}
+  {% else %}
+    {% set ids = null %}
+  {% endif %}
+
+  {% if module.posts.start_date %}
+    {% set start_date = datetimeformat(module.posts.start_date, '%Y-%m-%d') %}
+  {% else %}
+    {% set start_date = null %}
+  {% endif %}
+
+  {% if module.posts.end_date %}
+    {% set end_date = datetimeformat(module.posts.end_date, '%Y-%m-%d') %}
+  {% else %}
+    {% set end_date = null %}
+  {% endif %}
+
+  {% if module.posts.blog %}
+    {% set id = module.posts.blog %}
+  {% else %}
+    {% set id = "default" %}
+  {% endif %}
+
+  <div class="related-posts__posts">
+    {% if module.manual_entry %}
+      {% for post in module.resources %}
+        {{ related_post(post) }}
+      {% endfor %}
+    {% else %}
+      {% if module.posts.recent_posts %}
+        {% set rec_posts = blog_recent_posts(id, module.layout.limit) %}
+
+        {% for post in rec_posts %}
+          {{ related_post(post) }}
+        {% endfor %}
+      {% else %}
+        {% related_blog_posts blog_ids="{{ ids }}", limit={{ module.layout.limit }}, post_formatter="related_post", tags="{{ module.posts.blog_tags|join(',') }}", start_date="{{ start_date }}", end_date="{{ end_date }}", no_wrapper=true %}
+      {% endif %}
+    {% endif %}
+  </div>
+{% endcall %}

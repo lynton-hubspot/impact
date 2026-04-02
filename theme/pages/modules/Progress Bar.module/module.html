@@ -1,0 +1,21 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.bar_height, module.styles.bar_color.color]) -%}
+  .progress-bar {
+    {{ fields.variable(module.styles.bar_height, module.styles.bar_height + "px", "progress-height") }}
+    {{ fields.variable(module.styles.bar_color.color, fields.field_color(module.styles.bar_color), "progress-color") }}
+  }
+{%- endcall -%}
+
+<div class="progress-container">
+  <div class="progress-bar" id="page-progress"></div>
+</div>
+
+{% if request.postDict.inpageEditorUI %}
+  <div class="editor-notice">
+    <p>This is a placeholder for the progress bar so you have something to click to be able to remove the module or edit styles.</p>
+    <p><small>(This notice only appears in the editor.)</small></p>
+  </div>
+{% endif %}

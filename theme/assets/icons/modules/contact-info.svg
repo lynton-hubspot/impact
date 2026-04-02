@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="content-info" transform="translate(-118 -13)">
+    <g id="tab-section" transform="translate(-835 -212)">
+      <rect id="Rectangle_109" data-name="Rectangle 109" width="40" height="40" transform="translate(953 225)" fill="none"/>
+      <g id="Group_91" data-name="Group 91" transform="translate(959 242)">
+        <g id="Group_58" data-name="Group 58">
+          <rect id="Rectangle_6" data-name="Rectangle 6" width="13" height="2" rx="1" transform="translate(0 5)" fill="#383e47"/>
+          <g id="Group_26" data-name="Group 26" transform="translate(0 10)">
+            <rect id="Rectangle_6-2" data-name="Rectangle 6" width="8.667" height="2" rx="1" fill="#383e47"/>
+          </g>
+          <rect id="Rectangle_53" data-name="Rectangle 53" width="13" height="2" rx="1" fill="#383e47"/>
+        </g>
+      </g>
+      <path id="Path_94" data-name="Path 94" d="M35,0H1A1,1,0,0,0,0,1V7A1,1,0,0,0,1,8H35a1,1,0,0,0,1-1V1a1,1,0,0,0-1-1" transform="translate(955 229)" fill="#383e47"/>
+      <g id="Rectangle_11" data-name="Rectangle 11" transform="translate(955 229)" fill="none" stroke="#383e47" stroke-width="1.5">
+        <rect width="36" height="32" rx="1" stroke="none"/>
+        <rect x="0.75" y="0.75" width="34.5" height="30.5" rx="0.25" fill="none"/>
+      </g>
+      <path id="Icon_awesome-map-marked-alt" data-name="Icon awesome-map-marked-alt" d="M6.15,0A2.691,2.691,0,0,0,3.459,2.691c0,1.2,1.759,3.391,2.432,4.186a.337.337,0,0,0,.517,0c.674-.795,2.432-2.984,2.432-4.186A2.691,2.691,0,0,0,6.15,0Zm0,3.588a.9.9,0,1,1,.9-.9A.9.9,0,0,1,6.15,3.588ZM.43,4.611A.683.683,0,0,0,0,5.246v5.345a.342.342,0,0,0,.469.317L3.417,9.567V4.589A6.467,6.467,0,0,1,2.963,3.6ZM6.15,7.68a1.02,1.02,0,0,1-.78-.362c-.42-.5-.866-1.06-1.27-1.638V9.566l4.1,1.367V5.68c-.4.578-.85,1.143-1.27,1.638A1.021,1.021,0,0,1,6.15,7.68Zm5.682-4.239L8.883,4.783v6.15L11.87,9.739A.683.683,0,0,0,12.3,9.1V3.759A.342.342,0,0,0,11.832,3.441Z" transform="translate(975 241)" fill="#383e47"/>
+    </g>
+  </g>
+</svg>

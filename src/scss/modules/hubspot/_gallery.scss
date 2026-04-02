@@ -1,0 +1,115 @@
+.hs_cos_gallery,
+.hs_cos_gallery_slide {
+  .slick-arrow {
+    &::before {
+      display: none;
+    }
+
+    svg {
+      width: 35px;
+      height: 35px;
+      stroke: var(--arrows,var(--base-color));
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.3s color 0.3s;
+      }
+    }
+
+    &.slick-prev {
+      transform: rotate(90deg);
+    }
+
+    &.slick-next {
+      transform: rotate(-90deg);
+    }
+
+    @include hover-state {
+      svg {
+        stroke: var(--arrows-hover, var(--links-hover));
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  ul.slick-dots {
+    @include unlist;
+
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+
+    li {
+      button {
+        &::before {
+          color: var(--pagination);
+          opacity: 1;
+        }
+      }
+
+      &.slick-active {
+        button {
+          &::before {
+            color: var(--pagination-active);
+          }
+        }
+      }
+    }
+  }
+
+  .caption {
+    &.below {
+      margin-top: 1.5rem;
+    }
+
+    &.superimpose {
+      padding: 10px !important;
+      width: 100%;
+
+      * {
+        color: white;
+      }
+    }
+  }
+}
+
+.hs_cos_gallery_lightbox {
+  max-width: 90%;
+  max-height: 96vw;
+  margin: 2vw auto;
+  padding: 0px 50px !important;
+
+  .slick-prev,
+  .slick-next {
+    width: 40px;
+    height: 40px;
+
+    &::before {
+      font-size: 40px;
+      color: white !important;
+    }
+  }
+}
+
+.hs_cos_gallery_thumbnails {
+  .hs_cos_gallery_slide {
+    cursor: pointer;
+
+    .slick-slide-inner-wrapper {
+      overflow: hidden;
+      aspect-ratio: 3/2;
+    }
+
+    img {
+      transition: transform 0.3s;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    @include hover-state {
+      img {
+        transform: scale(1.2);
+      }
+    }
+  }
+}

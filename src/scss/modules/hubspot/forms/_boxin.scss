@@ -1,0 +1,12 @@
+.theme-form {
+  &--boxin {
+    padding-top: var(--padding-top-boxin);
+    padding-right: var(--padding-right-boxin);
+    padding-bottom: var(--padding-bottom-boxin);
+    padding-left: var(--padding-left-boxin);
+    border: var(--boxin-border);
+    border-radius: var(--boxin-radius);
+    background-color: var(--boxin-bg);
+    box-shadow: var(--boxin-shadow);
+  }
+}

@@ -1,0 +1,51 @@
+{% import '../../macros/modules.html' as modules %}
+
+{% call modules.module_wrapper(module) %}
+  <div class="faq-section">
+    {{ modules.theme_text(module.heading, module.styles.heading, "heading") }}
+
+    <div class="faq-section__body">
+      <div class="faq-section__column">
+        {% for question in module.questions %}
+          {% if question %}
+            <details class="faq-question" {% if column_loop.first and loop.first %}open{% endif %}>
+              <summary class="faq-question__question-wrapper">
+                <div class="faq-question__question">
+                  <div class="faq-question__question-text">{{ question.question }}</div>
+                </div>
+              </summary>
+
+              <div class="faq-question__answer accordion-content" tabindex="-1">
+                {% call modules.theme_text(question.answer, module.styles.collapsible_item, custom_text = true, ctas = false) %}
+                  {{ question.answer }}
+                {% endcall %}
+              </div>
+            </details>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endcall %}
+
+{% if module.include_schema and module.questions|count > 0 %}
+	{% set questions = [] %}
+  {% for question in module.questions %}
+    {% do questions.append({
+      "@type": "Question",
+      "name": question.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": question.answer
+      }
+    }) %}
+  {% endfor %}
+  {%- set schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': questions
+  } %}
+  <script type='application/ld+json'>
+    {{ schema|tojson }}
+  </script>
+{% endif %}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107.631" height="107.631" viewBox="0 0 107.631 107.631">
+  <g id="play-btn" transform="translate(-1444.379 -498.459)">
+    <circle id="Ellipse_498" data-name="Ellipse 498" cx="53.815" cy="53.815" r="53.815" transform="translate(1444.379 498.459)" fill="#369cac"/>
+    <path id="play-btn-2" data-name="play-btn" d="M31.97,16.173,5.454.5A3.6,3.6,0,0,0,0,3.608V34.953a3.613,3.613,0,0,0,5.454,3.111L31.97,22.4A3.612,3.612,0,0,0,31.97,16.173Z" transform="translate(1486.378 532.742)" fill="#fff"/>
+  </g>
+</svg>

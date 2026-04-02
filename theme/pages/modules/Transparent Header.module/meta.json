@@ -1,0 +1,13 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/transparent-header.svg",
+  "label": "Transparent Header",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": false,
+  "inline_help_text": "Add to the page to make the header transparent and overlap the first section of the page."
+}

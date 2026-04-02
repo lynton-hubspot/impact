@@ -1,0 +1,13 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/logo-slider.svg",
+  "label": "Logos",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A row of logos. Can be turned into a slider by setting a number in the layout's \"Number of logos to show at a time\" field that is lower than the number of logos you upload."
+}

@@ -1,0 +1,33 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.module.background.bg_color.color,module.styles.module.sticky_background.bg_color.color]) -%}
+  .page-nav {
+    {{ fields.variable(module.styles.module.background.bg_color.color, fields.field_color(module.styles.module.background.bg_color), "background-color") }}
+  }
+{%- endcall -%}
+
+{% if module.anchors|count > 0 %}
+  {% call modules.module_wrapper(module, "page-nav") %}
+    {% if module.anchors|count > 2 %}
+      <a href="#after-page-nav" class="skip-link skip-link--page-nav">Skip Navigation</a>
+    {% endif %}
+
+    <ul class="container">
+      {% for anchor in module.anchors %}
+        <li>
+          {% if anchor.type == 'anchor' %}
+            <a href="#{{ anchor.anchor }}">{{ anchor.anchor_label }}</a>
+          {% else %}
+            {{ fields.link_field(anchor.link, anchor.anchor_label) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if module.anchors|count > 2 %}
+      <a name="after-page-nav"></a>
+    {% endif %}
+  {% endcall %}
+{% endif %}

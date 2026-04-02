@@ -1,0 +1,13 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/contact-info.svg",
+  "label": "Contact Info",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A map and text to include location and contact information."
+}

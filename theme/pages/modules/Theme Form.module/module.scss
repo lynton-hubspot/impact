@@ -1,0 +1,20 @@
+@import "src/scss/mixins/responsive";
+
+.theme-form {
+  .subheading {
+    margin-top: 0;
+  }
+
+  p {
+    margin-top: 0.5rem;
+  }
+
+  &:not(.theme-form--boxin) {
+    form {
+      @include bp(tablet-landscape) {
+        padding-left: 50px;
+        padding-right: 50px;
+      }
+    }
+  }
+}

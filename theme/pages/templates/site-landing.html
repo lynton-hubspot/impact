@@ -1,0 +1,28 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/landing.png
+  label: "Landing"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block header %}{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-landing-page.html' %}
+
+    {% dnd_section
+      padding={'top': 60, 'bottom': 120},
+      background_image={
+        'backgroundPosition': 'BOTTOM_CENTER',
+        'backgroundSize': 'cover',
+        'imageUrl': get_asset_url('../../assets/images/paper-texture-bg.png')
+      }
+    %}
+      {% dnd_module path="../modules/Feature Items" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock %}

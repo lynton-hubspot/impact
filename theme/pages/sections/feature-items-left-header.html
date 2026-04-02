@@ -1,0 +1,86 @@
+<!--
+  templateType: section
+  label: Featured Items - Left Header
+  description: "A set of 6 featured items with a header to the left."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/feature-items-left-header.png
+-->
+
+{% dnd_section padding={'top': 80, 'bottom': 100} %}
+  {% dnd_module path="../modules/Feature Items"
+    heading={
+      "eyebrow": "Our Mission",
+      "heading": "Impact the World Around You"
+    },
+    content=[
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Benefit Name",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Benefit Name",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Benefit Name",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Benefit Name",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Benefit Name",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Benefit Name",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+        "add_cta": false
+      }
+    ],
+    layout={
+      "columns_per_row": 2,
+      "heading_placement": "left"
+    },
+    styles={
+      "heading": {
+        "alignment": "left",
+        "eyebrow_color": "--accent"
+      },
+      "items": {
+        "alignment": "left",
+        "icon_height": 32
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

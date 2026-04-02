@@ -1,0 +1,81 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.gallery.bg_color.color, module.styles.gallery.box_shadow.color.color, module.styles.gallery.radius, module.styles.gallery.arrow.color, module.styles.gallery.pagination.color, module.styles.gallery.pagination_active.color,module.styles.gallery.arrow_hover.color]) -%}
+  .image-gallery {
+    {{ fields.variable(module.styles.gallery.radius, module.styles.gallery.radius ~ "px", "radius") }}
+    {{ fields.box_shadow(module.styles.gallery.box_shadow) }}
+  }
+
+  .image-gallery .splide,
+  .image-gallery .splide *::after {
+    {{ fields.variable(module.styles.gallery.arrow.color, fields.field_color(module.styles.gallery.arrow), "arrows") }}
+    {{ fields.variable(module.styles.gallery.arrow_hover.color, fields.field_color(module.styles.gallery.arrow_hover), "arrows-hover") }}
+    {{ fields.variable(module.styles.gallery.pagination.color, fields.field_color(module.styles.gallery.pagination), "pagination") }}
+    {{ fields.variable(module.styles.gallery.pagination_active.color, fields.field_color(module.styles.gallery.pagination_active), "pagination-active") }}
+  }
+{%- endcall -%}
+
+{% set data = {
+    type: "loop",
+    perPage: 1,
+    perMove: 1,
+    pagination: true,
+    i18n: {
+      prev: module.strings.prev,
+      first: module.strings.first,
+      next: module.strings.next,
+      last: module.strings.last,
+      pageX: module.strings.pagex
+    },
+    padding: {
+      right: "33vw"
+    },
+    breakpoints: {
+      "1500": {
+        padding: {
+          right: "28vw"
+        }
+      },
+      "1024": {
+        padding: {
+          right: "28vw"
+        }
+      },
+      "768": {
+        padding: {
+          right: "23vw"
+        }
+      }
+    }
+  }
+%}
+
+{% call modules.module_wrapper(module, "image-gallery") %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading heading--small") }}
+
+  {% set dark = "module-wrapper--dark" if module.styles.gallery.dark_mode %}
+
+  {% call modules.splide(data, dark) %}
+    {% for slide in module.slides %}
+      <div class="splide__slide {% if slide.link.url.href %}click-control-item{% endif %}">
+        <figure>
+          <div class="image-wrapper">
+            {{ fields.image_field(slide.image, args={class: "image-hover--image"}) }}
+          </div>
+
+          {% if slide.link.url.href %}
+            <figcaption class="image-gallery__caption">
+              {{ fields.link_field(slide.link, slide.title, "h6 click-control-element") }}
+            </figcaption>
+          {% elif slide.title %}
+            <figcaption class="image-gallery__caption">
+              {{ slide.title }}
+            </figcaption>
+          {% endif %}
+        </figure>
+      </div>
+    {% endfor %}
+  {% endcall %}
+{% endcall %}

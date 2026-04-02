@@ -1,0 +1,101 @@
+{
+  "name": "impact",
+  "description": "Impact HubSpot Theme",
+  "license": "MIT",
+  "author": "LyntonWeb <support@lyntonweb.com>",
+  "theme": "impact",
+  "portal": "",
+  "branch": "",
+  "contributors": [
+    {
+      "name": "Alyssa Wilie",
+      "email": "alyssa.wilie@lyntonweb.com"
+    }
+  ],
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "stylelint": {
+    "extends": "stylelint-config-standard-scss",
+    "rules": {
+      "no-empty-source": null,
+      "no-descending-specificity": null,
+      "scss/at-import-no-partial-leading-underscore": null,
+      "scss/at-import-partial-extension": null,
+      "selector-class-pattern": null,
+      "color-function-notation": null,
+      "value-keyword-case": [
+        "lower",
+        {
+          "ignoreProperties": [
+            "text-rendering"
+          ]
+        }
+      ]
+    }
+  },
+  "jshintConfig": {
+    "esversion": 11
+  },
+  "scripts": {
+    "watch": "gulp watch",
+    "build": "gulp build",
+    "fetch": "gulp fetch"
+  },
+  "jsPaths": [
+    "node_modules/@srexi/purecounterjs/dist/purecounter_vanilla.js",
+    "node_modules/@splidejs/splide/dist/js/splide.js",
+    "node_modules/vue/dist/vue.min.js"
+  ],
+  "dependencies": {
+    "@babel/core": "^7.16.0",
+    "@babel/plugin-transform-async-to-generator": "^7.16.0",
+    "@babel/plugin-transform-modules-umd": "^7.16.0",
+    "@babel/plugin-transform-object-assign": "^7.16.0",
+    "@babel/plugin-transform-runtime": "^7.16.0",
+    "@babel/preset-env": "^7.16.0",
+    "@babel/runtime": "^7.16.0",
+    "@fortawesome/fontawesome-free": "^6.1.1",
+    "@hubspot/cli": "^3.0.10",
+    "@splidejs/splide": "^4.0.6",
+    "@srexi/purecounterjs": "^1.5.0",
+    "autoprefixer": "^10.4.0",
+    "gulp": "^4.0.2",
+    "gulp-append-prepend": "^1.0.8",
+    "gulp-babel": "^8.0.0",
+    "gulp-cached": "^1.1.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-dart-sass": "^1.0.2",
+    "gulp-debug": "^4.0.0",
+    "gulp-foreach": "^0.1.0",
+    "gulp-header-comment": "^0.9.0",
+    "gulp-imagemin": "^7.1.0",
+    "gulp-jshint": "^2.1.0",
+    "gulp-json-format": "^2.0.0",
+    "gulp-livereload": "^4.0.2",
+    "gulp-merge-json": "^2.1.2",
+    "gulp-newer": "^1.4.0",
+    "gulp-order": "^1.2.0",
+    "gulp-plumber": "^1.2.1",
+    "gulp-postcss": "^9.0.1",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass-glob": "^1.1.0",
+    "gulp-stylelint": "^13.0.0",
+    "gulp-uglify": "^3.0.2",
+    "gulp-vue-single-file-component": "^1.0.15",
+    "imagemin-giflossy": "^5.1.10",
+    "imagemin-pngcrush": "^7.0.0",
+    "imagemin-pngquant": "^9.0.1",
+    "jshint": "^2.12.0",
+    "jshint-stylish": "^2.2.1",
+    "newer": "^0.1.5",
+    "node-sass-tilde-importer": "^1.0.2",
+    "postcss": "^8.3.3",
+    "stylelint": "^14.0.1",
+    "stylelint-config-standard-scss": "^2.0.1",
+    "vue": "^2.6.12"
+  }
+}

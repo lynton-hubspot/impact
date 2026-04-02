@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="call-to-action-box" transform="translate(-347 -226)">
+    <rect id="Rectangle_101" data-name="Rectangle 101" width="40" height="40" transform="translate(347 226)" fill="none"/>
+    <g id="Group_77" data-name="Group 77">
+      <g id="Group_76" data-name="Group 76" transform="translate(-3556.468 -2049.34)">
+        <g id="Group_35" data-name="Group 35">
+          <rect id="Rectangle_38" data-name="Rectangle 38" width="15.158" height="10" rx="1" transform="translate(3926.31 2288.34)" fill="#383e47"/>
+          <g id="Group_25" data-name="Group 25">
+            <path id="Rectangle_7" data-name="Rectangle 7" d="M3906.468,2292.34h16a1,1,0,0,1,1,1h0a1,1,0,0,1-1,1h-16a1,1,0,0,1-1-1h0A1,1,0,0,1,3906.468,2292.34Z" fill="#383e47"/>
+            <path id="Rectangle_8" data-name="Rectangle 8" d="M3906.468,2296.34h16a1,1,0,0,1,1,1h0a1,1,0,0,1-1,1h-16a1,1,0,0,1-1-1h0A1,1,0,0,1,3906.468,2296.34Z" fill="#383e47"/>
+            <path id="Rectangle_39" data-name="Rectangle 39" d="M3906.468,2288.34h16a1,1,0,0,1,1,1h0a1,1,0,0,1-1,1h-16a1,1,0,0,1-1-1h0A1,1,0,0,1,3906.468,2288.34Z" fill="#383e47"/>
+          </g>
+        </g>
+        <g id="Group_75" data-name="Group 75">
+          <path id="Path_71" data-name="Path 71" d="M3940.468,2301.34h-34a1,1,0,0,0-1,1v10a1,1,0,0,0,1,1h34a1,1,0,0,0,1-1v-10A1,1,0,0,0,3940.468,2301.34Zm-18.75,9h-13.5a.75.75,0,0,1,0-1.5h13.5a.75.75,0,0,1,0,1.5Zm3-3.5h-16.5a.75.75,0,0,1,0-1.5h16.5a.75.75,0,0,1,0,1.5Zm13.25,1.5h-7a1.5,1.5,0,0,1,0-3h7a1.5,1.5,0,0,1,0,3Z" fill="#383e47"/>
+        </g>
+        <path id="Path_21" data-name="Path 21" d="M3906.468,2277.34h34a1,1,0,0,1,1,1v6a1,1,0,0,1-1,1h-34a1,1,0,0,1-1-1v-6A1,1,0,0,1,3906.468,2277.34Z" fill="#383e47"/>
+      </g>
+    </g>
+  </g>
+</svg>

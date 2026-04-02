@@ -1,0 +1,34 @@
+{
+  "global": false,
+  "host_template_types": [
+    "BLOG_LISTING"
+  ],
+  "js_assets": [
+    {
+      "path": "../../../assets/vue-components/SelectNav.js"
+    },
+    {
+      "path": "../../../assets/vue-components/LinkNav.js"
+    },
+    {
+      "path": "../../../assets/vue-components/ThumbnailLink.js"
+    },
+    {
+      "path": "../../../assets/vue-components/CTA.js"
+    },
+    {
+      "path": "../../../assets/vue-components/SearchForm.js"
+    },
+    {
+      "path": "../../../assets/vendor/fuse.js"
+    },
+    {
+      "path": "../../../assets/vue-components/ResourceListing.js"
+    }
+  ],
+  "icon": "../../../assets/icons/modules/blog-index.svg",
+  "label": "Blog Listing",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "Filterable and searchable listing of blog posts. In Settings > Website > Blog > Templates set the <strong>Number of posts per listing page</strong> to 100000000 to ensure the infinite loading works."
+}

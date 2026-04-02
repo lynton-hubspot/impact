@@ -1,0 +1,241 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/flex.png
+  label: "Flex"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Transparent Header", label="Transparent Header", make_transparent=true %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% dnd_section full_width=true %}
+      {% dnd_module path="../modules/Hero - Full Width"
+        text={
+          "eyebrow": "",
+          "heading": "Giving Made Easy with <span style='color: #EB8BB6\'>Impact</span>",
+          "subheading": "A theme made for Nonprofit and Education."
+        },
+        media={
+          "type": "none"
+        },
+        styles={
+          "module": {
+            "max_width": 750,
+            "background": {
+              "bg_image": {
+                "src": get_asset_url('../../assets/images/contact-hero-bg.png')
+              }
+            },
+            "padding": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": 130
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, margin={'top': 25} %}
+      {% dnd_module path="../modules/Page Navigation" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section
+      max_width=1200,
+      padding={'top': 90, 'bottom': 90}
+    %}
+      {% dnd_module path="../modules/Counter",
+        heading={
+          "eyebrow": ""
+        },
+        stats=[
+          {
+            "icon": {
+              "type": "none",
+            },
+            "counter": {
+              "start_number": 2000,
+              "end_number": 2018,
+              "speed": 3,
+              "thousands": false
+            },
+            "title": "Your Amazing Stat<br>Goes Here"
+          },
+          {
+            "icon": {
+              "type": "none",
+            },
+            "counter": {
+              "start_number": 0,
+              "end_number": 5,
+              "text_after": "k",
+              "speed": 3,
+              "thousands": false
+            },
+            "title": "Your Amazing Stat<br>Goes Here"
+          },
+          {
+            "icon": {
+              "type": "none",
+            },
+            "counter": {
+              "start_number": 0,
+              "end_number": 50,
+              "text_after": "+",
+              "speed": 3,
+              "thousands": false
+            },
+            "title": "Your Amazing Stat<br>Goes Here"
+          },
+          {
+            "icon": {
+              "type": "none",
+            },
+            "counter": {
+              "start_number": 1,
+              "end_number": 800,
+              "text_after": "k",
+              "speed": 3,
+              "thousands": false
+            },
+            "title": "Your Amazing Stat<br>Goes Here"
+          }
+        ]
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/large-image-right-text.html' %}
+
+    {% include_dnd_partial path='../sections/large-image-left-text.html' %}
+
+    {% include_dnd_partial path='../sections/feature-items.html' %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Team Listing"
+        heading={
+          "eyebrow": "",
+          "heading": "Our Founders"
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, margin={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Events" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 80, 'bottom': 100} %}
+      {% dnd_module path="../modules/Feature Items"
+        heading={
+          "eyebrow": "Our Mission",
+          "heading": "Impact the World Around You"
+        },
+        content=[
+          {
+            "icon_type": "custom",
+            "custom_icon": {
+              "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+            },
+            "title": "Benefit Name",
+            "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+            "add_cta": false
+          },
+          {
+            "icon_type": "custom",
+            "custom_icon": {
+              "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+            },
+            "title": "Benefit Name",
+            "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+            "add_cta": false
+          },
+          {
+            "icon_type": "custom",
+            "custom_icon": {
+              "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+            },
+            "title": "Benefit Name",
+            "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+            "add_cta": false
+          },
+          {
+            "icon_type": "custom",
+            "custom_icon": {
+              "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+            },
+            "title": "Benefit Name",
+            "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+            "add_cta": false
+          },
+          {
+            "icon_type": "custom",
+            "custom_icon": {
+              "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+            },
+            "title": "Benefit Name",
+            "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+            "add_cta": false
+          },
+          {
+            "icon_type": "custom",
+            "custom_icon": {
+              "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+            },
+            "title": "Benefit Name",
+            "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing aliquam.",
+            "add_cta": false
+          }
+        ],
+        layout={
+          "columns_per_row": 2,
+          "heading_placement": "left"
+        },
+        styles={
+          "heading": {
+            "alignment": "left",
+            "eyebrow_color": "--accent"
+          },
+          "items": {
+            "alignment": "left",
+            "icon_height": 32
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section
+      max_width=900,
+      background_color="{{ theme.global.colors.alternative_text.color }}",
+      padding={'top': 100, 'bottom': 100}
+    %}
+      {% dnd_module path="../modules/Testimonials",
+        styles={
+          "module": {
+            "dark_mode": true
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=900, padding={'top': 80, 'bottom': 80}%}
+      {% dnd_module path="../modules/Collapsible Text" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=900, padding={'top': 60, 'bottom': 60}%}
+      {% dnd_module path="../modules/Logos", heading={"eyebrow": "AS SEEN ON:"} %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/form-callout.html' %}
+  {% end_dnd_area %}
+{% endblock %}

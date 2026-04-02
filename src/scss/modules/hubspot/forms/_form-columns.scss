@@ -1,0 +1,76 @@
+// HubSpot injects a bunch of CSS for these columns. Let's fix it!
+.hs-form.hs-form.hs-form {
+  --columns: 1;
+
+  fieldset.form-columns-2 {
+    --columns: 2;
+  }
+
+  fieldset.form-columns-3 {
+    --columns: 3;
+  }
+
+  [class*="form-columns"] {
+    max-width: none;
+    margin: 0;
+
+    + [class*="form-columns"] {
+      margin-top: 1.2rem;
+    }
+
+    .hs-form-field,
+    .hs-dependent-field {
+      width: 100%;
+      float: left;
+
+      @include bp(tablet-portrait) {
+        margin-top: 0;
+        margin-left: 15px;
+        width: calc((100% / var(--columns)) - ((15px * (var(--columns) - 1)) / var(--columns)));
+
+        &:first-child {
+          margin-left: 0;
+        }
+      }
+
+      .input {
+        margin-right: 0;
+      }
+
+      .hs-input {
+        width: 100%;
+      }
+    }
+
+    .hs-dependent-field {
+      .hs-form-field {
+        margin-left: 0;
+        width: 100%;
+
+        + .hs-form-field {
+          margin-top: 1.5rem;
+          margin-left: 0;
+          width: 100%;
+        }
+      }
+    }
+
+    .hs-richtext {
+      + .hs-form-field {
+        @include bp(tablet-portrait) {
+          margin-left: 0;
+        }
+      }
+    }
+  }
+
+  .hs-form-field,
+  .hs-dependent-field {
+    @include bp(tablet-portrait, true) {
+      + .hs-form-field,
+      + .hs-dependent-field {
+        margin-top: var(--gutter);
+      }
+    }
+  }
+}

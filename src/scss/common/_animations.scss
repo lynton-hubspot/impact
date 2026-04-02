@@ -1,0 +1,202 @@
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    transform: translateX(10%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-10%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate {
+    $block: &;
+
+    opacity: 0;
+    animation: .7s ease 0.2s 1 forwards;
+
+    &--percent:not(#{$block}--active) {
+      width: 0%;
+    }
+
+    &--active {
+      &#{$block}--percent {
+        opacity: 1;
+        width: var(--percent);
+        transition: width 2s ease-in-out;
+      }
+
+      &#{$block}--fade-in {
+        animation-name: fadeIn;
+      }
+
+      &#{$block}--fade-up {
+        animation-name: fadeInUp;
+      }
+
+      &#{$block}--fade-left {
+        animation-name: fadeInLeft;
+      }
+
+      &#{$block}--fade-down {
+        animation-name: fadeInDown;
+      }
+
+      &#{$block}--fade-right {
+        animation-name: fadeInRight;
+      }
+    }
+
+    @for $i from 1 through 20 {
+      &--delay-#{$i} {
+        animation-delay: calc(500ms * $i);
+      }
+    }
+  }
+
+  .hover {
+    &--slide-up,
+    &--slide-down {
+      position: relative;
+      top: 0;
+      transition: top 0.3s;
+    }
+
+    &--slide-up {
+      @include hover-state {
+        top: -1.5rem;
+      }
+    }
+
+    &--slide-down {
+      @include hover-state {
+        top: 1.5rem;
+      }
+    }
+
+    &--grow {
+      transition: transform 0.3s;
+
+      @include hover-state {
+        transform: scale(1.05);
+      }
+    }
+
+    &--remove-shadow {
+      transition: box-shadow 0.3s;
+
+      @include hover-state {
+        box-shadow: none;
+      }
+    }
+
+    &--add-shadow {
+      transition: box-shadow 0.3s;
+
+      &:not(:hover) {
+        box-shadow: none;
+      }
+    }
+  }
+
+  .image-hover {
+    $block: &;
+
+    &--zoom-in {
+      #{$block}--image {
+        transform: scale(1);
+        transition: transform 0.3s;
+      }
+
+      @include hover-state {
+        #{$block}--image {
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    &--zoom-out {
+      #{$block}--image {
+        transform: scale(1.2);
+        transition: transform 0.3s;
+      }
+
+      @include hover-state {
+        #{$block}--image {
+          transform: scale(1);
+        }
+      }
+    }
+
+    &--grayscale {
+      filter: none;
+      transition: filter 0.3s;
+
+      @include hover-state {
+        #{$block}--image {
+          filter: grayscale(100%);
+        }
+      }
+    }
+
+    &--color {
+      #{$block}--image {
+        filter: grayscale(100%);
+        transition: filter 0.3s;
+      }
+
+      @include hover-state {
+        #{$block}--image {
+          filter: grayscale(0);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,759 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "image",
+    "label": "Image",
+    "required": false,
+    "locked": false,
+    "inline_help_text": "",
+    "help_text": "",
+    "responsive": true,
+    "resizable": true,
+    "show_loading" : false,
+    "type": "image",
+    "default": {
+      "size_type" : "exact",
+      "src": "{{ get_asset_url('../../assets/images/events-placeholder.png') }}",
+      "alt": null,
+      "loading": "lazy",
+      "width": 960,
+      "height": 740
+    }
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Our Mission"
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Upcoming Events"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": null
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "events",
+    "label": "Events",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": "event.title",
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "event.title",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Event: Lorem Ipsum"
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "required": false,
+        "locked": false,
+        "step": 15,
+        "type": "date",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": 1664517600000
+      },
+      {
+        "name": "time",
+        "label": "Time",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "10:00 AM - 12:00 PM"
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Lagos, NI"
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus."
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": []
+  },
+  {
+    "label": "CTA",
+    "name": "cta",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": null,
+      "default": 1
+    },
+    "children": [
+      {
+        "name": "color",
+        "label": "Color",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "primary",
+            "Primary"
+          ],
+          [
+            "secondary",
+            "Secondary"
+          ],
+          [
+            "tertiary",
+            "Tertiary"
+          ],
+          [
+            "link",
+            "Arrow Link"
+          ],
+          [
+            "text-link",
+            "Text Link"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "text-link"
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "See All Events"
+      },
+      {
+        "name": "link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG"
+        ],
+        "type": "link",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": "https://www.example.com"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "color": "text-link",
+        "text": "See All Events",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name" : "height",
+            "label" : "Height (on Desktop)",
+            "required" : false,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "suffix": "px",
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : null
+          },
+          {
+            "name": "animation",
+            "label": "Animation",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "none",
+                "None"
+              ],
+              [
+                "in",
+                "Fade In"
+              ],
+              [
+                "up",
+                "Fade In Up"
+              ],
+              [
+                "right",
+                "Fade In Right"
+              ],
+              [
+                "down",
+                "Fade In Down"
+              ],
+              [
+                "left",
+                "Fade In Left"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "in"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "event_listing",
+        "label": "Event Listing",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "dark_mode",
+            "label": "Dark Mode?",
+            "type": "boolean",
+            "help_text": "Check this if the text appears against a dark background.",
+            "default": false
+          },
+          {
+            "name": "background",
+            "label": "Background",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "id": "bg_type",
+                "name": "bg_type",
+                "label": "Background Type",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "help_text": "",
+                "choices": [
+                  [
+                    "color",
+                    "Color"
+                  ],
+                  [
+                    "gradient",
+                    "Gradient"
+                  ],
+                  [
+                    "image",
+                    "Image"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "image"
+              },
+              {
+                "name": "bg_color",
+                "label": "Background Color",
+                "helptext": "Sets a color behind the content",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "type": "color",
+                "visibility": {
+                  "controlling_field": "bg_type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "color"
+                },
+                "default": {
+                  "color": null,
+                  "opacity": 100
+                }
+              },
+              {
+                "name": "bg_gradient",
+                "label": "Background Gradient",
+                "helptext": "Sets a gradient behind the content",
+                "required": false,
+                "type": "gradient",
+                "visibility": {
+                  "controlling_field": "bg_type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "gradient"
+                },
+                "default": {
+                  "colors": [
+                    {
+                      "color": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      }
+                    },
+                    {
+                      "color": {
+                        "r": 205,
+                        "g": 205,
+                        "b": 205,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "side_or_corner": {
+                    "verticalSide": "BOTTOM",
+                    "horizontalSide": null
+                  }
+                }
+              },
+              {
+                "name": "bg_image",
+                "label": "Background Image",
+                "helptext": "Sets an image behind the content",
+                "required": false,
+                "type": "backgroundimage",
+                "visibility": {
+                  "controlling_field": "bg_type",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "image"
+                },
+                "default": {
+                  "src": "{{ get_asset_url('../../assets/images/small-paper-bg.svg') }}",
+                  "background_position": "MIDDLE_CENTER",
+                  "background_size": "cover"
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "padding",
+            "label": "Padding",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "desktop",
+                "label": "Desktop",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": null,
+                      "units": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "name": "mobile",
+                "label": "Mobile",
+                "required": false,
+                "type": "spacing",
+                "visibility": {
+                  "hidden_subfields": {
+                    "margin": true
+                  }
+                },
+                "default": {
+                  "padding": {
+                    "top": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": null,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": null,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Heading Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          },
+          {
+            "name": "eyebrow_color",
+            "label": "Eyebrow Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "default",
+                "Default"
+              ],
+              [
+                "--text-color",
+                "Text"
+              ],
+              [
+                "--alt-text",
+                "Text Alternative"
+              ],
+              [
+                "--accent",
+                "Accent"
+              ],
+              [
+                "--secondary-accent",
+                "Secondary Accent"
+              ],
+              [
+                "--tertiary-accent",
+                "Tertiary Accent"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "--accent"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "event",
+        "label": "Event",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name" : "border",
+            "label" : "Border",
+            "required" : false,
+            "locked" : false,
+            "allow_custom_border_sides" : false,
+            "type" : "border",
+            "default" : {}
+          },
+          {
+            "name": "date",
+            "label": "Date",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "dark_mode",
+                "label": "Dark Mode?",
+                "type": "boolean",
+                "help_text": "Check this if the date text appears against a dark background.",
+                "default": true
+              },
+              {
+                "name": "bg_color",
+                "label": "Background Color",
+                "required": false,
+                "locked": false,
+                "inline_help_text": "",
+                "help_text": "",
+                "visibility": {
+                  "hidden_subfields": {
+                    "opacity": true
+                  }
+                },
+                "type": "color",
+                "default": {
+                  "color": null
+                }
+              },
+              {
+                "name" : "radius",
+                "label" : "Border Radius",
+                "required" : false,
+                "locked" : false,
+                "display" : "text",
+                "step" : 1,
+                "suffix": "px",
+                "type" : "number",
+                "min" : null,
+                "max" : null,
+                "inline_help_text": "",
+                "help_text": "",
+                "default" : null
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name": "icons_color",
+            "label": "Icons Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            },
+            "default": {
+              "color": null
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

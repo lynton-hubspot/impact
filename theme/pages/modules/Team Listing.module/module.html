@@ -1,0 +1,129 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.image.aspect_ratio, module.styles.image.radius]) -%}
+  .team-listing {
+    {{ fields.variable(module.styles.image.aspect_ratio, module.styles.image.aspect_ratio, "aspect-ratio") }}
+    {{ fields.variable(module.styles.image.radius, module.styles.image.radius ~ "px", "custom-radius") }}
+  }
+{%- endcall -%}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "team-listing",
+    "setting": true
+  },
+  {
+    "class": "team-listing__filtered",
+    "setting": module.add_filter
+  },
+  {
+    "class": "text--"~module.styles.text.alignment,
+    "setting": module.styles.text.alignment
+  }
+]) %}
+
+{% call modules.module_wrapper(module, classes) %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading") }}
+
+  <div class="team-listing__list" data-id="{{ name|replace('-','')|replace('_','') }}">
+    <div
+      :class="filterClasses(category)"
+      v-for="category in categories" v-if="settings.addFilter"
+      @focusout="handleFocusOut"
+      @keydown="handleKeydown"
+    >
+      <button class="link-nav__toggle"
+        @click="handleToggleClick(category)"
+        :aria-controls="category.id"
+        aria-haspopup="true"
+        :aria-pressed="category.active"
+        ref="toggle"
+      >
+        <span v-html="category.label"></span> <span v-html="settings.dropdownIcon"></span>
+      </button>
+
+      <ul class="link-nav__options" ref="options" :class="classes" @focusout="handleFocusOut" @keydown="handleKeydown">
+        <li>
+          <button @click="filter = null" :class="filter === null ? 'active' : ''" v-html="category.viewAll"></button>
+        </li>
+        <li v-for="option in category.options" >
+          <button @click="filter = option" :class="filter === option ? 'active' : ''" v-html="option"></button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="team-listing__members row-fluid" :data-row="settings.per_row">
+      <div :class="classes(member, index)" v-for="(member, index) in members" v-if="!filter || member.filter == filter">
+        <div class="team-listing__member-image" v-if="member.image.src">
+          <img :src="member.image.src" alt="" :alt="member.image.alt" loading="lazy"/>
+        </div>
+
+        <div class="team-listing__member-info" v-if="member.name || member.title || member.social|length > 0">
+          <div class="team-listing__member-info-text">
+            <h3 class="h6 team-listing__member-title" v-if="member.name && member.link">
+              <a :href="member.link" class="click-control-element" v-html="member.name"></a>
+            </h3>
+
+            <h3 class="h6 team-listing__member-title"
+                v-if="member.name && !member.link" v-html="member.name">
+            </h3>
+
+            <p v-if="member.title" v-html="member.title"></p>
+
+            <div class="social-media {{ classes }} icon-wrapper {{ 'icon-wrapper--enclosed' if styles.enclose }}" v-html="member.socials">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{ modules.ctas(module) }}
+{% endcall %}
+
+<script>
+  window[{{ ("settings-" ~  name|replace('-','')|replace('_',''))|tojson }}] = {
+    "per_row": {{ module.layout.per_row|tojson }},
+    "span": {{ (12 if module.layout.per_row == 1 else (12 // module.layout.per_row))|tojson }},
+    "dropdownIcon": {{ components.inline_svg('chevron-down')|tojson }},
+    "addFilter": {{ module.add_filter }},
+    "styles": {{ module.styles|tojson }}
+  }
+
+  {% if module.add_filter %}
+    window["categories" + {{ name|replace('-','')|replace('_','')|tojson }}] = [
+      {
+        "id": "filter",
+        "label": {{ module.filter_label|tojson }},
+        "name": {{ module.filter_label|tojson }},
+        "viewAll": {{ module.view_all|tojson }},
+        "active": false,
+        "options": [
+          {% for filter in module.categories %}
+            {{ filter|tojson }}{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ]
+      }
+    ]
+  {% endif %}
+
+  window[{{ ("members-" ~  name|replace('-','')|replace('_',''))|tojson }}] = [
+    {% for member in module.members %}
+      {
+        "id": {{ loop.index|tojson }},
+        "filter": {{ member.category|tojson }},
+        "name": {{ member.member_name|tojson }},
+        "title": {{ member.member_title|tojson }},
+        "link": {{ member.link.url.href|tojson }},
+        "image": {
+          "src": {{ member.image.src|tojson }},
+          "alt": {{ member.image.alt|tojson }}
+        },
+        "socials": {{ modules.socials(member.socials, "", module.styles.icons)|tojson }}
+      }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+</script>

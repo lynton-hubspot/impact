@@ -1,0 +1,36 @@
+.module-wrapper {
+  padding-top: var(--padding-top-mobile, var(--padding-top-desktop, 0));
+  padding-right: var(--padding-right-mobile, var(--padding-right-desktop, 0));
+  padding-bottom: var(--padding-bottom-mobile, var(--padding-bottom-desktop, 0));
+  padding-left: var(--padding-left-mobile, var(--padding-left-desktop, 0));
+  margin-top: var(--margin-top-mobile, var(--margin-top-desktop, 0));
+  margin-bottom: var(--margin-bottom-mobile, var(--margin-bottom-desktop, 0));
+  scroll-margin-top: calc(var(--header-height) * 2);
+
+  @include bp(tablet-portrait) {
+    padding-top: var(--padding-top-desktop, 0);
+    padding-right: var(--padding-right-desktop, 0);
+    padding-bottom: var(--padding-bottom-desktop, 0);
+    padding-left: var(--padding-left-desktop, 0);
+    margin-top: var(--margin-top-desktop, 0);
+    margin-bottom: var(--margin-bottom-desktop, 0);
+  }
+
+  .row-fluid:not(.row-custom) {
+    + .row-fluid {
+      margin-top: 3rem;
+
+      @include bp(tablet) {
+        margin-top: 4rem;
+      }
+    }
+
+    .widget-span:not(.heading) {
+      + .widget-span {
+        @include bp(tablet, true) {
+          margin-top: 3rem;
+        }
+      }
+    }
+  }
+}

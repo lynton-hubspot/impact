@@ -1,0 +1,123 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.featured-resources {
+  --gutter: 60px;
+
+  @include bp(tablet) {
+    display: flex;
+  }
+
+  @include bp(tablet, true) {
+    .widget-span {
+      + .widget-span {
+        margin-top: 2.5rem;
+      }
+    }
+  }
+
+  .featured-resource {
+    + .featured-resource {
+      margin-top: 2.5rem;
+    }
+
+    &__image {
+      border-radius: var(--custom-radius, var(--boxin-radius));
+      aspect-ratio: var(--aspect-ratio);
+      overflow: hidden;
+
+      img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    &__body {
+      padding-top: 1.2rem;
+    }
+
+    &__tag {
+      a {
+        text-decoration: none;
+
+        @include hover-state {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    &__title {
+      margin-top: 5px;
+
+      @include hover-state {
+        text-decoration: underline;
+        color: var(--h6);
+      }
+    }
+
+    &__summary {
+      margin-top: 1.5rem;
+    }
+
+    &__author {
+      display: flex;
+      align-items: center;
+      margin-top: 1.5rem;
+
+      @include bp(tablet) {
+        margin-top: 3rem;
+      }
+
+      &-avatar {
+        width: 65px;
+        height: 65px;
+        margin-right: 1.2rem;
+
+        img {
+          object-fit: cover;
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+        }
+      }
+    }
+
+    @include hover-state {
+      .featured-resource__title a {
+        text-decoration: underline;
+        color: var(--h6);
+      }
+    }
+
+    &__large {
+      .featured-resource__title {
+        @include bp(tablet) {
+          font-size: 2.25em;
+        }
+      }
+    }
+
+    &__full {
+      .featured-resource {
+        display: flex;
+        align-items: center;
+
+        &__image {
+          width: 50%;
+        }
+
+        &__body {
+          width: calc(50% - var(--gutter));
+          margin-left: var(--gutter);
+        }
+
+        &__title {
+          @include bp(tablet) {
+            font-size: 2.25em;
+          }
+        }
+      }
+    }
+  }
+}

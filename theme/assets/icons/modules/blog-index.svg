@@ -1,0 +1,16 @@
+<svg id="blog-index" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_162" data-name="Rectangle 162" width="40" height="40" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Group_161" data-name="Group 161" clip-path="url(#clip-path)">
+    <path id="Path_232" data-name="Path 232" d="M11,14H3a1,1,0,0,0-1,1v8a1,1,0,0,0,1,1h8a1,1,0,0,0,1-1V15a1,1,0,0,0-1-1" fill="#383e47"/>
+    <path id="Path_233" data-name="Path 233" d="M24,14H16a1,1,0,0,0-1,1v8a1,1,0,0,0,1,1h8a1,1,0,0,0,1-1V15a1,1,0,0,0-1-1" fill="#383e47"/>
+    <path id="Path_234" data-name="Path 234" d="M37,14H29a1,1,0,0,0-1,1v8a1,1,0,0,0,1,1h8a1,1,0,0,0,1-1V15a1,1,0,0,0-1-1" fill="#383e47"/>
+    <path id="Path_235" data-name="Path 235" d="M11,27H3a1,1,0,0,0-1,1v8a1,1,0,0,0,1,1h8a1,1,0,0,0,1-1V28a1,1,0,0,0-1-1" fill="#383e47"/>
+    <path id="Path_236" data-name="Path 236" d="M24,27H16a1,1,0,0,0-1,1v8a1,1,0,0,0,1,1h8a1,1,0,0,0,1-1V28a1,1,0,0,0-1-1" fill="#2a3037"/>
+    <path id="Path_237" data-name="Path 237" d="M37,27H29a1,1,0,0,0-1,1v8a1,1,0,0,0,1,1h8a1,1,0,0,0,1-1V28a1,1,0,0,0-1-1" fill="#383e47"/>
+    <path id="Path_238" data-name="Path 238" d="M37,4H3A1,1,0,0,0,2,5V9a1,1,0,0,0,1,1H37a1,1,0,0,0,1-1V5a1,1,0,0,0-1-1" fill="#383e47"/>
+  </g>
+</svg>

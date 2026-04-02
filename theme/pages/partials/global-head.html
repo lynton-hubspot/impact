@@ -1,0 +1,33 @@
+<meta charset="utf-8">
+<title>{{ page_meta.html_title }}</title>
+{% if site_settings.favicon_src %}<link rel="shortcut icon" href="{{ site_settings.favicon_src }}" />{% endif %}
+<meta name="description" content="{{ page_meta.meta_description }}">
+
+{# This variable toggles whether or not to use async CSS. We don't really want it during development, but we do want it in production. #}
+{% set is_preview = true or request.query_dict.hsDebug or request.query_dict.template_file_path %}
+
+{# Pass this the URL of a CSS file. #}
+{% macro async_css(url) %}
+  {% if is_preview %}
+    {% do require_css(url) %}
+  {% else %}
+    <link rel="preload" href="{{ url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ url }}"></noscript>
+  {% endif %}
+{% endmacro %}
+
+{{ async_css(get_asset_url("../../assets/css/impact-style-main.css")) }}
+{{ require_js(get_asset_url("../../assets/js/impact-script.js"), 'footer') }}
+
+{# This allows us to detect if JS is enabled from CSS. Lots of stuff will break if it isn't, but at least we have the option of adding a fallback this way! #}
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+{% unless is_preview %}
+  {% include './cssrelpreload.js.html' %}
+{% endunless %}
+
+<script>
+  window.themeVars = {
+    headerHeight: 100
+  };
+</script>

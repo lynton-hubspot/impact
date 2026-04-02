@@ -1,0 +1,72 @@
+.site-footer {
+  --gutter: 30px;
+
+  font: var(--footer-font);
+  color: var(--footer-color);
+  letter-spacing: var(--footer-letter-spacing);
+  text-transform: var(--footer-transform);
+
+  p {
+    a {
+      color: var(--footer-links-color);
+      text-decoration: none;
+
+      @include hover-state() {
+        color: var(--footer-links-hover);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .hs-menu-wrapper {
+    .hs-menu-item {
+      a {
+        font: var(--footer-menu-font);
+        color: var(--footer-menu-color);
+        letter-spacing: var(--footer-menu-letter-spacing);
+        text-transform: var(--footer-menu-transform);
+
+        @include underline-inactive(--footer-menu-color, 3px);
+
+        @include hover-state() {
+          color: var(--footer-menu-hover);
+          text-decoration: none;
+
+          @include underline-active(--footer-menu-hover, 3px);
+        }
+      }
+
+      .hs-menu-children-wrapper {
+        a {
+          font: var(--footer-child-font);
+          color: var(--footer-child-color);
+          letter-spacing: var(--footer-child-letter-spacing);
+          text-transform: var(--footer-child-transform);
+
+          @include hover-state() {
+            color: var(--footer-child-hover);
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+
+  .dnd-column {
+    + .dnd-column {
+      @include bp(tablet, true) {
+        margin-top: 1rem;
+      }
+    }
+  }
+
+  .dnd-module {
+    * {
+      @include bp(tablet, true) {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+    }
+  }
+}

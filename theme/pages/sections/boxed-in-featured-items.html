@@ -1,0 +1,111 @@
+<!--
+  templateType: section
+  label: Featured Items - Boxed In, Overlap
+  description: "A boxed-in set of three featured items that will overlap the section above it."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/boxed-in-featured-items.png
+-->
+
+{% dnd_section max_width=1200 %}
+  {% dnd_module path="../modules/Feature Items",
+    heading={
+      "heading": ""
+    },
+    content=[
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Donate",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": true,
+        "cta": [
+          {
+            "text": "Learn More",
+            "color": "text-link",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/hands-icon.svg') }}"
+        },
+        "title": "Become a Partner",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": true,
+        "cta": [
+          {
+            "text": "Learn More",
+            "color": "text-link",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Volunteer",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": true,
+        "cta": [
+          {
+            "text": "Learn More",
+            "color": "text-link",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    styles={
+      "module": {
+        "add_overlap": {
+          "overlap": "above"
+        },
+        "border": {
+          "radius": theme.global.borders.radius
+        },
+        "background": {
+          "bg_type": "image"
+        },
+        "padding": {
+          "desktop": {
+            "padding": {
+              "top": {
+                "value": 70
+              },
+              "bottom": {
+                "value": 70
+              },
+              "right": {
+                "value": 70
+              },
+              "left": {
+                "value": 70
+              }
+            }
+          }
+        }
+      },
+      "items": {
+        "space": 60
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

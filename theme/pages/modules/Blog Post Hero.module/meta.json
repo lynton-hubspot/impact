@@ -1,0 +1,11 @@
+{
+  "global": false,
+  "host_template_types": [
+    "BLOG_POST"
+  ],
+  "icon": "../../../assets/icons/modules/blog-post-hero.svg",
+  "label": "Hero - Blog Post",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A hero for blog post template to display blog post information."
+}

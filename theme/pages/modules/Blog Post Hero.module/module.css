@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+@charset "UTF-8";.hero-blog-post__content,.hero-blog-post__media{margin-left:auto;margin-right:auto}.hero-blog-post__content{width:90%;max-width:740px}.hero-blog-post__content .social-media__service{margin:0 .25em}.hero-blog-post__content a{text-decoration:none}.hero-blog-post__content a:focus-visible,.hero-blog-post__content a:hover{text-decoration:underline}.hero-blog-post__media{max-width:1280px;margin-top:3rem}.hero-blog-post__media img{display:block;margin-left:auto;margin-right:auto}.hero-blog-post__back{color:var(--base-color);font-size:1rem}.hero-blog-post__back:not(:hover):not(:focus):not(:focus-visible){background-image:linear-gradient(90deg,transparent,transparent);background-size:100% 1px;background-position:0 100%}.hero-blog-post__back::before{content:"‹";margin-right:3px}

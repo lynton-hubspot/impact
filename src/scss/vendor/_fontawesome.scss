@@ -1,0 +1,19 @@
+@import "../../../node_modules/@fortawesome/fontawesome-free/scss/fontawesome";
+
+$fontawesome-free: 'Font Awesome 5 Free';
+$fontawesome-brands: 'Font Awesome 5 Brands';
+
+@mixin fa($icon: '', $solid: true, $brand: false) {
+  @include fa-icon;
+
+  @if ($icon != '') {
+    content: fa-content($icon);
+  }
+
+  font-family: if($brand, $fontawesome-brands, $fontawesome-free);
+  font-weight: if($solid, 900, normal);
+}
+
+.fa {
+  margin-top: 0;
+}

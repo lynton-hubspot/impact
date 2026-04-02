@@ -1,0 +1,34 @@
+<!--
+  templateType: "global_partial"
+  isAvailableForNewContent: false
+  label: Blog Post Hero
+-->
+
+{% dnd_area "hero_content" %}
+  {% dnd_section
+    full_width=true,
+    background_image={
+      'backgroundPosition': 'BOTTOM_CENTER',
+      'backgroundSize': 'cover',
+      'imageUrl': get_asset_url('../../assets/images/paper-texture-bg.png')
+    }
+  %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module path="../modules/Progress Bar" %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module path="../modules/Blog Post Hero",
+          text={
+            "heading": "{{ content.name }}",
+            "subheading": ""
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+
+  {% dnd_section %}
+  {% end_dnd_section %}
+{% end_dnd_area %}

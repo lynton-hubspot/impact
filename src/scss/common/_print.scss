@@ -1,0 +1,53 @@
+@use "sass:map";
+
+@media print {
+  * {
+    color: var(--base-color) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    height: auto !important;
+  }
+
+  img {
+    max-height: 30vh !important;
+    width: auto !important;
+  }
+
+  .site-header {
+    position: static !important;
+  }
+
+  .no-print,
+  .site-header__menu,
+  .site-header__cta,
+  .site-header__toggle,
+  .site-footer__menu,
+  .social-media,
+  .page-nav,
+  .listing-nav,
+  .filters,
+  .button,
+  .parallax-mirror {
+    display: none !important;
+  }
+
+  ::after,
+  ::before {
+    background-color: transparent !important;
+    border: none !important;
+    background-image: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .widget-span {
+    width: 100% !important;
+    float: none !important;
+    margin-left: 0 !important;
+    min-height: 1px !important;
+
+    + .widget-span {
+      margin-top: 1.5em;
+    }
+  }
+}

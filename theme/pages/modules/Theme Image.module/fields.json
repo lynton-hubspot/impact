@@ -1,0 +1,188 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "image",
+    "label": "Image",
+    "required": false,
+    "locked": false,
+    "inline_help_text": "",
+    "help_text": "",
+    "responsive": false,
+    "resizable": true,
+    "show_loading" : false,
+    "type": "image",
+    "default": {
+      "src": "{{ get_asset_url('../../assets/images/impact-home-collage.png') }}",
+      "alt": null,
+      "loading": "lazy"
+    }
+  },
+  {
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "type" : "link",
+    "inline_help_text": "",
+    "help_text": "",
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "add_overlap",
+            "label": "Add Overlap",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "overlap",
+                "label": "Overlap",
+                "required": false,
+                "locked": false,
+                "display": "radio",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "below",
+                    "Overlap Section Below"
+                  ],
+                  [
+                    "above",
+                    "Overlap Section Above"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": null
+              },
+              {
+                "name": "overlap_height",
+                "label": "Overlap Height",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "Amount of the element you want to be in overlapping.",
+                "choices": [
+                  [
+                    "one-fourth",
+                    "One Fourth"
+                  ],
+                  [
+                    "one-third",
+                    "One Third"
+                  ],
+                  [
+                    "half",
+                    "Half"
+                  ],
+                  [
+                    "two-thirds",
+                    "Two Thirds"
+                  ],
+                  [
+                    "three-fourths",
+                    "Three Fourths"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "half"
+              }
+            ],
+            "type": "group",
+            "help_text": "Have this element overlap the section above or below it. The section you overlap must have a different background from the section the image is in for the overlap to be apparent.",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "animation",
+            "label": "Animation",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "none",
+                "None"
+              ],
+              [
+                "in",
+                "Fade In"
+              ],
+              [
+                "up",
+                "Fade In Up"
+              ],
+              [
+                "right",
+                "Fade In Right"
+              ],
+              [
+                "down",
+                "Fade In Down"
+              ],
+              [
+                "left",
+                "Fade In Left"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "none"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

@@ -1,0 +1,87 @@
+// This is an adaptation of a default file provided by HubSpot. It sets some defaults for images, classes for responsive videos, and a little fix for the page editor.
+img {
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  -ms-interpolation-mode: bicubic;
+  vertical-align: bottom;
+
+  &[style*="left"] {
+    margin-right: 1.5em;
+  }
+
+  &[style*="right"] {
+    margin-left: 1.5em;
+  }
+
+  &[style*="float"] {
+    margin-bottom: 1.5em;
+  }
+}
+
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+.hs-responsive-embed {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+  padding: 0;
+  padding-bottom: 56.25%;
+  margin: {
+    left: auto;
+    right: auto;
+  }
+
+  iframe,
+  object,
+  embed,
+  video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+  }
+
+  &-instagram {
+    padding-bottom: 116.01%;
+  }
+
+  &-pinterest {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+
+    iframe {
+      position: static;
+      width: auto;
+      height: auto;
+    }
+  }
+}
+
+iframe {
+  max-width: 100%;
+  border: 0;
+
+  &[src^="http://www.slideshare.net/slideshow/embed_code/"] {
+    width: 100%;
+  }
+}
+
+.hs_cos_wrapper_widget_container {
+  display: block;
+
+  > .hs_cos_wrapper_widget {
+    > .hs_cos_wrapper_widget {
+      @include center-container;
+      @include responsive-padding;
+
+      display: block;
+    }
+  }
+}

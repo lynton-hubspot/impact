@@ -1,0 +1,56 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.hero-blog-post {
+  $block: &;
+
+  &__content,
+  &__media {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__content {
+    width: 90%;
+    max-width: 740px;
+
+    .social-media__service {
+      margin: 0 0.25em;
+    }
+
+    a {
+      text-decoration: none;
+
+      @include hover-state {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__media {
+    max-width: 1280px;
+    margin-top: 3rem;
+
+    img {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__back {
+    color: var(--base-color);
+    font-size: 1rem;
+
+    &:not(:hover):not(:focus):not(:focus-visible) {
+      background-image: linear-gradient(90deg, transparent, transparent);
+      background-size: 100% 1px;
+      background-position: 0 100%;
+    }
+
+    &::before {
+      content: "\2039";
+      margin-right: 3px;
+    }
+  }
+}

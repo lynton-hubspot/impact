@@ -1,0 +1,18 @@
+<svg id="back-to-top" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_119" data-name="Rectangle 119" width="40" height="40" fill="none"/>
+    </clipPath>
+  </defs>
+  <rect id="Rectangle_117" data-name="Rectangle 117" width="40" height="40" fill="none"/>
+  <g id="Group_100" data-name="Group 100">
+    <g id="Group_99" data-name="Group 99" clip-path="url(#clip-path)">
+      <g id="Group_155" data-name="Group 155" transform="translate(38 -61)">
+        <g id="up-arrow" transform="translate(-35 64)">
+          <path id="Path_194" data-name="Path 194" d="M35.636,2.5H3.364a.864.864,0,0,0-.864.865V35.636a.864.864,0,0,0,.865.864H35.636a.864.864,0,0,0,.864-.865V3.364a.864.864,0,0,0-.865-.864Zm-.864,32.271H4.229V4.229H34.771Z" transform="translate(-2.5 -2.5)" fill="#383e47"/>
+          <path id="Path_195" data-name="Path 195" d="M19.364,14.229H33.195a.864.864,0,1,0,0-1.729H19.364a.864.864,0,1,0,0,1.729Zm7.527,3.136a.872.872,0,0,0-1.225,0l-4.609,4.609A.864.864,0,1,0,22.281,23.2l3.135-3.135V34.11a.864.864,0,0,0,1.729,0V20.061L30.279,23.2A.864.864,0,1,0,31.5,21.973Z" transform="translate(-9.28 -6.737)" fill="#383e47"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

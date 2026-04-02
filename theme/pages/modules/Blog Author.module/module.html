@@ -1,0 +1,67 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{% call modules.module_wrapper(module, "blog-author") %}
+  {% set author = blog_author || content.blog_author %}
+
+  {% if author.avatar || author.has_social_profiles %}
+    <div class="blog-author__profile">
+      <div class="blog-author__profile-avatar">
+        {{ fields.image_field(author.avatar) }}
+      </div>
+
+      <div class="blog-author__profile-social social-media">
+        {% set socials = [
+          {
+            "platform": "email",
+            "url": author.email,
+            "label": "Email " + content.blog_atuhor.display_name
+          },
+          {
+            "platform": "facebook",
+            "url": author.facebook,
+            "label": content.blog_atuhor.display_name + "'s " + "Facebook"
+          },
+          {
+            "platform": "linkedin",
+            "url": author.linkedin,
+            "label": content.blog_atuhor.display_name + "'s " + "Linkedin"
+          },
+          {
+            "platform": "twitter",
+            "url": author.twitter,
+            "label": content.blog_atuhor.display_name + "'s " + "Twitter"
+          },
+          {
+            "platform": "website",
+            "url": author.website,
+            "label": content.blog_atuhor.display_name + "'s " + "Website"
+          }
+        ] %}
+
+        {% for social in socials %}
+          {% if social.url %}
+            <a href="{{ social.url }}" target="_blank"
+                class="social-media__service social-media__service--{{ social.platform }}"
+                aria-label="{{ social.label }}">
+                {{ components.inline_svg(social.platform) }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if author.display_name || author.bio %}
+    {% call modules.theme_text(module, module.styles.text, "blog-author__bio", custom_text = true) %}
+      {% if author.display_name %}
+        <h6>{{ author.display_name }}</h6>
+      {% endif %}
+
+      {% if author.bio %}
+        <p>{{ author.bio }}</p>
+      {% endif %}
+    {% endcall %}
+  {% endif %}
+{% endcall %}

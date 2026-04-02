@@ -1,0 +1,387 @@
+[
+  {
+    "name": "socials",
+    "label": "Socials",
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": "platform",
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "platform",
+        "name": "platform",
+        "label": "Platform",
+        "required": true,
+        "display": "select",
+        "choices": [
+          [
+            "blog",
+            "Blog"
+          ],
+          [
+            "discord",
+            "Discord"
+          ],
+          [
+            "facebook",
+            "Facebook"
+          ],
+          [
+            "instagram",
+            "Instagram"
+          ],
+          [
+            "linkedin",
+            "LinkedIn"
+          ],
+          [
+            "pinterest",
+            "Pinterest"
+          ],
+          [
+            "reddit",
+            "Reddit"
+          ],
+          [
+            "tiktok",
+            "Tiktok"
+          ],
+          [
+            "youtube",
+            "YouTube"
+          ],
+          [
+            "twitter",
+            "X"
+          ],
+          [
+            "wechat",
+            "WeChat"
+          ],
+          [
+            "weibo",
+            "Weibo"
+          ],
+          [
+            "whatsapp",
+            "WhatsApp"
+          ],
+          [
+            "other",
+            "Other"
+          ]
+        ],
+        "type": "choice",
+        "default": "facebook"
+      },
+      {
+        "name": "icon_type",
+        "label": "Icon Type",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "<strong>Note:</strong> Icon color settings will not effect custom images.",
+        "help_text": "",
+        "choices": [
+          [
+            "fontawesome",
+            "Fontawesome"
+          ],
+          [
+            "custom_image",
+            "Custom Image"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "fontawesome",
+        "visibility": {
+          "controlling_field_path": "socials.platform",
+          "controlling_value_regex": "other",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "image_icon",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": false,
+        "resizable": false,
+        "show_loading" : false,
+        "type": "image",
+        "default": {
+          "size_type" : "auto",
+          "src": "",
+          "alt": null,
+          "loading": "disabled"
+        },
+        "visibility_rules": "ADVANCED",
+        "advanced_visibility": {
+          "boolean_operator": "AND",
+          "criteria": [
+            {
+              "controlling_field_path": "socials.platform",
+              "controlling_value_regex": "other",
+              "operator": "EQUAL"
+            },
+            {
+              "controlling_field_path": "socials.icon_type",
+              "controlling_value_regex": "custom_image",
+              "operator": "EQUAL"
+            }
+          ]
+        }
+      },
+      {
+        "name": "icon",
+        "label": "Icon",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "icon",
+        "default": {
+          "name": "tumblr",
+          "unicode": "f173",
+          "type": "REGULAR"
+        },
+        "visibility_rules": "ADVANCED",
+        "advanced_visibility": {
+          "boolean_operator": "AND",
+          "criteria": [
+            {
+              "controlling_field_path": "socials.platform",
+              "controlling_value_regex": "other",
+              "operator": "EQUAL"
+            },
+            {
+              "controlling_field_path": "socials.icon_type",
+              "controlling_value_regex": "fontawesome",
+              "operator": "EQUAL"
+            }
+          ]
+        }
+      },
+      {
+        "name": "link",
+        "label": "Link",
+        "required": true,
+        "supported_types": [
+          "EXTERNAL"
+        ],
+        "type": "url",
+        "default": {
+          "type": "EXTERNAL",
+          "href": "https://www.facebook.com"
+        }
+      },
+      {
+        "name": "aria",
+        "label": "Link Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "help_text": "Accessible text to let screen reader users know where the link leads.",
+        "default": "Visit us on Facebook"
+      }
+    ],
+    "tab": "CONTENT",
+    "type": "group",
+    "default": [
+      {
+        "platform": "facebook",
+        "link": {
+          "href": "https://facebook.com"
+        },
+        "aria": "Visit us on Facebook"
+      },
+      {
+        "platform": "twitter",
+        "link": {
+          "href": "https://twitter.com"
+        },
+        "aria": "Visit us on Twitter"
+      },
+      {
+        "platform": "linkedin",
+        "link": {
+          "href": "https://linkedin.com"
+        },
+        "aria": "Visit us on LinkedIn"
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "type": "group",
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          }
+        ]
+      },
+      {
+        "id": "enclose",
+        "name": "enclose",
+        "label": "Enclose Icons?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "Adds a background and padding around the icons.",
+        "default": true
+      },
+      {
+        "name": "color",
+        "label": "Color",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "color",
+        "visibility": {
+          "hidden_subfields": {
+            "opacity": true
+          }
+        }
+      },
+      {
+        "name": "hover_color",
+        "label": "Hover Color",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "color",
+        "visibility": {
+          "hidden_subfields": {
+            "opacity": true
+          }
+        }
+      },
+      {
+        "name": "bg_color",
+        "label": "Background Color",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "color",
+        "visibility": {
+          "controlling_field": "enclose",
+          "operator": "EQUAL",
+          "controlling_value_regex": true,
+          "hidden_subfields": {
+            "opacity": true
+          }
+        }
+      },
+      {
+        "name": "bg_hover_color",
+        "label": "Background Hover Color",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "color",
+        "visibility": {
+          "controlling_field": "enclose",
+          "operator": "EQUAL",
+          "controlling_value_regex": true,
+          "hidden_subfields": {
+            "opacity": true
+          }
+        }
+      },
+      {
+        "name": "border",
+        "label": "Border",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "style",
+            "label": "Style",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "border",
+            "allow_custom_border_sides": false
+          },
+          {
+            "name": "hover_color",
+            "label": "Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "visibility": {
+              "hidden_subfields": {
+                "opacity": true
+              }
+            }
+          },
+          {
+            "label": "Radius",
+            "name": "radius",
+            "type": "number",
+            "display": "number",
+            "suffix": "px",
+            "max": null,
+            "min": null
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "enclose",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": {}
+      }
+    ]
+  }
+]

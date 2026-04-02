@@ -1,0 +1,90 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.items.icon_height, module.styles.items.icon_color.color,module.styles.items.space]) -%}
+  .featured-plain {
+    {{ fields.variable(module.styles.items.icon_height, module.styles.items.icon_height~"px", "max-height") }}
+    {{ fields.variable(module.styles.items.icon_color.color, module.styles.items.icon_color.color, "icon-color") }}
+    {{ fields.variable(module.styles.items.space, module.styles.items.space + "px", "gutter") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "featured-plain featured-plain__"~module.layout.heading_placement) %}
+  {{ "<div class='featured-plain__wrapper row-fluid'>" if module.layout.heading_placement != "top" }}
+
+    {% set heading_classes = "heading" %}
+    {% if module.layout.heading_placement != "top" %}
+      {% set heading_classes = heading_classes~" widget-span span5" %}
+    {% endif %}
+
+    {{ modules.theme_text(module.heading, module.styles.heading, heading_classes) }}
+
+    {% if module.content|length > 0 %}
+      <div class="featured-plain__items
+                  text--{{ module.styles.items.alignment }}
+                  {{ 'widget-span span7' if module.layout.heading_placement != 'top' }}
+                  {{ 'featured-plain__eyebrow-spacing' if module.heading.eyebrow }}">
+        {% for content in module.content|slice(module.layout.columns_per_row) %}
+          <div class="row-fluid">
+            {% for item in content %}
+              <div class="widget-span span{{ 12 // module.layout.columns_per_row }}">
+                <div class="featured-plain--item
+                            featured-plain--item-{{ module.layout.icon_placement }}
+                            {{ 'row-fluid' if module.layout.icon_placement != 'top' }}">
+
+                  {% if item.icon_type != "none" && module.layout.icon_placement != "heading" %}
+                    <div class="featured-plain--item-icon {{ 'widget-span span3' if module.layout.icon_placement != 'top' }}">
+                      {% if item.icon_type == "custom" %}
+                        {{ fields.image_field(item.custom_icon) }}
+                      {% else item.icon_type == "fontawesome" %}
+                        {{ fields.icon_field(item.icon) }}
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if item.text || item.add_cta || item.title %}
+                    {% set text_classes = utility.set_classes([
+                      {
+                        "class": "featured-plain--item-text",
+                        "setting": true
+                      },
+                      {
+                        "class": "widget-span span9",
+                        "setting": module.layout.icon_placement != 'top'
+                      }
+                    ]) %}
+
+                    {% call modules.theme_text(item, module.styles.items, text_classes, custom_text=true) %}
+                      {% if item.title %}
+                        <h3 class="{{ 'h6' if module.layout.icon_placement == 'heading' else 'h5' }}">
+                          {% if module.layout.icon_placement == "heading" %}
+                            <span class="featured-plain--item-icon">
+                              {% if item.icon_type == "custom" %}
+                                {{ fields.image_field(item.custom_icon) }}
+                              {% else item.icon_type == "fontawesome" %}
+                                {{ fields.icon_field(item.icon) }}
+                              {% endif %}
+                            </span>
+                          {% endif %}
+
+                          {{ item.title }}
+                        </h3>
+                      {% endif %}
+
+                      {% if item.text %}
+                        <p>{{ item.text }}</p>
+                      {% endif %}
+                    {% endcall %}
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  {{ "</div>" if module.layout.heading_placement != "top" }}
+{% endcall %}

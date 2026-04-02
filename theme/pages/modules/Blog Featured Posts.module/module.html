@@ -1,0 +1,139 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.image.aspect_ratio, module.styles.image.radius]) -%}
+  .featured-resource {
+    {{ fields.variable(module.styles.image.aspect_ratio, module.styles.image.aspect_ratio, "aspect-ratio") }}
+    {{ fields.variable(module.styles.image.radius, module.styles.image.radius ~ "px", "custom-radius") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, classes) %}
+  {% macro featured_resource(resource) %}
+    <article class="featured-resource click-control-item image-hover--{{ module.styles.image.hover_animation }}">
+      {% if resource.featured_image %}
+        <div class="featured-resource__image">
+          <img src="{{ resize_image_url(resource.featured_image, 0, 500) }}" alt="{{ resource.feautred_image.alt }}" class="image-hover--image" loading="lazy" />
+        </div>
+      {% endif %}
+
+      <div class="featured-resource__body">
+        <div class="featured-resource__top">
+          {% if resource.topic_list && module.layout.tags != "none" %}
+            <span class="featured-resource__tag card-tag">
+              {% macro tag_link(tag_slug) %}
+                {% set render_link = resource.parent_blog.absolute_url + '/tag/' + tag_slug %}
+                {{ render_link }}
+              {% endmacro %}
+
+              {% if module.layout.tags == "single" %}
+                <a href="{{ tag_link(resource.topic_list[0].slug) }}">{{ resource.topic_list[0].name }}</a>
+              {% elif module.layout.tags == "all" %}
+                {% for tag in resource.topic_list %}
+                  <a href="{{ tag_link(tag.slug) }}">{{ tag.name }}</a>{% if not loop.last %} | {% endif %}
+                {% endfor %}
+              {% endif %}
+            </span>
+          {% endif %}
+
+          <h2 class="featured-resource__title h6">
+            {% if resource.absolute_url %}
+              {% set url = {"url": {"href": resource.absolute_url}} %}
+              {{ fields.link_field(url, resource.name, class = "click-control-element") }}
+            {% else %}
+              {{ resource.name }}
+            {% endif %}
+          </h2>
+
+          {% unless module.layout.hide_summary %}
+            {% if resource[module.layout.summary_type] %}
+              <div class="featured-resource__summary">
+                {{ resource[module.layout.summary_type] }}
+              </div>
+            {% endif %}
+          {% endunless %}
+        </div>
+
+        {% unless (module.layout.hide_author && module.layout.hide_date) %}
+          <div class="featured-resource__author">
+            {% if module.layout.hide_author && !module.layout.hide_date %}
+              <div class="featured-resource__author-info">
+                <p>
+                  {{ resource.publish_date_localized }}
+                </p>
+              </div>
+            {% else %}
+              <div class="featured-resource__author-avatar">
+                <img src="{{ resource.blog_author.avatar }}" alt="" loading="lazy" />
+              </div>
+
+              <div class="featured-resource__author-info">
+                <p>
+                  <strong>{{ resource.blog_author.display_name }}</strong>
+                  {% if !module.layout.hide_date %}
+                    <br>{{ resource.publish_date_localized }}
+                  {% endif %}
+                </p>
+              </div>
+            {% endif %}
+          </div>
+        {% endunless %}
+      </div>
+    </article>
+  {% endmacro %}
+
+  {% set post_num = module.layout.number_posts %}
+
+  {% macro render_posts(posts) %}
+    <div class="featured-resources" data-num="{{ post_num }}">
+      {% if post_num == 2 %}
+        <div class="widget-span span6">{{ featured_resource(posts[0]) }}</div>
+        <div class="widget-span span6">{{ featured_resource(posts[1]) }}</div>
+      {% elif post_num == 3 %}
+        <div class="widget-span span8 featured-resource__large">{{ featured_resource(posts[0]) }}</div>
+        <div class="widget-span span4">
+          {% for post in posts %}
+            {% if loop.index != 1 %}
+              {{ featured_resource(post) }}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% elif post_num == 4 %}
+        <div class="widget-span span6">
+          {{ featured_resource(posts[0]) }}
+          {{ featured_resource(posts[1]) }}
+        </div>
+
+        <div class="widget-span span6">
+          {{ featured_resource(posts[2]) }}
+          {{ featured_resource(posts[3]) }}
+        </div>
+      {% else %}
+        {% for post in posts %}
+          <div class="featured-resource__full">{{ featured_resource(post) }}</div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  {% endmacro %}
+
+  {% set blog = 'default' %}
+
+  {% if module.blog %}
+    {% set blog = module.blog %}
+  {% endif %}
+
+  {% if module.featured_type == "popular" %}
+    {% set pop_posts = blog_popular_posts(blog, post_num, 'popular_past_year') %}
+    {{ render_posts(pop_posts) }}
+  {% elif module.featured_type == "recent" %}
+    {% set rec_posts = blog_recent_posts(blog, post_num) %}
+    {{ render_posts(rec_posts) }}
+  {% elif module.featured_type == "tag" %}
+    {% set tag_posts = blog_recent_tag_posts(blog, module.blog_tag, post_num) %}
+    {{ render_posts(tag_posts) }}
+  {% elif module.featured_type == "manual" %}
+    {% set posts = module.pages %}
+    {{ render_posts(content_by_ids(posts)) }}
+  {% endif %}
+{% endcall %}

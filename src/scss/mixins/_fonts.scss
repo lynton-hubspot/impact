@@ -1,0 +1,67 @@
+@use "sass:map";
+
+@mixin font-styles($styles) {
+  @each $property, $value in $styles {
+    @if $property != mobile {
+      #{$property}: #{$value};
+    }
+  }
+
+  @if map.has-key($styles, mobile) {
+    $mobile: map.get($styles, mobile);
+
+    @include bp(tablet-portrait, true) {
+      @each $property, $value in $mobile {
+        #{$property}: #{$value};
+      }
+    }
+  }
+
+  @if (map.has-key($styles, line-height)) {
+    --line-height: #{map.get($styles, line-height)};
+  }
+}
+
+@mixin font-face($style-name, $path, $weight: "", $style: "") {
+  $filepath: "../" + $path;
+
+  @font-face {
+    font-family: $style-name;
+    src: url($filepath + ".eot");
+    src: url($filepath + ".eot?#iefix") format('embedded-opentype'), url($filepath + ".woff") format('font-woff'), url($filepath + ".ttf")  format('truetype');
+
+    @if $weight != "" {
+      font-weight: $weight;
+    }
+
+    @if $style != "" {
+      font-style: $style;
+    }
+  }
+}
+
+@mixin heading-elements($additional-selectors: '') {
+  $selector: 'h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, ' + $additional-selectors;
+  #{$selector} { @content; }
+}
+
+@mixin font($size) {
+  font: var(--#{$size}-font);
+  letter-spacing: var(--#{$size}-letter-spacing);
+  color: var(--#{$size}-color);
+
+  @include bp(tablet, true) {
+    font-size: var(--#{$size}-mobile-size);
+    line-height: var(--#{$size}-mobile-line-height);
+  }
+}
+
+@mixin eyebrow {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 0.75px;
+  line-height: 1.5;
+  margin-bottom: 1em;
+  color: var(--text-color);
+}

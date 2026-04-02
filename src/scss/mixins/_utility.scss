@@ -1,0 +1,100 @@
+@import "../variables/misc-variables";
+
+@mixin center-container($width: var(--max-width)) {
+  max-width: 90%;
+  width: $width;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@mixin stick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+}
+
+@mixin un-hidden {
+  position: static;
+  overflow: visible;
+  clip: auto;
+  height: auto;
+  width: auto;
+  margin: auto;
+}
+
+@mixin un-button {
+  background-color: transparent;
+  background-image: none;
+  border-radius: 0;
+  border: none;
+  font-family: inherit;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+@mixin hover-state($additional-selectors: '', $active: false, $focus-visible: true, $focus: false) {
+  $selector: '&:hover, ';
+
+  @if ($active) {
+    $selector: $selector + '&:active, ';
+  }
+
+  @if ($focus) {
+    $selector: $selector + '&:focus, ';
+  }
+
+  @if ($focus-visible) {
+    $selector: $selector + '&:focus-visible, ';
+  }
+
+  $selector: $selector + $additional-selectors;
+
+  #{$selector} {
+    @content;
+  }
+}
+
+@function file($file-path, $theme: true) {
+  @if ($portal-id == 0) {
+    @error('Please set the $portal-id variable in variables/_misc-variables.scss.');
+  }
+
+  $base-path: '//cdn2.hubspot.net/hubfs/' + $portal-id + '/';
+
+  @if ($theme) {
+    @if ($theme-slug == 'theme') {
+      @error('Please set the $theme-slug variable in variables/_misc-variables.scss.');
+    }
+
+    $base-path: $base-path + 'raw_assets/public/' + $theme-slug + '/';
+  }
+
+  @return $base-path + $file-path;
+}
+
+@mixin underline-inactive($color, $height) {
+  background-image: linear-gradient(var($color), var($color));
+  background-position: 0 100%;
+  background-size: 0 $height;
+  transition: background 300ms ease;
+}
+
+@mixin underline-active($color, $height) {
+  color: var($color);
+  background-size: 100% $height;
+}

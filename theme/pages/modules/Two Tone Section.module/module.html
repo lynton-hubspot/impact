@@ -1,0 +1,49 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([
+  (module.styles.text.padding.desktop.css && module.styles.text.padding.desktop.css is not string_containing "padding: 0px"),
+  (module.styles.text.padding.mobile.css && module.styles.text.padding.mobile.css is not string_containing "padding: 0px"),
+  module.styles.text.bg_color.color,
+  module.styles.image.radius
+]) -%}
+  .two-tone {
+    {{ fields.padding(module.styles.text.padding.desktop, "desktop") }}
+    {{ fields.padding(module.styles.text.padding.mobile, "mobile") }}
+    {{ fields.background(module.styles.text, "color") }}
+    {{ fields.variable(module.styles.image.radius, module.styles.image.radius ~ "px", "custom-radius") }}
+  }
+{%- endcall -%}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "two-tone",
+    "setting": true
+  },
+  {
+    "class": "placement--no-margin",
+    "setting": (module.layout.placement || module.layout.mobile_placement)
+  },
+  {
+    "class": "placement--"~module.layout.placement,
+    "setting": module.layout.placement
+  },
+  {
+    "class": "placement-mobile--"~module.layout.mobile_placement,
+    "setting": module.layout.mobile_placement
+  }
+]) %}
+
+{% call modules.module_wrapper(module, classes) %}
+  <div class="two-tone__media widget-span">
+    {{ fields.image_field(module.image, args={animation: module.styles.image.animation}) }}
+  </div>
+
+  <div class="two-tone__content widget-span">
+    <div class="two-tone__content-wrapper">
+      {{ modules.theme_text(module.text, module.styles.text) }}
+    </div>
+  </div>
+{% endcall %}

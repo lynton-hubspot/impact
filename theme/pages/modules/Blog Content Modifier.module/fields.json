@@ -1,0 +1,53 @@
+[
+  {
+    "name": "sidebar_toggle",
+    "label": "Hide Sidebar",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "",
+    "help_text": "",
+    "export_to_template_context": true,
+    "default": false
+  },
+  {
+    "name": "cta_toggle",
+    "label": "Hide Call to Action Box",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "",
+    "help_text": "",
+    "export_to_template_context": true,
+    "default": false
+  },
+  {
+    "name": "author_toggle",
+    "label": "Hide Author Info",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "",
+    "help_text": "",
+    "export_to_template_context": true,
+    "default": false
+  },
+  {
+    "name": "styles",
+    "label": "Styles",
+    "children": [
+      {
+        "name": "seriously",
+        "label": "Pointless",
+        "required": false,
+        "locked": true,
+        "type": "boolean",
+        "inline_help_text": "This field is simply to appease the new guidelines set by HubSpot. This module does not have any visual presentation and thus nothing to style.",
+        "help_text": "",
+        "default": false
+      }
+    ],
+    "type": "group",
+    "tab": "STYLE"
+  }
+]

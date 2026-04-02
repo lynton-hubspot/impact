@@ -1,0 +1,9 @@
+theme/assets/css/vertical-style.css
+theme/assets/js/*
+theme/assets/images/*
+theme/assets/vue-components/*
+file-manager/optimized
+node_modules
+*.log
+.DS_Store
+hubspot.config.yml

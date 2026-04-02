@@ -1,0 +1,34 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.module.max_width]) -%}
+  .hero-full {
+    {{ fields.variable(module.styles.module.max_width, module.styles.module.max_width + "px", "max-width") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "hero-full", settings = module.styles.module, overlap = false) %}
+  <div class="container">
+    <div class="hero-full__text">
+      {{ modules.theme_text(module.text, module.styles.text) }}
+      {{ modules.logos(module.logos_section, module.layout.logos, module.styles.text.dark_mode )}}
+    </div>
+
+    {% unless module.media.type == "none" %}
+      {% if module.styles.media.overlap_height && module.styles.media.overlap_height != 'no-overlap' %}
+        {% set overlap_classes = "overlap-below overlap--"~module.styles.media.overlap_height %}
+      {% endif %}
+
+      {% if module.styles.media.animation && module.styles.media.animation != 'none' %}
+        {% set animation = "animate animate--fade-"~module.styles.media.animation %}
+      {% endif %}
+
+      <div class="hero-full__media">
+        <div class="{{ overlap_classes }}">
+          {{ modules.media(module.media, animation = animation) }}
+        </div>
+      </div>
+    {% endunless %}
+  </div>
+{% endcall %}

@@ -1,0 +1,19 @@
+<svg id="progress-bar" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_170" data-name="Rectangle 170" width="40" height="40" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Group_170" data-name="Group 170">
+    <g id="Group_169" data-name="Group 169" clip-path="url(#clip-path)">
+      <path id="Path_271" data-name="Path 271" d="M37.851,24.731a1.785,1.785,0,0,1-.092.186,1.785,1.785,0,0,0,.092-.186" fill="#0f1113"/>
+      <path id="Path_272" data-name="Path 272" d="M37.657,25.1c-.018.026-.04.049-.059.074.019-.025.041-.048.059-.074" fill="#0f1113"/>
+    </g>
+  </g>
+  <g id="Group_172" data-name="Group 172">
+    <g id="Group_171" data-name="Group 171" clip-path="url(#clip-path)">
+      <path id="Path_273" data-name="Path 273" d="M27.331,16.5H6.943a.747.747,0,0,0-.745.745v5.511a.747.747,0,0,0,.745.745H27.331a.747.747,0,0,0,.745-.745V17.245a.747.747,0,0,0-.745-.745" fill="#2a3037"/>
+      <path id="Path_274" data-name="Path 274" d="M35.632,13.809a.868.868,0,0,1,.867.867V25.325a.868.868,0,0,1-.867.867H4.368a.868.868,0,0,1-.868-.867V14.676a.868.868,0,0,1,.868-.867Zm0-1.5H4.368A2.367,2.367,0,0,0,2,14.675H2V25.325a2.367,2.367,0,0,0,2.367,2.367H35.632A2.367,2.367,0,0,0,38,25.326h0V14.676a2.367,2.367,0,0,0-2.367-2.367h0" fill="#2a3037"/>
+    </g>
+  </g>
+</svg>

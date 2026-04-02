@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="social-follow" transform="translate(-896 -225)">
+    <rect id="Rectangle_108" data-name="Rectangle 108" width="40" height="40" transform="translate(896 225)" fill="none"/>
+    <g id="Group_90" data-name="Group 90" transform="translate(0.048 188)">
+      <g id="Group_57" data-name="Group 57" transform="translate(-2.8 -127.289)">
+        <rect id="Rectangle_76" data-name="Rectangle 76" width="3.278" height="11.8" rx="1.639" transform="translate(927.261 168.389)" fill="#383e47"/>
+        <rect id="Rectangle_77" data-name="Rectangle 77" width="3.278" height="11.8" rx="1.639" transform="translate(934.8 172.65) rotate(90)" fill="#383e47"/>
+      </g>
+      <path id="Path_36" data-name="Path 36" d="M178.924,176.579a6.91,6.91,0,1,0-7.209,0c-8.532,1.44-8.7,7.924-8.7,7.924a22.468,22.468,0,0,0,24.616,0S187.456,178.02,178.924,176.579Z" transform="translate(736.94 -115.174)" fill="#383e47"/>
+    </g>
+  </g>
+</svg>

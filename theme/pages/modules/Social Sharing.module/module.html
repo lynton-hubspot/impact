@@ -1,0 +1,74 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/modules.html' as modules %}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "social-share",
+    "setting": true
+  },
+  {
+    "class": "social-share--sticky",
+    "setting": module.layout.make_sticky && module.layout.direction == "vertical"
+  },
+  {
+    "class": "social-share--"~module.layout.position,
+    "setting": module.layout.position && module.layout.direction == "horizontal"
+  },
+  {
+    "class": "social-share--mobile-"~module.layout.mobile_position,
+    "setting": module.layout.mobile_position
+  },
+  {
+    "class": "social-share--"~module.layout.direction,
+    "setting": module.layout.direction
+  }
+]) %}
+
+{% call modules.module_wrapper(module, classes) %}
+  {% if module.share_label %}
+    {% call modules.theme_text(module.share_label, module.styles.text, "social-media__label", ctas=false,custom_text=true) %}
+      <p>{{ module.share_label }}</p>
+    {% endcall %}
+  {% endif %}
+
+  {% set url = module.custom_share_url.href|urlencode or content.absolute_url|urlencode %}
+  {% set text = module.custom_share_text|urlencode or content.html_title|urlencode %}
+  {% set image = module.custom_share_image.src|urlencode or content.featured_image|urlencode %}
+
+  {% set share_urls = [
+    {
+      "platform": "twitter",
+      "share":"https://twitter.com/intent/tweet/?text=" + text + "&url=" + url
+    },
+    {
+      "platform": "facebook",
+      "share": "https://www.facebook.com/sharer/sharer.php?u=" + url
+    },
+    {
+      "platform": "linkedin",
+      "share": "https://www.linkedin.com/sharing/share-offsite/?url=" + url
+    },
+    {
+      "platform": "pinterest",
+      "share": "http://pinterest.com/pin/create/button/?url=" + url + "&media=" + image + "&description=" + text
+    },
+    {
+      "platform": "email",
+      "share": "mailto:?subject=" + text|replace('+', '%20') + "&body=" + url
+    }
+  ] %}
+
+  {% set socials = [] %}
+
+  {% for social in module.platforms %}
+    {% do socials.append({
+      "platform": social.platform,
+      "link": {
+        "href": social.download.href if social.platform == "download" else share_urls|selectattr('platform', 'equalto', social.platform)|map(attribute='share')|join()
+      },
+      "aria": social.aria
+    }) %}
+  {% endfor %}
+
+  {{ modules.socials(socials, "", module.styles.icons) }}
+{% endcall %}

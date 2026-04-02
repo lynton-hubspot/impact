@@ -1,0 +1,23 @@
+{
+  "label": "Impact",
+  "preview_path": "./pages/templates/style-guide.html",
+  "screenshot_path": "./assets/screenshots/thumbnail.png",
+  "version": "1.0",
+  "author": {
+    "name": "Lynton",
+    "email": "support@lyntonweb.com",
+    "url": "https://www.lyntonweb.com"
+  },
+  "documentation_url": "https://themes.lyntonweb.com/knowledge/impact",
+  "example_url": "https://themes.lyntonweb.com/impact",
+  "responsive_breakpoints": [
+    {
+      "name": "mobile",
+      "mediaQuery": "@media (max-width: 768px)",
+      "previewWidth": {
+        "value": 477
+      }
+    }
+  ],
+  "enable_domain_stylesheets": false
+}

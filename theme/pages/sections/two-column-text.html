@@ -1,0 +1,36 @@
+<!--
+  templateType: section
+  label: Two Column - Text
+  description: "Simple two columns with text."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/two-col-text.png
+-->
+
+{% dnd_section max_width=1200, padding={{ context.padding || "{'top': 60, 'bottom': 60}" }} %}
+  {% dnd_column width=5 %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Rich Text",
+          eyebrow="",
+          heading="More time to focus on what matters most, impacting the world around you.",
+          heading_level="h4",
+          subheading="",
+          text="",
+          add_cta=false
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=7, offset=5 %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Rich Text",
+          eyebrow="",
+          heading="",
+          subheading="",
+          text="<p>Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede.</p><p>Donec nec justo eget felis facilisis fermentum. Aliquam porttitor mauris sit amet orci. Aenean dignissim pellentesque felis.</p>",
+          add_cta=false
+        %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

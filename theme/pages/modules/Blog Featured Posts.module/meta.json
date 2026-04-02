@@ -1,0 +1,11 @@
+{
+  "global": false,
+  "host_template_types": [
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/blog-featured-posts.svg",
+  "label": "Blog Featured Posts",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "Displays a few blog posts by most recent, most popular, particular tags or manually chosen."
+}

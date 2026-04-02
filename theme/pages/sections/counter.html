@@ -1,0 +1,25 @@
+<!--
+  templateType: section
+  label: Counter
+  description: "Stats with a count up animation and icon."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/counter.png
+-->
+
+{% dnd_section
+  padding={'top': 140, 'bottom': 140},
+  background_image={
+    'backgroundPosition': 'BOTTOM_CENTER',
+    'backgroundSize': 'cover',
+    'imageUrl': get_asset_url('../../assets/images/paper-texture-bg.png')
+  }
+%}
+  {% dnd_module path="../modules/Counter",
+    section_id="main-body",
+    styles={
+      "heading": {
+        "eyebrow_color": "--text-color"
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

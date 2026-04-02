@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_161" data-name="Rectangle 161" width="32.904" height="34.667" fill="#383e47"/>
+    </clipPath>
+  </defs>
+  <g id="theme-image" transform="translate(-75 -199)">
+    <g id="theme">
+      <g id="pricing-boxes" transform="translate(-376 -26)">
+        <rect id="Rectangle_103" data-name="Rectangle 103" width="40" height="40" transform="translate(451 225)" fill="none"/>
+      </g>
+      <g id="Group_173" data-name="Group 173" transform="translate(79 202)">
+        <g id="Group_172" data-name="Group 172" clip-path="url(#clip-path)">
+          <path id="Path_224" data-name="Path 224" d="M25.615,137.469a.854.854,0,1,0,1.33-.069.9.9,0,0,0-1.33.069" transform="translate(-23.413 -126.643)" fill="#383e47"/>
+          <path id="Path_225" data-name="Path 225" d="M16.93,184.656l9.487,19.469a.824.824,0,0,0,1.1.38l1.408-.686,1.724-.84,2.056-1a.824.824,0,0,0,.222-1.323Z" transform="translate(-15.634 -170.525)" fill="#383e47"/>
+          <path id="Path_226" data-name="Path 226" d="M10.3,205.365l2.225,18.227a.824.824,0,0,0,.918.718l4.6-.561a.824.824,0,0,0,.641-1.179Z" transform="translate(-9.513 -189.65)" fill="#383e47"/>
+          <path id="Path_227" data-name="Path 227" d="M211.978,179.337a.7.7,0,1,0-.993,0,.7.7,0,0,0,.993,0" transform="translate(-194.65 -164.507)" fill="#383e47"/>
+          <path id="Path_228" data-name="Path 228" d="M176.149,200.3l-2.734.733.314-1.173a.268.268,0,0,0-.358-.358l-1.39.375-.41.11a.268.268,0,0,0-.131.489l3.678,3.678v0a.268.268,0,0,0,.489-.131l.9-3.362a.306.306,0,0,0-.051-.307.312.312,0,0,0-.308-.052" transform="translate(-158.213 -184.21)" fill="#383e47"/>
+          <path id="Path_229" data-name="Path 229" d="M11.6.192a.749.749,0,0,0-1.054.055l-10.3,10.3A.749.749,0,0,0,.192,11.6L21.114,32.52a1.5,1.5,0,0,0,2.109-.109l9.189-9.189a1.5,1.5,0,0,0,.109-2.109ZM3.469,11.955a.9.9,0,0,1-1.33.069.9.9,0,0,1,.062-1.2.9.9,0,0,1,1.33-.069.9.9,0,0,1-.062,1.2m20.85,5.928-6.211,6.211a.8.8,0,0,1-1.13,0l-7.9-7.9a.8.8,0,0,1,0-1.13l6.211-6.211h0a.8.8,0,0,1,1.128,0l7.9,7.9h0a.8.8,0,0,1,0,1.128" transform="translate(0 0)" fill="#383e47"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

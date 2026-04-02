@@ -1,0 +1,15 @@
+.hs-inline-edit {
+  body {
+    padding-top: 0 !important;
+
+    .site-header {
+      position: static;
+    }
+
+    .editor-notice {
+      max-width: 700px;
+      margin: 25px auto;
+      text-align: center;
+    }
+  }
+}

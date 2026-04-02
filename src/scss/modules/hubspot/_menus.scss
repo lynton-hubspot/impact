@@ -1,0 +1,45 @@
+.hs-menu-wrapper {
+  ul {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      margin-top: 0;
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+
+      a {
+        color: inherit;
+        display: block;
+        text-decoration: none;
+        position: relative;
+      }
+    }
+  }
+
+  &.hs-menu-flow-horizontal {
+    ul {
+      @include bp(tablet) {
+        display: flex;
+      }
+
+      li {
+        a {
+          display: inline-block;
+        }
+
+        + li {
+          margin-top: 0.5rem;
+
+          @include bp(tablet) {
+            margin-top: 0;
+            margin-left: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}

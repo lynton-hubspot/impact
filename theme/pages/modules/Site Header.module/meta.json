@@ -1,0 +1,21 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/site-header.svg",
+  "label": "Site Header",
+  "js_assets": [
+    {
+      "path": "../../../assets/vue-components/SearchForm.js"
+    },
+    {
+      "path": "../../../assets/vue-components/SearchResults.js"
+    }
+  ],
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": false,
+  "inline_help_text": "Main header for your site. Includes options for call to actions, language switcher, and search."
+}

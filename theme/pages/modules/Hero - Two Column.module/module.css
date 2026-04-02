@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.hero{position:relative}.hero__down{margin:0 auto;display:block;width:100px;text-align:center;position:absolute;left:0;right:0;top:calc(100% - 75px)}.hero__down svg{margin-top:0}.hero__down::before{content:"";display:block;position:relative;z-index:2;width:1px;height:75px;background-color:#fff;margin:0 auto}.hero .goal-progress{margin-top:2.5rem}@media (min-width:801px){.hero--left .hero__media{order:1;margin-left:0}}@media (min-width:801px){.hero--left .hero__text{order:2;margin-left:var(--gutter)}}@media (min-width:1280px){.hero--right .hero__text{padding-right:var(--gutter)}}@media not screen and (min-width:801px){.hero--mobile-above .container{display:flex;flex-direction:column}.hero--mobile-above .hero__media{order:1;margin-top:0!important}.hero--mobile-above .hero__text{order:2;margin-top:2rem}}.hero .hs_cos_wrapper_type_logo{display:block;margin-bottom:2.75rem}.hero .logos{margin-top:50px;margin-left:auto;margin-right:auto;text-align:center}.hero .logos__list{justify-content:center}@media not screen and (min-width:801px){.hero__media{margin-top:2rem}}@media (min-width:801px){.hero__media .theme-form{max-width:520px}}

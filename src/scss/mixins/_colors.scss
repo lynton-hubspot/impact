@@ -1,0 +1,7 @@
+@mixin color-vars($colors, $exclude: ()) {
+  @each $prop, $color in $colors {
+    @if (not index($exclude, $prop)) {
+      --#{$prop}-color: #{$color};
+    }
+  }
+}

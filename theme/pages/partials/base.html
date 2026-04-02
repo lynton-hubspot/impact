@@ -1,0 +1,42 @@
+<!--
+  templateType: none
+-->
+
+{% import '../macros/utility.html' as utility %}
+{% import '../macros/fields.html' as fields %}
+{% import '../macros/components.html' as components %}
+{% import '../macros/modules.html' as modules %}
+
+<!doctype html>
+<html class="no-js" lang="{{ html_lang }}" {{ html_lang_dir }}>
+  <head>
+    {% include './global-head.html' %}
+
+    {% block seo_meta %}
+      {{ standard_header_includes }}
+    {% endblock %}
+
+    {% block head %}{% endblock %}
+  </head>
+
+  <body class="{{ builtin_body_classes }} {{ template_body_classes }}">
+    {% block globals %}{% endblock %}
+
+    {% block header %}
+      {% global_partial path="{{ './header.html' }}" %}
+    {% endblock header %}
+
+    <div class="screen-reader-text" id="aria-live-polite" aria-live="polite"></div>
+    <div class="screen-reader-text" id="aria-live-assertive" aria-live="assertive"></div>
+
+    <main id="body" class="body-wrapper" tabindex="-1">
+      {% block body %}{% endblock body %}
+    </main>
+
+    {% block footer %}
+      {% global_partial path="{{ './footer.html' }}" %}
+    {% endblock footer %}
+
+    {{ standard_footer_includes }}
+  </body>
+</html>

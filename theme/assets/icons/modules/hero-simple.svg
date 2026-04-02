@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_158" data-name="Rectangle 158" width="36" height="24" fill="#383e47"/>
+    </clipPath>
+  </defs>
+  <g id="hero-simple" transform="translate(-451 -225)">
+    <rect id="Rectangle_103" data-name="Rectangle 103" width="40" height="40" transform="translate(451 225)" fill="none"/>
+    <g id="Group_163" data-name="Group 163" transform="translate(453 233)">
+      <g id="Group_163-2" data-name="Group 163" clip-path="url(#clip-path)">
+        <path id="Path_214" data-name="Path 214" d="M1,6H35a1,1,0,0,0,1-1V1a1,1,0,0,0-1-1H1A1,1,0,0,0,0,1V5A1,1,0,0,0,1,6" fill="#383e47"/>
+        <path id="Path_215" data-name="Path 215" d="M35,23.75H1a1,1,0,0,1-1-1V9.25a1,1,0,0,1,1-1H35a1,1,0,0,1,1,1v13.5a1,1,0,0,1-1,1M1.5,22.25h33V9.75H1.5Z" fill="#383e47"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,1125 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: "Style Guide"
+-->
+
+{% set template_body_classes = 'style-guide' %}
+
+{% extends '../partials/base.html' %}
+{% import '../macros/modules.html' as modules %}
+
+{% block body %}
+  {% dnd_area "body" %}
+    {% dnd_section padding={'top': 50, 'bottom': 0} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text", label="Theme Rich Text",
+              eyebrow="",
+              heading="Style Guide",
+              heading_level="h1",
+              subheading="<p>This is a template designed to demonstrate the site's global settings set within the Theme Settings. The following sections will showcase the global text, buttons, and form styling as well the modules and sections available in the theme.
+
+              </p><p><small>This Style Guide template should NOT be used for creating a page.</small></p>",
+              text="",
+              add_cta=tfalse
+            ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 60} %}
+          {% dnd_module path="../modules/Theme Rich Text", label="Theme Rich Text",
+              eyebrow="",
+              heading="",
+              heading_level="h1",
+              subheading="",
+              text="<h2 class='style-guide-heading'>Typography</h2><div class='style-guide__typography'><h1>H1: The Quick Brown Fox Jumps Over The Lazy Dog.</h1><h2>H2: The Quick Brown Fox Jumps Over The Lazy Dog.</h2><h3>H3: The Quick Brown Fox Jumps Over The Lazy Dog.</h3><h4>H4: The Quick Brown Fox Jumps Over The Lazy Dog.</h4><h5>H5: The Quick Brown Fox Jumps Over The Lazy Dog.</h5><h6>H6: The Quick Brown Fox Jumps Over The Lazy Dog.</h6><p class='subheading'>Subeadline: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p class='eyebrow'>Eyebrow: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p>Body: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p><a href='https://themes.lyntonweb.com'>Link: The Quick Brown Fox Jumps Over The Lazy Dog.</a></p></div>",
+              add_cta=tfalse
+            ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={'top': 60, 'bottom': 0} %}
+      {% dnd_column width=6, padding={top: 30, right: 114, bottom: 30, left: 100} %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Button",
+              cta=[
+              {
+                "color": "primary",
+                "text": "Calls to Action"
+              },
+              {
+                "color": "link",
+                "text": "Arrow Link CTA"
+              }
+            ],
+            cta_alignment="left"
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=6, offset=6, background_color="{{ theme.global.colors.background_dark.color }}", padding={top: 30, right: 100, bottom: 30, left: 100} %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Button", 
+            cta=[
+              {
+                "color": "secondary",
+                "text": "Secondary CTA"
+              },
+              {
+                "color": "link",
+                "text": "Arrow Link Dark"
+              }
+            ],
+            cta_alignment="left",
+            styles={
+              "module": {
+                "dark_mode": true
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={top: 0} %}
+      {% dnd_column width=6, background_color="{{ theme.global.colors.background_light.color }}", padding={top: 50, right: 100, bottom: 50, left: 100} %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text",
+            label="Theme Rich Text",
+            eyebrow="Light Background"
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Form", label="Theme Form", 
+              styles={
+                "dark_mode": false,
+                "boxin": false
+              },
+              form={
+                "heading": {
+                  "heading": null
+                }
+              }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=6, offset=6, background_color="{{ theme.global.colors.background_dark.color }}", padding={top: 50, right: 100, bottom: 50, left: 100} %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text",
+            label="Theme Rich Text",
+            eyebrow="Dark Background",
+            styles={
+              "text": {
+                "dark_mode": true
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Form", label="Theme Form"
+            styles={
+              "boxin": false,
+              "dark_mode": true
+            },
+            form={
+              "heading": {
+                "heading": null
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 120, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text",
+        label="Theme Rich Text",
+        eyebrow="",
+        heading="",
+        subheading="",
+        text="<h2 class='style-guide-heading'>Modules</h2><p class='subheading'>The following are all the modules available in this theme, in their default state (not including modules that do not render visible content)</p>"
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+          section_id="cta-box",
+            eyebrow="",
+            heading="Call to Action Box",
+            heading_level="h2",
+            subheading="A styled box that includes call to action text and button."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Call to Action Box" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+          section_id="collapsible-text",
+            eyebrow="",
+            heading="Collapsible Text",
+            heading_level="h2",
+            subheading="List of collapsible items for condensing content."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Collapsible Text" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+          section_id="collapsible-text",
+            eyebrow="",
+            heading="Contact Info",
+            heading_level="h2",
+            subheading="A map and text to include location and contact information."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Contact Info" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+          section_id="counter",
+            eyebrow="",
+            heading="Counter",
+            heading_level="h2",
+            subheading="Animated numerical stats that count up to the desired number."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Counter" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="event",
+            eyebrow="",
+            heading="Events",
+            heading_level="h2",
+            subheading="A listing of events with date, time, location, and description. <strong>Set this module's section's Content Alignment to Full Width</strong>"
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Events" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="feature-items",
+            eyebrow="",
+            heading="Feature Items",
+            heading_level="h2",
+            subheading="A set of featured items such as benefits, services, etc. Each item can include an icon, text, and CTA."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Feature Items" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={'top': 60, 'bottom': 300} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="hero-one-column",
+            eyebrow="",
+            heading="Hero - One Column",
+            heading_level="h2",
+            subheading="Single column hero with option to add text with an image, form, or video below it. <strong>Set this module's section's Content Alignment to Full Width</strong>"
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Hero - Full Width" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="hero-two-column",
+            eyebrow="",
+            heading="Hero - Two Column",
+            heading_level="h2",
+            subheading="Two column hero with options to add text and logos to one side and an image, form, or video on the other side. <strong>Set this module's section's Content Alignment to Full Width</strong>"
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Hero - Two Column" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="feature-items",
+            eyebrow="",
+            heading="Image Link Slider",
+            heading_level="h2",
+            subheading="A multi-slide slider with image and title to showcase important actions or services. <strong>Set this module's section's Content Alignment to Full Width</strong>"
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Image Gallery" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="logos",
+            eyebrow="",
+            heading="Logos",
+            heading_level="h2",
+            subheading="A row of logos. Can be turned into a slider by setting a number in the layout's \"Number of logos to show at a time\" field that is lower than the number of logos you upload."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Logos" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="page-navigation",
+            eyebrow="",
+            heading="Page Navigation",
+            heading_level="h2",
+            subheading="An in page navigation of on page anchors or links that will stick to the top of the page on scroll."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Page Navigation" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="progress-bar",
+            eyebrow="",
+            heading="Progress Bar",
+            heading_level="h2",
+            subheading="Adds a bar below the header showing the scroll progress of the page. Example will show attached to the header on this page rather than below this text."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Progress Bar" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="related-resources",
+            eyebrow="",
+            heading="Related Resources",
+            heading_level="h2",
+            subheading="Dynamically generated or manually added resources related to the content of the current page."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Related Blog Posts" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=750, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="related-resources",
+            eyebrow="",
+            heading="Related Blogs - Vertical",
+            heading_level="h2",
+            subheading="Dynamically generated posts related to the content of the current page in a vertical format."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Related Blog Posts - Vertical" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="social-follow",
+            eyebrow="",
+            heading="Social Follow",
+            heading_level="h2",
+            subheading="Icon links to social media pages."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Social Follow" styles={"module": {"alignment": "center"}} %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="social-sharing",
+            eyebrow="",
+            heading="Social Sharing",
+            heading_level="h2",
+            subheading="Icon links to share page to social media."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Social Sharing" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="team-listing",
+            eyebrow="",
+            heading="Team Listing",
+            heading_level="h2",
+            subheading="List out team members with their name, title, social links, and profile image."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Team Listing" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="testimonials-static",
+            eyebrow="",
+            heading="Testimonials Static",
+            heading_level="h2",
+            subheading="Simple testimonials in columns."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Testimonials" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="theme-buttons",
+            eyebrow="",
+            heading="Theme Buttons",
+            heading_level="h2",
+            subheading="Adds a call to action button to your page."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Button" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="theme-form",
+            eyebrow="",
+            heading="Theme Form",
+            heading_level="h2",
+            subheading="A form module with extra options not available in HubSpot's default module."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Theme Form" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="theme-image",
+            eyebrow="",
+            heading="Theme Image",
+            heading_level="h2",
+            subheading="An image module with extra styling options not available in HubSpot's default module."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Theme Image" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="theme-rich-text",
+            eyebrow="",
+            heading="Theme Rich Text",
+            heading_level="h2",
+            subheading="A rich text module with extra styling options not available in HubSpot's default module."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Theme Rich Text" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="text-image-columns",
+            eyebrow="",
+            heading="Text and Image Columns",
+            heading_level="h2",
+            subheading="Quickly create two columns with text and an image."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Two Column - Text and Image" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text"
+            section_id="full-width-two-columns",
+            eyebrow="",
+            heading="Full Width Two Columns",
+            heading_level="h2",
+            subheading="Two columns that span the entire width of a section. Includes text and an image with left or right placement."
+            text="",
+            add_cta=false,
+            styles={
+              "text": {
+                "alignment": "center"
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={top: 25} %}
+          {% dnd_module path="../modules/Two Tone Section" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 120, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text",
+        label="Theme Rich Text",
+        eyebrow="",
+        heading="",
+        subheading="",
+        text="<h2 class='style-guide-heading'>Sections</h2><p class='subheading'>The following are all the saved sections available in this theme (not including blog-specific sections).</p>"
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="counter-section",
+        eyebrow="",
+        heading="Counter",
+        heading_level="h2",
+        subheading="Stats with a count up animation and icon.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/counter.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="counter-no-icons",
+        eyebrow="",
+        heading="Counter - No icons",
+        heading_level="h2",
+        subheading="Stats with a count up animation.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/counter-no-icons.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="cta-full-width",
+        eyebrow="",
+        heading="Call to action - Full Width",
+        heading_level="h2",
+        subheading="Full width call to action box.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/cta-full-width.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="featured-items-section",
+        eyebrow="",
+        heading="Featured Items",
+        heading_level="h2",
+        subheading="Set of 6 featured items.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/feature-items.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="featured-items-boxed-overlap",
+        eyebrow="",
+        heading="Featured Items - Boxed In, Overlap",
+        heading_level="h2",
+        subheading="A boxed-in set of three featured items that will overlap the section above it.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/boxed-in-featured-items.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="featured-items-left-header",
+        eyebrow="",
+        heading="Featured Items - Left Header",
+        heading_level="h2",
+        subheading="A set of 6 featured items with a header to the left.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/feature-items-left-header.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="filterable-team-listing",
+        eyebrow="",
+        heading="Team Listing - Filterable",
+        heading_level="h2",
+        subheading="A list of team members with a filter.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/filterable-team-listing.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="form-callout",
+        eyebrow="",
+        heading="Form Callout",
+        heading_level="h2",
+        subheading="Large section with background to call out a form",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/form-callout.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="hero-landing",
+        eyebrow="",
+        heading="Hero - Landing Page",
+        heading_level="h2",
+        subheading="Full width, two column hero that includes logo and form.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-landing-page.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="hero-program",
+        eyebrow="",
+        heading="Hero - Program",
+        heading_level="h2",
+        subheading="Full width, two column hero that includes a goal progress bar.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-program.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="image-link-gallery-section",
+        eyebrow="",
+        heading="Image Link Gallery",
+        heading_level="h2",
+        subheading="Full width section with left hand heading and large gallery with linked images.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/image-link-gallery.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="large-image-left-text",
+        eyebrow="",
+        heading="Large Image - Left Text",
+        heading_level="h2",
+        subheading="A flush to edge image with left side text.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/large-image-left-text.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="large-image-right-text",
+        eyebrow="",
+        heading="Large Image - Right Text",
+        heading_level="h2",
+        subheading="A flush to edge image with right side text.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/large-image-right-text.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="subscription-banner",
+        eyebrow="",
+        heading="Subscription Banner",
+        heading_level="h2",
+        subheading="Banner with form to subscribe to a blog, newsletter, etc.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/subscription-banner.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="team-member-info",
+        eyebrow="",
+        heading="Team Member Info",
+        heading_level="h2",
+        subheading="Image, name, title, socials, and bio of a team member.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/team-member-info.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="text-small",
+        eyebrow="",
+        heading="Text - Small Width",
+        heading_level="h2",
+        subheading="A small width section of text.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/text-small.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="two-column-image-left",
+        eyebrow="",
+        heading="Two Column - Image Left",
+        heading_level="h2",
+        subheading="Simple two columns with text on the right and image on the left.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/two-column-image-left.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="two-column-image-right",
+        eyebrow="",
+        heading="Two Column - Image Right",
+        heading_level="h2",
+        subheading="Simple two columns with text on the left and image on the right.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/two-column-image-right.html' %}
+
+    {% dnd_section max_width=600, padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        section_id="two-column-text",
+        eyebrow="",
+        heading="Two Column - Text",
+        heading_level="h2",
+        subheading="Simple two columns with text.",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/two-column-text.html' %}
+  {% end_dnd_area %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.icon.color.color, module.styles.icon.height]) -%}
+  .counter {
+    {{ fields.variable(module.styles.icon.color.color, module.styles.icon.color.color, "icon-color") }}
+    {{ fields.variable(module.styles.icon.height, module.styles.icon.height~"px", "icon-height") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "counter") %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading") }}
+
+  <div class="row-fluid">
+    {% for stat in module.stats %}
+      <div class="counter widget-span span4 text--{{ module.styles.counter.alignment }} {% if module.styles.counter.animation != 'none' %}animate animate--fade-{{ module.styles.counter.animation }} animate--delay-{{ loop.index - 1}}{% endif %}">
+        {% if stat.icon.type != "none" %}
+          <div class="counter-number__icon" style="height: {{ stat.icon.height }}px;">
+            {% if stat.icon.type == "image" %}
+              {{ fields.image_field(stat.icon.image) }}
+            {% elif stat.icon.type == "fontawesome" %}
+              {{ fields.icon_field(stat.icon.icon) }}
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <div class="counter-number__wrapper h1">
+          {% if stat.counter.text_before %}
+            <span class="counter-affix">{{ stat.counter.text_before }}</span>
+          {% endif %}
+
+          <span class="purecounter count-title count-number"
+            data-purecounter-start="{{ stat.counter.start_number }}"
+            data-purecounter-end="{{ stat.counter.end_number }}"
+            data-purecounter-separator="{{ 'true' if stat.counter.thousands else 'false' }}"
+            data-purecounter-duration="{{ stat.counter.speed }}"
+          >
+          </span>
+
+          {% if stat.counter.text_after %}
+            <span class="counter-affix">{{ stat.counter.text_after }}</span>
+          {% endif %}
+        </div>
+
+        <p class="counter-text">{{ stat.title }}</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endcall %}

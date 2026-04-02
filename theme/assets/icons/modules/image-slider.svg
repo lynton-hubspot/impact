@@ -1,0 +1,17 @@
+<svg id="image-slider" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_119" data-name="Rectangle 119" width="40" height="40" fill="none"/>
+    </clipPath>
+  </defs>
+  <rect id="Rectangle_117" data-name="Rectangle 117" width="40" height="40" fill="none"/>
+  <g id="Group_100" data-name="Group 100">
+    <g id="Group_99" data-name="Group 99" clip-path="url(#clip-path)">
+      <path id="Path_87" data-name="Path 87" d="M37,12H3a1,1,0,0,0-1,1V29a1,1,0,0,0,1,1H37a1,1,0,0,0,1-1V13a1,1,0,0,0-1-1M18.156,17.638a.914.914,0,1,1-.914.914.914.914,0,0,1,.914-.914m5.225,6H16.62c-.363,0-.51-.256-.329-.569l.276-.479.935-1.618a.348.348,0,0,1,.658,0l.789,1.368,1.839-3.188a.4.4,0,0,1,.329-.235l0,0a.4.4,0,0,1,.323.235l2.265,3.919c.18.313.032.569-.329.569" transform="translate(0 -1)" fill="#383e47"/>
+      <g id="Group_164" data-name="Group 164" transform="translate(-213.982 -129)">
+        <path id="Path_216" data-name="Path 216" d="M177.446,156.436a.61.61,0,0,0-.179-.431l-1.99-1.99a.61.61,0,1,0-.862.862l1.559,1.559L174.415,158a.61.61,0,0,0,.862.862l1.99-1.99A.61.61,0,0,0,177.446,156.436Z" transform="translate(397.927 305.436) rotate(180)" fill="#fff"/>
+        <path id="Path_217" data-name="Path 217" d="M177.446,156.436a.61.61,0,0,0-.179-.431l-1.99-1.99a.61.61,0,1,0-.862.862l1.559,1.559L174.415,158a.61.61,0,0,0,.862.862l1.99-1.99A.61.61,0,0,0,177.446,156.436Z" transform="translate(70.246 -7.436)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

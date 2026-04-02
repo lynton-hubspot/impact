@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="theme-form" transform="translate(-1120 -225)">
+    <rect id="Rectangle_112" data-name="Rectangle 112" width="40" height="40" transform="translate(1120 225)" fill="none"/>
+    <rect id="Rectangle_113" data-name="Rectangle 113" width="36" height="9" rx="2" transform="translate(1122 252)" fill="#383e47"/>
+    <g id="Rectangle_114" data-name="Rectangle 114" transform="translate(1122 240)" fill="none" stroke="#383e47" stroke-width="1.5">
+      <rect width="36" height="9" rx="2" stroke="none"/>
+      <rect x="0.75" y="0.75" width="34.5" height="7.5" rx="1.25" fill="none"/>
+    </g>
+    <g id="Rectangle_115" data-name="Rectangle 115" transform="translate(1122 228)" fill="none" stroke="#383e47" stroke-width="1.5">
+      <rect width="36" height="9" rx="2" stroke="none"/>
+      <rect x="0.75" y="0.75" width="34.5" height="7.5" rx="1.25" fill="none"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.testimonial.stars_color.color, module.styles.testimonial.bg_color.color, module.styles.testimonial.border.style.css, module.styles.testimonial.border.radius,module.styles.testimonial.box_shadow.color.color]) -%}
+  .testimonials-static__col {
+    {{ fields.variable(module.styles.testimonial.stars_color.color, module.styles.testimonial.stars_color.color, "star-color") }}
+    {{ fields.variable(module.styles.testimonial.bg_color.color, fields.field_color(module.styles.testimonial.bg_color), "custom-background") }}
+    {{ fields.borders(module.styles.testimonial.border.style, "custom-border", radius = module.styles.testimonial.border.radius, radius_variable = "custom-radius") }}
+    {{ fields.box_shadow(module.styles.testimonial.box_shadow, "custom-shadow") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "testimonials-static") %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading--small") }}
+
+  {% set per_row = module.columns_per_row %}
+  {% for row in module.testimonials|slice(per_row) %}
+    <div class="row-fluid">
+      {% for testimonial in row %}
+        {% set classes = utility.set_classes([
+          {
+            "class": "testimonials-static__col widget-span span"~(12 // per_row),
+            "setting": true
+          },
+          {
+            "class": "text--"~module.styles.testimonial.alignment,
+            "setting": module.styles.testimonial.alignment
+          },
+          {
+            "class": "module-wrapper--dark",
+            "setting": module.styles.testimonial.dark_mode
+          }
+        ]) %}
+
+        {% call modules.theme_text(testimonial, module.styles.text, classes, custom_text=true) %}
+          {% if testimonial.quote %}
+            <div class="testimonials-static__quote">
+              {{ testimonial.quote }}
+            </div>
+          {% endif %}
+
+          {% if testimonial.person_name || testimonial.person_title %}
+            <div class="testimonials-static__meta">
+              {% if testimonial.image.src %}
+                <div class="testimonials-static__image">
+                  {{ fields.image_field(testimonial.image) }}
+                </div>
+              {% endif %}
+
+              <p class="testimonials-static__meta-text">
+                {% if testimonial.person_name %}
+                  <strong>
+                    {{ testimonial.person_name }}
+                  </strong>
+                  {% if testimonial.person_title %}<br>{% endif %}
+                {% endif %}
+                {{ testimonial.person_title }}
+              </p>
+              </div>
+          {% endif %}
+        {% endcall %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endcall %}

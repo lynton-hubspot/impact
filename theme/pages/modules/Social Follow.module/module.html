@@ -1,0 +1,7 @@
+{% import '../../macros/modules.html' as modules %}
+
+{% if module.socials|count > 0 %}
+  {% call modules.module_wrapper(module, "social-wrapper") %}
+    {{ modules.socials(module.socials, "social-media", module.styles) }}
+  {% endcall %}
+{% endif %}

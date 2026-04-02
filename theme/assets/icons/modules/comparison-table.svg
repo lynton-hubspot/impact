@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="feature-comparison-table" transform="translate(-360 -13)">
+    <g id="page-nav" transform="translate(-3625.468 -2300.34)">
+      <rect id="Rectangle_105" data-name="Rectangle 105" width="40" height="40" transform="translate(3985.468 2313.34)" fill="none"/>
+      <g id="Group_111" data-name="Group 111" transform="translate(3987.468 2318.653)">
+        <g id="Group_112" data-name="Group 112" transform="translate(0 0)">
+          <path id="Path_98" data-name="Path 98" d="M31.895,0H4.105A4.117,4.117,0,0,0,0,4.105V25.271a4.117,4.117,0,0,0,4.105,4.105h27.79A4.117,4.117,0,0,0,36,25.271V4.105A4.117,4.117,0,0,0,31.895,0M17.089,10.253H10.867V6.768h6.222Zm-7.864,0H3.284V6.768H9.224ZM3.284,11.9H9.225v3.814H3.284Zm7.582,0h6.222v3.814H10.866Zm7.864,0h6.222v3.814H18.731Zm0-5.127h6.222v3.485H18.731ZM3.284,17.351H9.225v3.814H3.284Zm7.582,0h6.222v3.814H10.866Zm6.222,8.741H10.867V22.808h6.222Zm1.642-3.285h6.222v3.285H18.731Zm0-5.456h6.222v3.814H18.731Zm7.864,0h6.121v3.814H26.595Zm0-5.456h6.121v3.814H26.595Zm0-1.642V6.768h5.654a2.617,2.617,0,0,0,.468-.043v3.528ZM3.284,25.271V22.808h5.94v3.285H4.105a.832.832,0,0,1-.821-.821m28.611.821h-5.3V22.808h6.121v2.464a.832.832,0,0,1-.821.821" transform="translate(0 0)" fill="#383e47"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

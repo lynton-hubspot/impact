@@ -1,0 +1,53 @@
+@use "sass:map";
+
+@import "../variables/misc-variables";
+
+@mixin bp($point, $flip: false) {
+  @if not map.has-key($breakpoints, $point) and $point != none {
+    @warn "#{$point} is not a valid break point";
+  }
+
+  @if $point == none {
+    @content;
+  }
+
+  @else if $flip {
+    @media not screen and (min-width: map.get($breakpoints, $point)) { @content; }
+  }
+
+  @else {
+    @media (min-width: map.get($breakpoints, $point)) { @content; }
+  }
+}
+
+@mixin bp-between($small, $large) {
+  @include bp($small) {
+    @include bp($large, true) {
+      @content;
+    }
+  }
+}
+
+@mixin responsive-padding($size: 5rem, $sides: (top, bottom), $scale: 0.5, $point: tablet-portrait) {
+  $mobile-size: $scale * $size;
+
+  @if $sides == all {
+    padding: $mobile-size;
+
+    @include bp($point) {
+      padding: $size;
+    }
+  }
+
+  @else {
+    @each $side in $sides {
+      padding-#{$side}: $mobile-size;
+    }
+
+    @include bp($point) {
+      @each $side in $sides {
+        padding-#{$side}: $size;
+      }
+    }
+  }
+}

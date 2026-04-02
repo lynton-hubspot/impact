@@ -1,0 +1,78 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/team-member.png
+  label: "Team Member"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Transparent Header", label="Transparent Header"%}
+{% endblock %}
+
+{% set template_body_classes = "template__team-member" %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/team-member-info.html' %}
+
+    {% dnd_section full_width=true, padding={'top': 60} %}
+      {% dnd_module path="../modules/Call to Action Box"
+        heading="Giving is Made Easy<br>with <span style='color: #EE8DB9'>Impact</span>",
+        heading_level="h2",
+        subheading="A Theme Made For Nonprofit And Education",
+        cta=[
+          {
+            "color": "primary",
+            "text": "Join Our Team"
+          },
+          {
+            "color": "tertiary",
+            "text": "Become a Partner"
+          }
+        ],
+        cta_position="bottom",
+        styles={
+          "module": {
+            "border": {
+              "radius": 1
+            },
+            "background": {
+              "bg_image": {
+                "src": get_asset_url('../../assets/images/dark-paper-bg.svg'),
+                "background_position": "BOTTOM_CENTER"
+              }
+            },
+            "padding": {
+              "desktop": {
+                "padding": {
+                  "top": {
+                    "value": 80
+                  },
+                  "bottom": {
+                    "value": 140
+                  }
+                }
+              },
+              "mobile": {
+                "padding": {
+                  "top": {
+                    "value": 45
+                  },
+                  "bottom": {
+                    "value": 85
+                  }
+                }
+              }
+            }
+          },
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock %}

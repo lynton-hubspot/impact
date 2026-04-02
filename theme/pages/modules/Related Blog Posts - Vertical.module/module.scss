@@ -1,0 +1,98 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.related-posts--vertical {
+  &__heading {
+    margin-bottom: 2.5rem;
+    border-bottom: var(--heading-border, var(--borders));
+
+    .theme-rich-text__main {
+      @include bp(tablet) {
+        flex-grow: 1;
+      }
+    }
+
+    &.text {
+      &--center {
+        display: block;
+      }
+
+      &--left {
+        .theme-ctas {
+          @include bp(tablet) {
+            margin-left: var(--gutter);
+          }
+        }
+      }
+
+      &--right {
+        .theme-rich-text__main {
+          order: 2;
+        }
+
+        .theme-ctas {
+          order: 1;
+          margin-right: var(--gutter);
+        }
+      }
+    }
+  }
+
+  &__posts {
+    .related-blog-item {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      margin-bottom: 2.5rem;
+      border: var(--post-border, none);
+      box-shadow: var(--post-box-shadow, none);
+      background-color: var(--post-background, transparent);
+      margin-top: 2rem;
+
+      &__image {
+        overflow: hidden;
+        width: 100%;
+        aspect-ratio: var(--aspect-ratio, 4/2);
+        border-radius: var(--custom-radius, var(--boxin-radius));
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: var(--custom-radius, var(--boxin-radius));
+        }
+      }
+
+      &__info {
+        padding: var(--post-padding, 1.5rem 0 0);
+        margin: 0;
+
+        .eyebrow {
+          font-size: 1rem;
+          text-transform: none;
+          letter-spacing: unset;
+        }
+
+        .summary {
+          font: var(--base-font);
+          line-height: var(--base-line-height);
+          letter-spacing: var(--base-letter-spacing);
+          color: var(--base-color);
+
+          @include bp(tablet-landscape, true) {
+            font-size: var(--base-mobile-size);
+            line-height: var(--base-mobile-line-height);
+          }
+        }
+      }
+
+      @include hover-state {
+        h3 {
+          a {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}

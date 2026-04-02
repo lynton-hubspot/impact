@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_138" data-name="Rectangle 138" width="36.001" height="31.2" transform="translate(0 0)" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="pricing-boxes" transform="translate(-451 -225)">
+    <rect id="Rectangle_103" data-name="Rectangle 103" width="40" height="40" transform="translate(451 225)" fill="none"/>
+    <g id="Group_125" data-name="Group 125" transform="translate(453 229.4)">
+      <g id="Group_124" data-name="Group 124" clip-path="url(#clip-path)">
+        <rect id="Rectangle_135" data-name="Rectangle 135" width="4.938" height="13.093" rx="0.25" transform="translate(30.313 8.75)" fill="none" stroke="#383e47" stroke-width="1.5"/>
+        <rect id="Rectangle_136" data-name="Rectangle 136" width="5" height="13.093" rx="0.25" transform="translate(0.75 8.75)" fill="none" stroke="#383e47" stroke-width="1.5"/>
+        <path id="Path_110" data-name="Path 110" d="M18.749,17.953v1.272h-.855V17.989a4.788,4.788,0,0,1-2.215-.539V15.827a3.419,3.419,0,0,0,1.013.509,4.665,4.665,0,0,0,1.2.27V14.473a4.536,4.536,0,0,1-1.873-1.1,2.177,2.177,0,0,1-.5-1.451,2.129,2.129,0,0,1,.651-1.567A2.729,2.729,0,0,1,17.894,9.6V8.508h.855V9.575a4.335,4.335,0,0,1,1.846.4v1.582a4.427,4.427,0,0,0-1.846-.609v2.22a4.72,4.72,0,0,1,1.84,1.058,2.028,2.028,0,0,1,.556,1.438,2.072,2.072,0,0,1-.621,1.568,2.96,2.96,0,0,1-1.775.723m-.855-5.126V10.969q-.814.147-.815.85,0,.6.815,1.008m.855,1.98v1.775q.839-.129.838-.838,0-.573-.838-.937" fill="#383e47"/>
+        <path id="Path_111" data-name="Path 111" d="M29.9,0H6.1a.7.7,0,0,0-.7.7V4.9a.7.7,0,0,0,.7.7H29.9a.7.7,0,0,0,.7-.7V.7a.7.7,0,0,0-.7-.7" fill="#383e47"/>
+        <rect id="Rectangle_137" data-name="Rectangle 137" width="24.5" height="29.5" rx="0.25" transform="translate(5.75 0.95)" fill="none" stroke="#383e47" stroke-width="1.5"/>
+        <path id="Path_112" data-name="Path 112" d="M13.3,22.493H22.8a1.8,1.8,0,0,1,0,3.6H13.3a1.8,1.8,0,1,1,0-3.6Z" fill="none" stroke="#383e47" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

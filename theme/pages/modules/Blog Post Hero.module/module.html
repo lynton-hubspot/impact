@@ -1,0 +1,106 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{% set classes = "hero-blog-post" %}
+
+{% call modules.module_wrapper(module, classes, settings = module.styles.module, overlap = false) %}
+  <div class="hero-blog-post__content text--{{ module.styles.text.alignment }}">
+    {% if module.hero_content is containing "back_link" %}
+      <p><a href="{{ blog.absolute_url }}" class="hero-blog-post__back">{{ module.strings.back_link_text }}</a></p>
+    {% endif %}
+
+    <h1 class="h2">{{ content.name }}</h1>
+
+    {% set post_info = [] %}
+
+    {% if module.hero_content is containing "tag" %}
+      {% if module.show_all_tags %}
+        {% for tag in content.topic_list %}
+          {% set tag_link = blog.absolute_url + "/topic/" + tag.slug %}
+          {% set tag_html = "<a href='" + tag_link + "'>" + tag.name + "</a>" %}
+
+          {% do post_info.append(tag_html) %}
+        {% endfor %}
+      {% else %}
+        {% set tag = content.topic_list[0] %}
+        {% set tag_link = blog.absolute_url + "/topic/" + tag.slug %}
+        {% set tag_html = "<a href='" + tag_link + "'>" + tag.name + "</a>" %}
+
+        {% do post_info.append(tag_html) %}
+      {% endif %}
+    {% endif %}
+
+    {% if module.hero_content is containing "read_time" %}
+      {% set read_time = content.post_body|wordcount|divide(300) %}
+      {% set read_time_text = " " + module.strings.read_time_text if module.strings.read_time_text else "" %}
+
+      {% do post_info.append(read_time_text|replace('%', read_time)) %}
+    {% endif %}
+
+    {% if module.hero_content is containing "date" %}
+      {% do post_info.append(content.publish_date_localized) %}
+    {% endif %}
+
+    {% if module.hero_content is containing "author" %}
+      {% set author_text = module.strings.author_text + " " if module.strings.author_text else "" %}
+
+      {% do post_info.append(author_text|replace('%', content.blog_author.display_name)) %}
+    {% endif %}
+
+    <p>
+      {% for item in post_info %}
+        {{ item }}{% if not loop.last %} &bull; {% endif %}
+      {% endfor %}
+    </p>
+
+    {% set url = module.custom_share_url.href|urlencode or content.absolute_url|urlencode %}
+    {% set text = module.custom_share_text|urlencode or content.html_title|urlencode %}
+    {% set image = module.custom_share_image.src|urlencode or content.featured_image|urlencode %}
+
+    {% set share_urls = [
+      {
+        "platform": "twitter",
+        "share":"https://twitter.com/intent/tweet/?text=" + text + "&url=" + url
+      },
+      {
+        "platform": "facebook",
+        "share": "https://www.facebook.com/sharer/sharer.php?u=" + url
+      },
+      {
+        "platform": "linkedin",
+        "share": "https://www.linkedin.com/sharing/share-offsite/?url=" + url
+      },
+      {
+        "platform": "pinterest",
+        "share": "http://pinterest.com/pin/create/button/?url=" + url + "&media=" + image + "&description=" + text
+      },
+      {
+        "platform": "email",
+        "share": "mailto:?subject=" + text|replace('+', '%20') + "&body=" + url
+      }
+    ] %}
+
+    {% set socials = [] %}
+
+    {% for social in module.platforms %}
+      {% do socials.append({
+        "platform": social.platform,
+        "link": {
+          "href": social.download.href if social.platform == "download" else share_urls|selectattr('platform', 'equalto', social.platform)|map(attribute='share')|join()
+        },
+        "aria": social.aria
+      }) %}
+    {% endfor %}
+
+    {{ modules.socials(socials, "", module.styles.icons) }}
+  </div>
+
+  {% if module.hero_content is containing "featured_image" %}
+    <div class="hero-blog-post__media {% if module.styles.overlap_height && module.styles.overlap_height != 'no-overlap' %}overlap-below overlap--{{ module.styles.overlap_height }}{% endif %}">
+      <div class="hero-blog-post__media-wrapper">
+        {{ fields.image_field(content.featured_image, args={animation: module.styles.image.animation}) }}
+      </div>
+    </div>
+  {% endif %}
+{% endcall %}

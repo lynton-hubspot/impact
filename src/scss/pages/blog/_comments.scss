@@ -1,0 +1,11 @@
+.comment-body {
+  margin: 1em 0;
+}
+
+.comment-reply-to {
+  @include button;
+
+  background-image: none;
+  padding: 0.5em;
+  font-size: 1em;
+}

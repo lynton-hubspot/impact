@@ -1,0 +1,94 @@
+@use "sass:map";
+@import "src/scss/variables/misc-variables";
+
+.theme-video {
+  $block: &;
+
+  &-thumbnail {
+    @include un-button;
+
+    display: block;
+    position: relative;
+    margin: 0 auto;
+
+    svg {
+      position: absolute;
+      z-index: map.get($layers, middle);
+      transition: transform 0.3s;
+      width: 100px;
+      height: 100px;
+
+      path {
+        fill: var(--play-color, white);
+      }
+    }
+
+    @include hover-state {
+      svg {
+        transform: scale(1.1);
+      }
+    }
+
+    &::before {
+      content: '';
+      display: block;
+      position: absolute;
+      z-index: map.get($layers, lower);
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--overlay-color, transparent);
+    }
+  }
+
+  &-embed {
+    &__description {
+      background-color: white;
+      padding: 10px;
+      text-align: center;
+    }
+  }
+
+  &-button {
+    &--center {
+      svg {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        margin: auto;
+      }
+    }
+
+    &--bottom-right {
+      svg {
+        bottom: 15%;
+        right: 15%;
+      }
+    }
+
+    &--bottom-left {
+      svg {
+        bottom: 15%;
+        left: 15%;
+      }
+    }
+
+    &--top-left {
+      svg {
+        top: 15%;
+        left: 15%;
+      }
+    }
+
+    &--top-right {
+      svg {
+        top: 15%;
+        right: 15%;
+      }
+    }
+  }
+}

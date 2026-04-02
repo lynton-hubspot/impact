@@ -1,0 +1,10 @@
+{
+  "global": false,
+  "host_template_types": [
+    "BLOG_POST"
+  ],
+  "icon": "../../../assets/icons/modules/blog-content-mod.svg",
+  "label": "Show/Hide Content",
+  "smart_type": "NOT_SMART",
+  "inline_help_text": "Choose what content to show in the blog post."
+}

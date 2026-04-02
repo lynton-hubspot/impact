@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.social-share{display:flex;align-items:center;margin-bottom:2em}.social-share .social-media{display:flex;align-items:center}@media (min-width:801px){.social-share--sticky{position:sticky}}@media (min-width:801px){.social-share--vertical{width:100px;flex-direction:column}}@media (min-width:801px){.social-share--vertical .social-media{width:100px;flex-direction:column}}@media (min-width:801px){.social-share--vertical .social-media__service{margin-left:0;margin-right:0}}@media (min-width:801px){.social-share--vertical .social-media__service+.social-media__service{margin-top:1rem}}.social-share--vertical .social-media__label{display:block}@media (min-width:801px){.social-share--vertical .social-media__label{margin-right:0;margin-bottom:1rem}}.social-share--horizontal{display:flex;align-items:center}.social-share--horizontal .social-share__title{margin-bottom:0;margin-right:10px}.social-share--horizontal .social-media__service{margin-top:0;margin-left:5px;margin-right:5px;width:32px;height:32px}.social-share--center{justify-content:center;text-align:center}.social-share--right{justify-content:flex-end}@media not screen and (min-width:801px){.social-share--mobile-left{justify-content:flex-start}.social-share--mobile-center{justify-content:center;text-align:center}.social-share--mobile-right{justify-content:flex-end}}

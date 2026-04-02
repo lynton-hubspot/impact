@@ -1,0 +1,37 @@
+[
+  {
+    "name": "styles",
+    "label": "Styles",
+    "children": [
+      {
+        "name": "bar_color",
+        "label": "Bar Color",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "type": "color",
+        "default": {
+          "color": null,
+          "opacity": 100
+        }
+      },
+      {
+        "name" : "bar_height",
+        "label" : "Bar Height (px)",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number",
+        "min" : null,
+        "max" : null,
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : null
+      }
+    ],
+    "type": "group",
+    "tab": "STYLE"
+  }
+]

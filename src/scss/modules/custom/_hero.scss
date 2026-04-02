@@ -1,0 +1,7 @@
+.hero {
+  .container {
+    @include bp(tablet) {
+      display: flex;
+    }
+  }
+}

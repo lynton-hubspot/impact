@@ -1,0 +1,94 @@
+[class*="vertical-align"] {
+  @include bp(tablet) {
+    display: flex;
+  }
+}
+
+.vertical-align {
+  @include bp(tablet) {
+    &--top {
+      align-items: flex-start;
+    }
+
+    &--middle {
+      align-items: center;
+    }
+
+    &--bottom {
+      align-items: flex-end;
+    }
+  }
+}
+
+.placement {
+  &--right,
+  &--left {
+    @include bp(tablet) {
+      display: flex;
+    }
+  }
+
+  &--right {
+    > .widget-span {
+      &:first-child {
+        order: 2;
+        margin-left: var(--gutter);
+      }
+
+      &:last-child {
+        order: 1;
+        margin-left: 0;
+      }
+    }
+  }
+
+  &-mobile {
+    @include bp(tablet, true) {
+      &--above,
+      &--below {
+        > .widget-span {
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+        }
+      }
+
+      &--above {
+        > .widget-span {
+          margin-left: 0;
+          margin-right: 0;
+
+          &:last-child {
+            margin-top: 2rem;
+          }
+        }
+      }
+
+      &--below {
+        display: flex;
+        flex-direction: column;
+
+        > .widget-span {
+          &:first-child {
+            order: 2;
+            margin-top: 2rem;
+          }
+
+          &:last-child {
+            margin-top: 0;
+            order: 1;
+          }
+        }
+      }
+    }
+  }
+
+  &--no-margin {
+    > .widget-span {
+      &:first-child,
+      &:last-child {
+        margin-left: 0;
+        margin-top: 0;
+      }
+    }
+  }
+}

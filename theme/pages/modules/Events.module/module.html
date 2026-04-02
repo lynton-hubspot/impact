@@ -1,0 +1,82 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{% set listing = module.styles.event_listing %}
+{% set events = module.styles.event %}
+
+{%- call components.styles([
+  module.styles.image.height,
+  events.date.bg_color.color,
+  events.date.radius,
+  events.icons_color.color,
+  listing.background.bg_type,
+  events.border.css,
+  (listing.padding.desktop.css && listing.padding.desktop.css is not string_containing "padding: 0px"),
+  (listing.padding.mobile.css && listing.padding.mobile.css is not string_containing "padding: 0px")
+]) -%}
+  .events-listing {
+    {{ fields.variable(module.styles.image.height, module.styles.image.height + "px", "custom-height") }}
+  }
+
+  .events-listing__list {
+    {{ fields.background(listing.background, listing.background.bg_type) }}
+    {{ fields.padding(listing.padding.desktop, "desktop") }}
+    {{ fields.padding(listing.padding.mobile, "mobile") }}
+    {{ fields.variable(events.date.radius, events.date.radius + "px", "date-radius") }}
+    {{ fields.variable(events.date.bg_color.color, events.date.bg_color.color, "date-background") }}
+    {{ fields.variable(events.icons_color.color, events.icons_color.color, "custom-icon-color") }}
+    {{ fields.borders(events.border, "custom-borders") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "events-listing") %}
+  {% if module.styles.image.animation && module.styles.image.animation != 'none' %}
+    {% set animation = "animate animate--fade-"~module.styles.image.animation %}
+  {% endif %}
+
+  <div class="events-listing__image {{ animation }}">
+    {{ fields.image_field(module.image, args = {}) }}
+  </div>
+
+  <div class="events-listing__list {% if listing.dark_mode %}module-wrapper--dark{% endif %}">
+    <div class="events-listing__list-wrapper">
+      {{ modules.theme_text(module.heading, module.styles.heading, "heading") }}
+
+      {% for event in module.events %}
+        <div class="events-listing__event">
+          {% if event.date %}
+            <div class="events-listing__event-date {% if events.date.dark_mode %}module-wrapper--dark{% endif %}">
+              <p class="events-listing__event-date-day">{{ datetimeformat(event.date, "%e") }}</p>
+              <p class="events-listing__event-date-month">{{ datetimeformat(event.date, "%b")|upper }}</p>
+            </div>
+          {% endif %}
+
+          <div class="events-listing__event-info">
+            {% if event.title %}
+              <h3 class="h6">{{ event.title }}</h3>
+            {% endif %}
+
+            {% if event.location || event.time %}
+              <p class="events-listing__event-meta">
+                {% if event.location %}
+                  <span class="events-listing__event-meta-location">{{ components.inline_svg('location') }} {{ event.location }}</span>
+                {% endif %}
+
+                {% if event.time %}
+                  <span class="events-listing__event-meta-time">{{ components.inline_svg('clock') }} {{ event.time }}</span>
+                {% endif %}
+              </p>
+            {% endif %}
+
+            {% if event.description %}
+              <p class="events-listing__event-description">{{ event.description }}</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+
+      {{ modules.ctas(module, true) }}
+    </div>
+  </div>
+{% endcall %}

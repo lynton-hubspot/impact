@@ -1,0 +1,68 @@
+@use "sass:map";
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/misc";
+@import "src/scss/variables/misc-variables";
+
+.page-nav {
+  @include unlist;
+
+  background-color: var(--background-color, white);
+  position: relative;
+
+  @include bp(tablet-portrait) {
+    position: sticky;
+    transition: 0.25s background-color ease-in;
+  }
+
+  ul {
+    margin-top: 0;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+
+    a {
+      font: var(--base-font);
+      line-height: 1.3;
+      padding-top: 3px;
+      padding-bottom: 3px;
+      margin: 0.5em 0.75em;
+      display: block;
+      color: var(--h6-color);
+      text-decoration: none;
+
+      @include underline-inactive(--links-hover, 3px);
+
+      @include hover-state {
+        color: var(--links-hover);
+
+        @include underline-active(--links-hover, 3px);
+      }
+
+      @include bp(tablet-portrait) {
+        margin: 0 25px;
+      }
+    }
+  }
+
+  li {
+    margin: 0;
+  }
+
+  &--stuck {
+    position: sticky;
+    width: 100%;
+    top: var(--header-sticky-height);
+    z-index: map.get($layers, below-header);
+
+  }
+}
+
+.hs-inline-edit {
+  .page-nav--stuck {
+    position: static;
+  }
+}

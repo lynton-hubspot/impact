@@ -1,0 +1,30 @@
+[
+  {
+    "name": "make_transparent",
+    "label": "Make Header Transparent",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "inline_help_text": "Will cause header to overlap first section. This will not be visible in the page editor so as not to intefere with the click boxes of the header and first section.",
+    "help_text": "",
+    "default": false
+  },
+  {
+    "name": "styles",
+    "label": "Styles",
+    "children": [
+      {
+        "name": "seriously",
+        "label": "Pointless",
+        "required": false,
+        "locked": true,
+        "type": "boolean",
+        "inline_help_text": "This field is simply to appease the new guidelines set by HubSpot. This module does not have any visual presentation and thus nothing to style.",
+        "help_text": "",
+        "default": false
+      }
+    ],
+    "type": "group",
+    "tab": "STYLE"
+  }
+]

@@ -1,0 +1,681 @@
+[
+  {
+    "id": "section_id",
+    "name": "section_id",
+    "label": "Module ID",
+    "help_text": "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+    "required": false,
+    "locked": false,
+    "validation_regex": "[^\\s]+",
+    "allow_new_line": false,
+    "show_emoji_picker": false,
+    "type": "text",
+    "default": null
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Our Misson"
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "These Things Matter to Us"
+      },
+      {
+        "name": "heading_level",
+        "label": "Heading Level",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "inline_help_text": "",
+        "help_text": "",
+        "choices": [
+          [
+            "h1",
+            "H1"
+          ],
+          [
+            "h2",
+            "H2"
+          ],
+          [
+            "h3",
+            "H3"
+          ],
+          [
+            "h4",
+            "H4"
+          ],
+          [
+            "h5",
+            "H5"
+          ],
+          [
+            "h6",
+            "H6"
+          ]
+        ],
+        "type": "choice",
+        "placeholder": "",
+        "default": "h2"
+      },
+      {
+        "name": "subheading",
+        "label": "Sub-Heading",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": true,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": null
+      },
+      {
+        "name": "text",
+        "label": "Text",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper.</p>"
+      },
+      {
+        "label": "Add CTA",
+        "id": "add_cta",
+        "name": "add_cta",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "label": "CTA",
+        "name": "cta",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": "add_cta",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "occurrence": {
+          "min": null,
+          "max": 2,
+          "sorting_label_field": null,
+          "default": 1
+        },
+        "children": [
+          {
+            "name": "color",
+            "label": "Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ],
+              [
+                "link",
+                "Arrow Link"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "primary"
+          },
+          {
+            "name": "text",
+            "label": "Text",
+            "required": false,
+            "locked": false,
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "placeholder": "",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": "Learn More"
+          },
+          {
+            "name": "link",
+            "label": "Link",
+            "required": false,
+            "locked": false,
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "FILE",
+              "EMAIL_ADDRESS",
+              "BLOG"
+            ],
+            "type": "link",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {
+              "url": {
+                "content_id": null,
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": [
+          {
+            "color": "primary",
+            "text": "Learn More",
+            "link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "name": "slides",
+    "label": "Slides",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": "title",
+      "default": 4
+    },
+    "children": [
+      {
+        "name": "image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "inline_help_text": "",
+        "help_text": "",
+        "responsive": false,
+        "resizable": true,
+        "show_loading" : false,
+        "type": "image",
+        "default": {
+          "size_type" : "exact",
+          "src": "{{ get_asset_url('../../assets/images/slide-img-01.png') }}",
+          "alt": null,
+          "width": 280,
+          "height": 170,
+          "loading": "disabled"
+        }
+      },
+      {
+        "id": "title",
+        "name": "title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Your Service Here"
+      },
+      {
+        "name" : "link",
+        "label" : "",
+        "required" : false,
+        "locked" : false,
+        "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+        "type" : "link",
+        "inline_help_text": "",
+        "help_text": "",
+        "default" : {
+          "url" : {
+            "content_id" : null,
+            "type" : "EXTERNAL",
+            "href" : "https://www.example.com"
+          },
+          "open_in_new_tab" : false,
+          "no_follow" : false
+        }
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": [
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/slide-img-01.png') }}",
+          "width": 824,
+          "height": 600
+        },
+        "title": "Sponsor A Child",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/slide-img-02.png') }}",
+          "width": 824,
+          "height": 800
+        },
+        "title": "Pledge For A Cause",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/slide-img-03.png') }}",
+          "width": 824,
+          "height": 600
+        },
+        "title": "Volunteer",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      },
+      {
+        "image": {
+          "src": "{{ get_asset_url('../../assets/images/slide-img-04.png') }}",
+          "width": 824,
+          "height": 800
+        },
+        "title": "Donate",
+        "link": {
+          "url": {
+            "href": "https://www.example.com"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "first",
+        "label": "First Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "Text displayed in the prev/next button when directing to the first slide",
+        "default": "Go to First Slide"
+      },
+      {
+        "name": "last",
+        "label": "Last Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "Text displayed in the prev/next button when directing to the last slide",
+        "default": "Go to Last Slide"
+      },
+      {
+        "name": "prev",
+        "label": "Previous Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Previous Slide"
+      },
+      {
+        "name": "next",
+        "label": "Next Button Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": "Next Slide"
+      },
+      {
+        "name": "pagex",
+        "label": "Pagination Aria Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "%s is the variable used to input the number of the page.",
+        "help_text": "",
+        "default": "Go to slide %s"
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "type": "group",
+    "name": "styles",
+    "label": "Styles",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "module",
+        "label": "Module",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "dark_mode",
+            "label": "Dark Mode?",
+            "type": "boolean",
+            "inline_help_text": "Check if the module appears against a dark background.",
+            "default": false
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "alignment",
+            "label": "Text Alignment",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "Change alignment of all text in the module.",
+            "help_text": "",
+            "choices": [
+              [
+                "left",
+                "Left"
+              ],
+              [
+                "center",
+                "Center"
+              ],
+              [
+                "right",
+                "Right"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "left"
+          },
+          {
+            "name": "eyebrow_color",
+            "label": "Eyebrow Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "default",
+                "Default"
+              ],
+              [
+                "--text-color",
+                "Text"
+              ],
+              [
+                "--alt-text",
+                "Text Alternative"
+              ],
+              [
+                "--accent",
+                "Accent"
+              ],
+              [
+                "--secondary-accent",
+                "Secondary Accent"
+              ],
+              [
+                "--tertiary-accent",
+                "Tertiary Accent"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "default"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "gallery",
+        "label": "Gallery",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "arrow",
+            "label": "Arrow Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "default": {
+              "color": null,
+              "opacity": 100
+            }
+          },
+          {
+            "name": "arrow_hover",
+            "label": "Arrow Hover Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "default": {
+              "color": null,
+              "opacity": 100
+            }
+          },
+          {
+            "name": "pagination",
+            "label": "Pagination Inactive Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "default": {
+              "color": null,
+              "opacity": 100
+            }
+          },
+          {
+            "name": "pagination_active",
+            "label": "Pagination Active Color",
+            "required": false,
+            "locked": false,
+            "inline_help_text": "",
+            "help_text": "",
+            "type": "color",
+            "default": {
+              "color": null,
+              "opacity": 100
+            }
+          },
+          {
+            "name": "box_shadow",
+            "label": "Image Box Shadow",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "label": "Color",
+                "name": "color",
+                "type": "color",
+                "default": {
+                  "color": null,
+                  "opacity": 16
+                }
+              },
+              {
+                "label": "Offset X",
+                "name": "offset_x",
+                "type": "number",
+                "display": "text",
+                "display_width": "half_width",
+                "suffix": "px",
+                "max": 100,
+                "min": 0,
+                "default": 0
+              },
+              {
+                "label": "Offset Y",
+                "name": "offset_y",
+                "type": "number",
+                "display": "text",
+                "display_width": "half_width",
+                "suffix": "px",
+                "max": 100,
+                "min": 0,
+                "default": 0
+              },
+              {
+                "label": "Blur Radius",
+                "name": "blur_radius",
+                "type": "number",
+                "display": "text",
+                "display_width": "half_width",
+                "suffix": "px",
+                "max": 100,
+                "min": 0,
+                "default": 0
+              },
+              {
+                "label": "Spread Radius",
+                "name": "spread_radius",
+                "type": "number",
+                "display": "text",
+                "display_width": "half_width",
+                "suffix": "px",
+                "max": 100,
+                "min": 0,
+                "default": 0
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "<br>Override the theme default box shadow on the images.",
+            "help_text": "",
+            "default": {}
+          },
+          {
+            "name" : "radius",
+            "label" : "Image Border Radius",
+            "required" : false,
+            "locked" : false,
+            "display" : "text",
+            "step" : 1,
+            "type" : "number",
+            "min" : null,
+            "max" : null,
+            "inline_help_text": "",
+            "help_text": "",
+            "default" : null
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ]
+  }
+]

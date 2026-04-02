@@ -1,0 +1,54 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/about.png
+  label: "About"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Transparent Header", label="Transparent Header", make_transparent=true %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% dnd_section full_width=true %}
+      {% dnd_module path="../modules/Hero - Full Width" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'bottom': 60} %}
+      {% dnd_module path="../modules/Logos" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/text-small.html'
+      context={
+        "heading": "<center>Impact the World</center>"
+      }
+    %}
+
+    {% include_dnd_partial path='../sections/feature-items.html' %}
+
+    {% include_dnd_partial path='../sections/large-image-right-text.html'
+      context={
+        "heading": "Nonprofit & Education",
+        "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</p><ul><li>Lorem ipsum dolor sit amet, consectetuer.</li><li>Aliquam tincidunt mauris eu risus.</li><li>Vestibulum auctor dapibus neque.</li><li>Nunc dignissim risus id metus.</li></ul><p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore.</p>",
+        "add_cta": false,
+        "image": get_asset_url('../../assets/images/image-large-placeholder-04.png')
+      }
+    %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Team Listing"
+        heading={
+          "eyebrow": "Meet the",
+          "heading": "Core Team at Impact"
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/cta-full-width.html' %}
+  {% end_dnd_area %}
+{% endblock %}

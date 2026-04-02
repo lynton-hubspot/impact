@@ -1,0 +1,110 @@
+.hs-input {
+  @include input;
+}
+
+/** Checkbox/Radios **/
+.inputs-list {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  padding-left: 0;
+  list-style: none;
+  line-height: 1.5;
+
+  .hs-form-radio,
+  .hs-form-checkbox,
+  .hs-form-booleancheckbox {
+    padding-left: 0;
+
+    + .hs-form-radio,
+    + .hs-form-checkbox,
+    + .hs-form-booleancheckbox {
+      margin-top: 0.75rem;
+    }
+
+    &::before {
+      display: none;
+    }
+
+    > label {
+      display: flex;
+      align-items: center;
+      font: var(--choice-font);
+      color: var(--choice-color);
+      cursor: pointer;
+
+      .hs-input[type=checkbox],
+      .hs-input[type=radio] {
+        appearance: none;
+        margin-top: 0;
+        margin-right: 10px;
+        margin-bottom: 0;
+        margin-left: 0;
+        border: var(--field-border);
+        border-radius: var(--field-radius);
+        width: var(--choice-height) !important;
+        height: var(--choice-height);
+        background-color: var(--field-bg);
+        padding: 0;
+
+        &:checked {
+          background-color: var(--choice-checked-bg);
+          outline: 2px solid var(--field-bg);
+          outline-offset: -3px;
+        }
+      }
+
+      .hs-input[type=radio] {
+        border-radius: 50%;
+      }
+
+      > span {
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+/** Select Dropdown **/
+select.hs-input {
+  appearance: none;
+  background-image: var(--select-arrow);
+  background-size: 20px;
+  background-repeat: no-repeat;
+  background-position: 98% 50%;
+  cursor: pointer;
+}
+
+/** Textarea **/
+textarea.hs-input {
+  height: var(--multi-height);
+}
+
+/** GDPR **/
+.legal-consent-container {
+  border-top: var(--borders);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  li,
+  label,
+  span,
+  input {
+    font: var(--gdpr-font);
+    line-height: 1.5;
+    color: var(--gdpr-color);
+  }
+
+  p {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .inputs-list {
+    width: 100%;
+  }
+}

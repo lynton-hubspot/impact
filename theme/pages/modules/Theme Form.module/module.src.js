@@ -1,0 +1,1 @@
+window.themeUtility.insetLabels();

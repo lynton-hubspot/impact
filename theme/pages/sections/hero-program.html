@@ -1,0 +1,54 @@
+<!--
+  templateType: section
+  label: Hero - Program
+  description: "Full width, two column hero that includes a goal progress bar."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-program.png
+-->
+
+
+{% dnd_section full_width=true %}
+  {% dnd_module path="../modules/Hero - Two Column",
+    text={
+      "heading": "Program Name Lorem Ipsum",
+      "add_progress": true,
+      "cta": [
+        {
+          "color": "primary",
+          "text": "Donate Now",
+          "link": {
+            "url": {
+              "href": "https://www.example.com"
+            }
+          }
+        },
+        {
+          "color": "tertiary",
+          "text": "Watch the Video",
+          "link": {
+            "url": {
+              "href": "https://www.example.com"
+            }
+          }
+        }
+      ]
+    },
+    logos_section={
+      "add_logos": false
+    },
+    media={
+      "type": "image"
+    },
+    styles={
+      "module": {
+        "background": {
+          "bg_type": "color",
+          "bg_color": {
+            "color": theme.global.colors.alternative_text.color,
+            "opacity": 100
+          }
+        }
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

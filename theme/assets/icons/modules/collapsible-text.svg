@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="collapsible-text" transform="translate(-398 -229)">
+    <rect id="Rectangle_102" data-name="Rectangle 102" width="40" height="40" transform="translate(398 229)" fill="none"/>
+    <g id="Group_78" data-name="Group 78" transform="translate(167 66.629)">
+      <rect id="Rectangle_6" data-name="Rectangle 6" width="36" height="2" rx="1" transform="translate(233 179.371)" fill="#383e47"/>
+      <rect id="Rectangle_8" data-name="Rectangle 8" width="36" height="2" rx="1" transform="translate(233 183.371)" fill="#383e47"/>
+      <g id="Group_26" data-name="Group 26" transform="translate(233 187.371)">
+        <rect id="Rectangle_6-2" data-name="Rectangle 6" width="18" height="2" rx="1" transform="translate(0 0)" fill="#383e47"/>
+      </g>
+      <rect id="Rectangle_53" data-name="Rectangle 53" width="36" height="2" rx="1" transform="translate(233 175.371)" fill="#383e47"/>
+    </g>
+    <path id="Path_72" data-name="Path 72" d="M180.409,158.836a1.173,1.173,0,0,0-.343-.829l-3.827-3.827a1.173,1.173,0,1,0-1.658,1.658l3,3-3,3a1.173,1.173,0,0,0,1.658,1.658l3.827-3.827A1.173,1.173,0,0,0,180.409,158.836Z" transform="translate(576.836 56.764) rotate(90)" fill="#383e47"/>
+    <path id="Path_73" data-name="Path 73" d="M180.409,158.836a1.173,1.173,0,0,0-.343-.829l-3.827-3.827a1.173,1.173,0,1,0-1.658,1.658l3,3-3,3a1.173,1.173,0,0,0,1.658,1.658l3.827-3.827A1.173,1.173,0,0,0,180.409,158.836Z" transform="translate(259.164 441.409) rotate(-90)" fill="#383e47"/>
+  </g>
+</svg>

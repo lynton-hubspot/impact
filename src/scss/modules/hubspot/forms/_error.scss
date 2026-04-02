@@ -1,0 +1,53 @@
+@use "sass:map";
+
+.hs-form,
+.hs-form .legal-consent-container {
+  .hs-error-msgs {
+    z-index: map.get($layers, top);
+    margin-top: 0.25em;
+    margin-bottom: 0.25em;
+    border-radius: var(--field-radius);
+    padding: 0.5em;
+    background-color: var(--errors-bg);
+    list-style: none;
+    text-align: left;
+
+    a {
+      text-decoration: underline;
+      color: var(--errors-color);
+    }
+
+    li {
+      padding-left: 0;
+
+      label {
+        display: block;
+        font: var(--errors-font);
+        line-height: 1.5;
+        color: var(--errors-color);
+      }
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+}
+
+.hs-form .legal-consent-container {
+  .hs-error-msgs {
+    padding: 0.25em 0.5em;
+  }
+}
+
+.hs_error_rollup {
+  .hs-error-msgs {
+    position: static;
+    text-align: center;
+    font-style: italic;
+
+    &::after {
+      display: none;
+    }
+  }
+}

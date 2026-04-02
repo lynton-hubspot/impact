@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="hero-two-tone" transform="translate(-451 -225)">
+    <rect id="Rectangle_103" data-name="Rectangle 103" width="40" height="40" transform="translate(451 225)" fill="none"/>
+    <g id="Group_79" data-name="Group 79" transform="translate(264 51.143)">
+      <rect id="Rectangle_10" data-name="Rectangle 10" width="36" height="6" rx="1" transform="translate(189 175.857)" fill="#383e47"/>
+      <g id="Rectangle_11" data-name="Rectangle 11" transform="translate(189 183.857)" fill="none" stroke="#383e47" stroke-width="1.5">
+        <rect width="36" height="16" rx="1" stroke="none"/>
+        <rect x="0.75" y="0.75" width="34.5" height="14.5" rx="0.25" fill="none"/>
+      </g>
+      <g id="Group_81" data-name="Group 81" transform="translate(0 0.071)">
+        <g id="Group_16" data-name="Group 16" transform="translate(189 202.286)">
+          <rect id="Rectangle_6" data-name="Rectangle 6" width="10.286" height="1.961" rx="0.981" transform="translate(0 0)" fill="#383e47"/>
+          <rect id="Rectangle_7" data-name="Rectangle 7" width="10.286" height="1.961" rx="0.981" transform="translate(0 3.519)" fill="#383e47"/>
+          <rect id="Rectangle_8" data-name="Rectangle 8" width="10.286" height="1.961" rx="0.981" transform="translate(0 7.039)" fill="#383e47"/>
+        </g>
+      </g>
+      <g id="Group_82" data-name="Group 82" transform="translate(12.857 0.071)">
+        <g id="Group_16-2" data-name="Group 16" transform="translate(189 202.286)">
+          <rect id="Rectangle_6-2" data-name="Rectangle 6" width="10.286" height="1.961" rx="0.981" transform="translate(0 0)" fill="#383e47"/>
+          <rect id="Rectangle_7-2" data-name="Rectangle 7" width="10.286" height="1.961" rx="0.981" transform="translate(0 3.519)" fill="#383e47"/>
+          <rect id="Rectangle_8-2" data-name="Rectangle 8" width="10.286" height="1.961" rx="0.981" transform="translate(0 7.039)" fill="#383e47"/>
+        </g>
+      </g>
+      <g id="Group_83" data-name="Group 83" transform="translate(25.714 0.071)">
+        <g id="Group_16-3" data-name="Group 16" transform="translate(189 202.286)">
+          <rect id="Rectangle_6-3" data-name="Rectangle 6" width="10.286" height="1.961" rx="0.981" transform="translate(0 0)" fill="#383e47"/>
+          <rect id="Rectangle_7-3" data-name="Rectangle 7" width="10.286" height="1.961" rx="0.981" transform="translate(0 3.519)" fill="#383e47"/>
+          <rect id="Rectangle_8-3" data-name="Rectangle 8" width="10.286" height="1.961" rx="0.981" transform="translate(0 7.039)" fill="#383e47"/>
+        </g>
+      </g>
+      <g id="Rectangle_127" data-name="Rectangle 127" transform="translate(207 183.857)" fill="#383e47" stroke="#383e47" stroke-width="1.5">
+        <rect width="17" height="16" rx="1" stroke="none"/>
+        <rect x="0.75" y="0.75" width="15.5" height="14.5" rx="0.25" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

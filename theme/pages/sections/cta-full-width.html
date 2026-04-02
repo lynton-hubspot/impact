@@ -1,0 +1,54 @@
+<!--
+  templateType: section
+  label: Call to Action - Full Width
+  description: "Full width call to action box."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/cta-full-width.png
+-->
+
+{% dnd_section full_width=true, padding={'top': 60} %}
+  {% dnd_module path="../modules/Call to Action Box"
+    heading="Giving is Made Easy<br>with <span style='color: #EE8DB9'>Impact</span>",
+    heading_level="h2",
+    subheading="A Theme Made For Nonprofit And Education",
+    cta_position="bottom",
+    styles={
+      "module": {
+        "border": {
+          "radius": 1
+        },
+        "background": {
+          "bg_image": {
+            "src": get_asset_url('../../assets/images/impact-blog-cta.svg'),
+            "background_position": "BOTTOM_CENTER"
+          }
+        },
+        "padding": {
+          "desktop": {
+            "padding": {
+              "top": {
+                "value": 80
+              },
+              "bottom": {
+                "value": 140
+              }
+            }
+          },
+          "mobile": {
+            "padding": {
+              "top": {
+                "value": 45
+              },
+              "bottom": {
+                "value": 85
+              }
+            }
+          }
+        }
+      },
+      "text": {
+        "alignment": "center"
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

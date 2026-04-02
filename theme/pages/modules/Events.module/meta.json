@@ -1,0 +1,13 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/theme-rich-text.svg",
+  "label": "Events",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "A listing of events with date, time, location, and description. <strong>Set this module's section's Content Alignment to Full Width</strong>"
+}

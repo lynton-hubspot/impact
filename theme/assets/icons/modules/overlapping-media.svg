@@ -1,0 +1,10 @@
+<svg id="overlapping-media" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_169" data-name="Rectangle 169" width="40" height="40" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Group_168" data-name="Group 168" clip-path="url(#clip-path)">
+    <path id="Path_270" data-name="Path 270" d="M37,15H31.666V12a.985.985,0,0,0-.792-.958A.959.959,0,0,0,30.666,11H9.333a.93.93,0,0,0-.28.057,1.005,1.005,0,0,0-.72.943v3H3a1,1,0,0,0-1,1v8.5a1,1,0,0,0,1,1H8.333v2.964a1.111,1.111,0,0,0,1,1H30.666a1,1,0,0,0,1-1V25.5H37a1,1,0,0,0,1-1V16a1,1,0,0,0-1-1M8.333,24H3.5V16.5H8.333Zm14.476-3.385-4.424,3.111a.459.459,0,0,1-.726-.365V17.14a.464.464,0,0,1,.086-.259.458.458,0,0,1,.64-.106l4.424,3.111a.449.449,0,0,1,.113.113.443.443,0,0,1-.113.616M36.5,24H31.666V16.5H36.5Z" fill="#383e47"/>
+  </g>
+</svg>

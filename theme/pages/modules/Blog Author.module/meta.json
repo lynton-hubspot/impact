@@ -1,0 +1,12 @@
+{
+  "global": false,
+  "host_template_types": [
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/blog-author.svg",
+  "label": "Blog Post Author",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "Display author information for a blog post."
+}

@@ -1,0 +1,167 @@
+{# Accessible Hubspot Menu #}
+{% macro parse_children(items, link_classes) %}
+  {% for child in items %}
+    {% unless link_classes is containing 'active-branch' %}
+      {% if child.activeNode %}
+        {% do link_classes.append('active-branch') %}
+      {% else %}
+        {% if child.children and child.children|count > 0 %}
+          {% do parse_children(child.children, link_classes) %}
+        {% endif %}
+      {% endif %}
+    {% endunless %}
+  {% endfor %}
+{% endmacro %}
+
+{% macro menu_link(item, item_id) %}
+  {% set link_classes = ['hs-menu-link'] %}
+  {% set link_attrs = {
+    'data-menu-label': item.label|escape
+  } %}
+  {% if item.activeNode == true %}
+    {% do link_classes.append('active') %}
+    {% do link_classes.append('active-branch') %}
+    {% do link_attrs.update({ 'aria-current': 'page' }) %}
+  {% elif item.children and item.children|count > 0 %}
+    {% do parse_children(item.children, link_classes) %}
+  {% endif %}
+
+  {% if item.url %}
+    <a href="{{ item.url }}" class="{{ link_classes|join(' ') }}" data-menu-label="{{ item.label }}">
+      <span class="hs-menu-label">{{ item.label }}</span>
+    </a>
+  {% else %}
+    <span class="{{ link_classes|join(' ') }}" {{ link_attrs|xmlattr }}>
+      <span class="hs-menu-label">{{ item.label }}</span>
+    </span>
+  {% endif %}
+  {% if item.children|count > 0 %}
+    <button
+      class="hs-menu-child-toggle"
+      aria-haspopup="true"
+      aria-expanded="false"
+      aria-controls="{{ item_id }}">
+        <span class="screen-reader-text">Toggle children for {{ item.label }}</span>
+
+        {{ components.inline_svg('chevron-down') }}
+      </button>
+  {% endif %}
+{% endmacro %}
+
+{% macro menu_level(menu_tree,  ancestors = [], depth = 1, parent_id = menu_id) %}
+  {% set level = level + 1 %}
+
+  {% for item in menu_tree.children %}
+    {% set item_classes = [
+      'hs-menu-item',
+      'hs-menu-depth-' ~ depth
+    ] %}
+    {% if item.children|count > 0 %}
+      {% do item_classes.append('hs-item-has-children') %}
+    {% endif %}
+    {% set item_id = parent_id ~ '-' ~ loop.index %}
+    <li class="{{ item_classes|join(' ') }}">
+      {{ menu_link(item, item_id) }}
+
+      {% if item.children|count > 0 %}
+        {% set item_ancestors = [item] %}
+        {% do item_ancestors.extend(ancestors) %}
+        <div class="hs-menu-children-wrapper" data-menu-depth="{{ depth + 1 }}" id="{{ item_id }}">
+          <ul class="hs-menu-children-list">
+            {{ menu_level(item, item_ancestors, depth + 1, item_id) }}
+          </ul>
+        </div>
+      {% endif %}
+    </li>
+  {% endfor %}
+{% endmacro %}
+
+<div class="site-header__main-wrapper">
+  {% unless (module.link is string_startingwith "http") or (module.link is string_startingwith "/") or (module.link is string_startingwith "mailto") or (module.link is string_startingwith "#") or !module.link %}
+    {% set link = "//" ~ module.link %}
+  {% else %}
+    {% set link = module.link || "" %}
+  {% endunless %}
+
+  {% logo
+    override_inherited_src="{{ module.logo.override_inherited_src }}"
+    src="{{ module.logo.src }}"
+    link="{{ link }}"
+    alt="{{ module.logo.alt }}"
+    width="{{ module.logo.width }}"
+    height="{{ module.logo.height }}"
+    loading="{{ loadingAttr }}"
+    suppress_company_name="{{ module.logo.suppress_company_name }}"
+  %}
+
+  {# Don't hide the nav landmark on mobile because screen readers won't be able to find it #}
+  <nav aria-label="Main menu" class="site-header__menu-wrapper">
+    {# Toggle should be inside nav so that it's directly associated with it (makes it easier for screen readers to find it) #}
+    <button class="site-header__toggle site-header__toggle--menu"
+      aria-haspopup="true"
+      aria-expanded="false">
+      <span class="screen-reader-text">Toggle Menu</span>
+    </button>
+
+    <div class="site-header__menu" data-menu-depth="1" id="{{ menu_id }}">
+      <ul class="site-header__navigation site-header__navigation--{{ module.menu_alignment }}">
+        {{ menu_level(menu(module.primary_menu)) }}
+      </ul>
+
+      <ul class="site-header__utility">
+        {% for item in module.utility_menu.utility_menu_item %}
+          <li class="hs-menu-depth-1 hs-menu-item {% if item.type == 'search' %}hs-menu-item--search{% elif item.type == "language_switcher" %}hs-menu-item--language{% endif %}">
+            {% if item.type == 'button' %}
+                {% set href = item.button_link.url.href %}
+                <a href="{{ href }}"
+                    class="button button--{{ item.button_style }} {% if item.button_style != item.button_style_mobile %}button--desktop{% endif %}"
+                    {% if item.link.open_in_new_tab %}target="_blank"{% endif %}
+                    {% if item.link.no_follow %}rel="nofollow"{% endif %}
+                >
+                  <span class="button-text">{{ item.link_label }}</span>
+                </a>
+
+                {% if item.button_style != item.button_style_mobile %}
+                  <a href="{{ href }}"
+                    class="button button--mobile button--{{ item.button_style_mobile }}"
+                    {% if item.link.open_in_new_tab %}target="_blank"{% endif %}
+                    {% if item.link.no_follow %}rel="nofollow"{% endif %}
+                  >
+                    <span class="button-text">{{ item.link_label }}</span>
+                  </a>
+                {% endif %}
+            {% elif item.type == 'language_switcher' %}
+              {% language_switcher label="{{ item.link_label }}", display_mode='{{ item.display_mode }}', no_wrapper=true %}
+            {% elif item.type == 'search' %}
+              <button class="site-header__toggle site-header__toggle--search">
+                <span class="screen-reader-text">Open Search</span>
+                {{ components.inline_svg('search') }}
+              </button>
+
+              <form class="search-form site-header__search"
+                action="/{{ site_settings.content_search_results_page_path }}">
+                <div class="search-form__inner container"
+                  role="search">
+                  <label class="search-form__label screen-reader-text" for="header-search">Search Site</label>
+                  <input type="search"
+                    class="search-form__input"
+                    value="{{ request.query_dict.term|escape }}"
+                    id="header-search"
+                    name="term"
+                    placeholder="Search Site">
+
+                  <button class="search-form__submit" type="submit">
+                    <span class="screen-reader-text">Submit Search</span>
+                    {{ components.inline_svg('search') }}
+                  </button>
+                </div>
+              </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<div id="search-results"></div>

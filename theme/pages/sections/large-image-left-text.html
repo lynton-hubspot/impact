@@ -1,0 +1,21 @@
+<!--
+  templateType: section
+  label: Large Image - Left Text
+  description: "A flush to edge image with left side text."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/large-image-left-text.png
+-->
+
+{% dnd_section full_width=true, padding={'top': 60, 'bottom': 60} %}
+  {% dnd_module path="../modules/Two Tone Section",
+    image={
+      "src": context.image || get_asset_url('../../assets/images/image-large-placeholder-02.png')
+    },
+    text={
+      "heading": context.heading || "Nonprofit & Education"
+    },
+    layout={
+      "placement": "right"
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

@@ -1,0 +1,48 @@
+<!--
+  templateType: section
+  label: Hero - Landing Page
+  description: "Full width, two column hero that includes logo and form."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-landing.png
+-->
+
+{% dnd_section full_width=true %}
+  {% dnd_module path="../modules/Hero - Two Column",
+    text={
+      "add_logo": true,
+      "add_cta": false,
+      "eyebrow": null,
+      "subheading": "<p>A theme made for Nonprofit and Education. Impact will allow you more time to focus on what matters most, impacting the world.</p><ul><li>Lorem ipsum dolor</li><li>Aliquam tincidunt mauris</li><li>Vestibulum auctor</li></ul>"
+    },
+    logos_section={
+      "add_logos": false,
+    },
+    media={
+      "type": "form"
+    },
+    layout={
+      "vertical_alignment": "top"
+    },
+    styles={
+      "module": {
+        "background": {
+          "bg_image": {
+            "src": get_asset_url("../../assets/images/impact-hero-bg.svg")
+          }
+        },
+        "padding": {
+          "desktop": {
+            "padding": {
+              "top": {
+                "value": 100
+              },
+              "bottom": {
+                "value": 100
+              }
+            }
+          }
+        }
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.counter-number__wrapper{display:flex;align-items:center;color:var(--accent);margin-top:0}.counter-number__icon{margin-bottom:33px}.counter-number__icon img,.counter-number__icon svg{max-height:var(--icon-height);width:auto}.counter-number__icon svg{transition:all .2s linear;fill:var(--icon-color,var(--base-color))}.counter-affix,.counter-text{margin-top:0}.counter-text{margin-top:10px;font-size:1.25rem;line-height:1.75rem;color:var(--alt-text)}.text--center .counter-number__wrapper{justify-content:center}.text--right .counter-number__wrapper{justify-content:flex-end}

@@ -1,0 +1,312 @@
+[
+  {
+    "name": "logo",
+    "label": "Logo",
+    "required": false,
+    "locked": false,
+    "inline_help_text": "",
+    "help_text": "",
+    "resizable": true,
+    "type": "logo",
+    "default": {
+      "override_inherited_src": false,
+      "src": null,
+      "width": null,
+      "height": null,
+      "alt": null
+    }
+  },
+  {
+    "name": "link",
+    "label": "Link URL",
+    "type": "text",
+    "help_text": "If no url is specified, your logo will link to your primary domain.",
+    "default": null
+  },
+  {
+    "name": "primary_menu",
+    "label": "Primary Menu",
+    "required": false,
+    "locked": false,
+    "type": "menu",
+    "default": null
+  },
+  {
+    "name": "menu_alignment",
+    "label": "Menu Alignment",
+    "required": true,
+    "locked": false,
+    "display": "select",
+    "inline_help_text": "",
+    "help_text": "",
+    "choices": [
+      [
+        "left",
+        "Left"
+      ],
+      [
+        "center",
+        "Center"
+      ],
+      [
+        "right",
+        "Right"
+      ]
+    ],
+    "type": "choice",
+    "placeholder": "",
+    "default": "right"
+  },
+  {
+    "name": "search_prompt",
+    "label": "Search Prompt",
+    "required": true,
+    "locked": false,
+    "type": "text",
+    "default": "Enter a query in the search input above."
+  },
+  {
+    "name": "no_results_message",
+    "label": "No Results Message",
+    "required": true,
+    "locked": false,
+    "type": "text",
+    "default": "No results found for your query."
+  },
+  {
+    "name": "utility_menu",
+    "label": "Utility Menu",
+    "locked": false,
+    "children": [
+      {
+        "name": "utility_menu_item",
+        "label": "Utility Menu Item",
+        "locked": false,
+        "occurrence": {
+          "min": null,
+          "max": null,
+          "sorting_label_field": "link_label",
+          "default": 1
+        },
+        "children": [
+          {
+            "id": "link_label",
+            "name": "link_label",
+            "label": "Label",
+            "validation_regex": "",
+            "allow_new_line": false,
+            "show_emoji_picker": false,
+            "type": "text",
+            "default": "Get Started"
+          },
+          {
+            "id": "type",
+            "name": "type",
+            "label": "Type",
+            "required": true,
+            "display": "select",
+            "choices": [
+              [
+                "language_switcher",
+                "Language Switcher"
+              ],
+              [
+                "search",
+                "Search"
+              ],
+              [
+                "button",
+                "Button"
+              ]
+            ],
+            "type": "choice",
+            "default": "button"
+          },
+          {
+            "id": "display_mode",
+            "name": "display_mode",
+            "label": "Display Mode",
+            "required": true,
+            "display": "select",
+            "visibility": {
+              "controlling_field": "type",
+              "controlling_value_regex": "language_switcher",
+              "operator": "EQUAL",
+              "access": null,
+              "hidden_subfields": null
+            },
+            "choices": [
+              [
+                "localized",
+                "Localized"
+              ],
+              [
+                "PageLang",
+                "pagelang"
+              ],
+              [
+                "Hybrid",
+                "hybrid"
+              ]
+            ],
+            "type": "choice",
+            "default": "localized"
+          },
+          {
+            "name": "button_link",
+            "label": "Link",
+            "visibility": {
+              "controlling_field": "type",
+              "controlling_value_regex": "button",
+              "operator": "EQUAL",
+              "access": null,
+              "hidden_subfields": null
+            },
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "FILE",
+              "EMAIL_ADDRESS",
+              "BLOG"
+            ],
+            "type": "link",
+            "default": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "https://www.example.com"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "name": "button_style",
+            "label": "Button Style",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "visibility": {
+              "controlling_field": "type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "button"
+            },
+            "default": "primary"
+          },
+          {
+            "name": "button_style_mobile",
+            "label": "Button Style Mobile",
+            "required": true,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "tertiary",
+                "Tertiary"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "visibility": {
+              "controlling_field": "type",
+              "operator": "EQUAL",
+              "controlling_value_regex": "button"
+            },
+            "default": "primary"
+          }
+        ],
+        "tab": "CONTENT",
+        "type": "group",
+        "default": [
+          {
+            "link_label": "Get Started",
+            "type": "button",
+            "button_link": {
+              "url": {
+                "href": "https://www.example.com"
+              }
+            },
+            "button_style": "primary"
+          }
+        ]
+      },
+      {
+        "name": "show_utility_menu_in_mobile_menu",
+        "label": "Show utility menu in mobile menu",
+        "locked": false,
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "tab": "CONTENT",
+    "type": "group",
+    "default": {
+      "show_utility_menu_in_mobile_menu": true,
+      "utility_menu_item": [
+        {
+          "link_label": "Get Started",
+          "type": "button",
+          "display_mode": null,
+          "button_link": null
+        },
+        {
+          "link_label": "Switch Language",
+          "type": "language_switcher",
+          "display_mode": "localized",
+          "button_link": null
+        },
+        {
+          "link_label": "Search",
+          "type": "search",
+          "display_mode": null,
+          "button_link": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "styles",
+    "label": "Styles",
+    "children": [
+      {
+        "name": "seriously",
+        "label": "Pointless",
+        "required": false,
+        "locked": true,
+        "type": "boolean",
+        "inline_help_text": "This field is simply to appease the new guidelines set by HubSpot. This module is styled by the theme settings.",
+        "help_text": "",
+        "default": false
+      }
+    ],
+    "type": "group",
+    "tab": "STYLE"
+  }
+]

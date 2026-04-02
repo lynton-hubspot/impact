@@ -1,0 +1,61 @@
+@use "sass:math";
+@use "sass:map";
+
+.dnd-section {
+  > .row-fluid {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &:not([class*="force-full-width-section"]) {
+    > .row-fluid {
+      width: 90%;
+      max-width: var(--max-width);
+
+      @include bp(tablet, true) {
+        display: block !important;
+      }
+    }
+  }
+
+  @include bp(tablet-portrait, true) {
+    .dnd-column,
+    .dnd-module {
+      width: 100%;
+
+      + .dnd-module,
+      + .dnd-column {
+        margin-top: 2rem;
+      }
+    }
+  }
+}
+
+.row-fluid-wrapper,
+.widget-span {
+  margin: 0;
+}
+
+@include bp(tablet-portrait) {
+  .row-fluid {
+    display: flex;
+  }
+
+  .widget-span {
+    margin-left: var(--gutter);
+
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+
+  @for $i from 2 through 12 {
+    .span#{$i} {
+      width: calc((math.div($i, 12) * 100%) - var(--gutter));
+    }
+  }
+
+  .span12 {
+    width: 100%;
+  }
+}

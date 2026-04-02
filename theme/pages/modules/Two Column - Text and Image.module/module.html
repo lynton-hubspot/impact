@@ -1,0 +1,34 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/modules.html' as modules %}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "two-column",
+    "setting": true
+  },
+  {
+    "class": "vertical-align--"~module.layout.vertical_alignment,
+    "setting": module.layout.vertical_alignment
+  },
+  {
+    "class": "placement--"~module.layout.placement,
+    "setting": module.layout.placement
+  },
+  {
+    "class": "placement-mobile--"~module.layout.mobile_placement,
+    "setting": module.layout.mobile_placement
+  }
+]) %}
+
+{% call modules.module_wrapper(module, classes) %}
+  <div class="theme-image {% if module.image.max_width == 'window' %}theme-image--large{% endif %} widget-span span6">
+    {{ fields.image_field(module.image.image, args={animation: module.styles.image.animation}) }}
+  </div>
+
+  {% if module.add_progress %}
+    {{ modules.theme_text(module.text, module.styles.text, "widget-span span6", progress = module.progress) }}
+  {% else %}
+    {{ modules.theme_text(module.text, module.styles.text, "widget-span span6") }}
+  {% endif %}
+{% endcall %}

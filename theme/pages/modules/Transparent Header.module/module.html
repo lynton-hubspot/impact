@@ -1,0 +1,13 @@
+{% if module.make_transparent %}
+  {% require_css %}
+    <style>
+      body {
+        padding-top: 0 !important;
+      }
+
+      .site-header:not(.site-header--scrolled) .dnd-section {
+        background-color: transparent !important;
+      }
+    </style>
+  {% end_require_css %}
+{% endif %}

@@ -1,0 +1,84 @@
+@mixin rule {
+  width: 40px;
+  display: inline-block;
+  margin: auto;
+  margin-top: 1.5em;
+  max-width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--accent-tertiary, var(--accent));
+}
+
+// This mixin will make an element have different styles when it's inside a .text-side block, including responsive options.
+@mixin text-side($side, $inline: false) {
+  .text-#{$side} {
+    @content;
+
+    @each $point, $size in $breakpoints {
+      &--#{$point}-and-larger {
+        @include bp($point) {
+          @content;
+        }
+      }
+
+      &--#{$point}-and-smaller {
+        @include bp($point, true) {
+          @content;
+        }
+      }
+    }
+  }
+}
+
+@mixin close-button {
+  @include un-button;
+
+  cursor: pointer;
+  height: 20px;
+  width: 20px;
+  position: relative;
+  right: 0;
+  margin: 0;
+  margin-left: 1.5em;
+
+  @include hover-state {
+    &::after,
+    &::before {
+      background-color: var(--accent);
+    }
+  }
+
+  &::after,
+  &::before {
+    @include stick;
+
+    content: "";
+    width: 100%;
+    height: 1px;
+    margin: auto;
+    background-color: var(--text-color);
+    transform: rotate(45deg);
+    transition: 0.2s background-color;
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+}
+
+@mixin unlist {
+  padding-left: 0;
+  margin: 0;
+
+  li {
+    display: block;
+    padding-left: 0;
+
+    + li {
+      margin-top: 0;
+    }
+
+    &::before {
+      display: none;
+    }
+  }
+}

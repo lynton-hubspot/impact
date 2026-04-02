@@ -1,0 +1,17 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/modules.html' as modules %}
+
+{% call modules.module_wrapper(module, "cta-box", settings = module.styles.box) %}
+  {% set classes = utility.set_classes([
+    {
+      "class": "row-fluid",
+      "setting": true
+    },
+    {
+      "class": "cta-box__cta-position--"~module.cta_position,
+      "setting": module.cta_position
+    }
+  ]) %}
+
+  {{ modules.theme_text(module, module.styles.text, classes) }}
+{% endcall %}

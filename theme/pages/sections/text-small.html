@@ -1,0 +1,16 @@
+<!--
+  templateType: section
+  label: Text - Small Width
+  description: "A small width section of text."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/text-small.png
+-->
+
+{% dnd_section max_width=750, padding={'top': 60, 'bottom': 60} %}
+  {% dnd_module path="../modules/Theme Rich Text",
+    eyebrow={{ context.eyebrow || "" }},
+    heading={{ context.heading || "These Things Matter To Us" }},
+    subheading={{ context.subheading || "" }}
+    text={{ context.text || "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna sit nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum. Aliquam porttitor mauris sit amet orci. Aenean dignissim risus id elit pellentesque felis tincidunt mauris eu risus.</p>" }}
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

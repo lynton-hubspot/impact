@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="tab-section" transform="translate(-953 -225)">
+    <rect id="Rectangle_109" data-name="Rectangle 109" width="40" height="40" transform="translate(953 225)" fill="none"/>
+    <g id="Group_91" data-name="Group 91" transform="translate(8 61)">
+      <g id="Group_58" data-name="Group 58" transform="translate(714 4.629)">
+        <rect id="Rectangle_6" data-name="Rectangle 6" width="36" height="2" rx="1" transform="translate(233 180.371)" fill="#383e47"/>
+        <rect id="Rectangle_8" data-name="Rectangle 8" width="36" height="2" rx="1" transform="translate(233 185.371)" fill="#383e47"/>
+        <g id="Group_26" data-name="Group 26" transform="translate(233 190.371)">
+          <rect id="Rectangle_6-2" data-name="Rectangle 6" width="18" height="2" rx="1" transform="translate(0 0)" fill="#383e47"/>
+        </g>
+        <rect id="Rectangle_53" data-name="Rectangle 53" width="36" height="2" rx="1" transform="translate(233 175.371)" fill="#383e47"/>
+      </g>
+      <g id="Group_59" data-name="Group 59">
+        <path id="Rectangle_82" data-name="Rectangle 82" d="M1,0H6A1,1,0,0,1,7,1V4A0,0,0,0,1,7,4H0A0,0,0,0,1,0,4V1A1,1,0,0,1,1,0Z" transform="translate(947 172)" fill="#383e47"/>
+        <path id="Rectangle_83" data-name="Rectangle 83" d="M1,0H6A1,1,0,0,1,7,1V4A0,0,0,0,1,7,4H0A0,0,0,0,1,0,4V1A1,1,0,0,1,1,0Z" transform="translate(956 172)" fill="#383e47"/>
+        <path id="Rectangle_84" data-name="Rectangle 84" d="M1,0H6A1,1,0,0,1,7,1V4A0,0,0,0,1,7,4H0A0,0,0,0,1,0,4V1A1,1,0,0,1,1,0Z" transform="translate(965 172)" fill="#383e47"/>
+        <path id="Rectangle_85" data-name="Rectangle 85" d="M1,0H6A1,1,0,0,1,7,1V4A0,0,0,0,1,7,4H0A0,0,0,0,1,0,4V1A1,1,0,0,1,1,0Z" transform="translate(974 172)" fill="#383e47"/>
+      </g>
+    </g>
+  </g>
+</svg>

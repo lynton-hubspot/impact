@@ -1,0 +1,23 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/collapsible-text.svg",
+  "label": "Collapsible Text",
+  "smart_type": "NOT_SMART",
+  "help_text": "",
+  "inline_help_text": "List of collapsible items for condensing content.",
+  "external_js": [],
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/Accordion.js"
+    }
+  ],
+  "css_assets": [],
+  "other_assets": [],
+  "tags": [],
+  "is_available_for_new_content": true
+}

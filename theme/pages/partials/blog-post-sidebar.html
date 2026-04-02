@@ -1,0 +1,82 @@
+<!--
+  templateType: "global_partial"
+  isAvailableForNewContent: false
+  label: Blog Post Sidebar
+-->
+
+{% dnd_area "blog_post_sidebar" %}
+  {% dnd_section %}
+    {% dnd_column %}
+      {% dnd_row padding={'bottom': 25} %}
+        {% dnd_module "related_posts" path="../modules/Related Blog Posts - Vertical",
+          heading={
+            "eyebrow": null,
+            "heading": "Related Articles",
+            "heading_level": "h5",
+            "add_cta": false
+          },
+          styles={
+            "heading": {
+              "bottom_border": {
+                "top": {
+                  "width": { "value": 3, "units": "px" },
+                  "opacity": 100,
+                  "style": "solid",
+                  "color": theme.global.colors.accent.color
+                },
+                "bottom": {
+                  "width": { "value": 3, "units": "px" },
+                  "opacity": 100,
+                  "style": "solid",
+                  "color": theme.global.colors.accent.color
+                },
+                "right": {
+                  "width": { "value": 3, "units": "px" },
+                  "opacity": 100,
+                  "style": "solid",
+                  "color": theme.global.colors.accent.color
+                },
+                "left": {
+                  "width": { "value": 3, "units": "px" },
+                  "opacity": 100,
+                  "style": "solid",
+                  "color": theme.global.colors.accent.color
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module "related_posts" path="../modules/Theme Form",
+          heading={
+            "eyebrow": null,
+            "heading": "Don't Miss Out On Another Cause",
+            "heading_level": "h5",
+            "text": "<p>Sign up and Join Our Newsletter Today</p>"
+          },
+          styles={
+            "boxin": true,
+            "boxin_styles": {
+              "dark_mode": true,
+              "bg_color": {
+                "opacity": 100,
+                "color": theme.global.colors.accent.color
+              },
+              "box_shadow": {
+                "color": {
+                  "opacity": 0,
+                  "color": "#fff"
+                }
+              }
+            },
+            "field_radius": theme.global.buttons.corners,
+            "label_position": "inset",
+            "label_alignment": "center"
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+{% end_dnd_area %}

@@ -1,0 +1,78 @@
+<!--
+  templateType: section
+  label: Counter - No Icons
+  description: "Stats with a count up animation."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/counter-no-icons.png
+-->
+
+{% dnd_section
+  padding={'top': 100, 'bottom': 140},
+  background_image={
+    'backgroundPosition': 'BOTTOM_CENTER',
+    'backgroundSize': 'cover',
+    'imageUrl': get_asset_url('../../assets/images/paper-texture-bg.png')
+  }
+%}
+  {% dnd_module path="../modules/Counter",
+    section_id="main-body",
+    stats=[
+      {
+        "icon": {
+          "type": "none",
+        },
+        "counter": {
+          "start_number": 2000,
+          "end_number": 2018,
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Your Amazing Stat<br>Goes Here"
+      },
+      {
+        "icon": {
+          "type": "none",
+        },
+        "counter": {
+          "start_number": 0,
+          "end_number": 5,
+          "text_after": "k",
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Your Amazing Stat<br>Goes Here"
+      },
+      {
+        "icon": {
+          "type": "none",
+        },
+        "counter": {
+          "start_number": 0,
+          "end_number": 50,
+          "text_after": "+",
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Your Amazing Stat<br>Goes Here"
+      },
+      {
+        "icon": {
+          "type": "none",
+        },
+        "counter": {
+          "start_number": 1,
+          "end_number": 800,
+          "text_after": "k",
+          "speed": 3,
+          "thousands": false
+        },
+        "title": "Your Amazing Stat<br>Goes Here"
+      }
+    ],
+    styles={
+      "heading": {
+        "eyebrow_color": "--text-color"
+      }
+    }
+  %}{% end_dnd_module %}
+{% end_dnd_section %}

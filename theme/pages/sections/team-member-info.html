@@ -1,0 +1,43 @@
+<!--
+  templateType: section
+  label: Team Member Info
+  description: "Image, name, title, socials, and bio of a team member."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/team-member-info.png
+-->
+
+{% dnd_section max_width=1200, class="team-member-info", padding={'top': 80, 'bottom': 80} %}
+  {% dnd_column width=4 %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Image"
+        image={
+          "src": "{{ get_asset_url('../../assets/images/team-member-01.png') }}"
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=8, offset=4 %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        eyebrow="",
+        heading="Obi-Wan Kenobi",
+        subheading="Founder",
+        text=""
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row padding={'top': 5} %}
+      {% dnd_module path="../modules/Social Follow" styles={"enclose": false} %}{% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row padding={'top': 35} %}
+      {% dnd_module path="../modules/Theme Rich Text"
+        eyebrow="",
+        heading="",
+        subheading="",
+        text="<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna sit nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum. Aliquam porttitor mauris sit amet orci. Aenean dignissim risus id elit pellentesque felis tincidunt mauris eu risus. Sed egestas, ante et vulputate volutpat, eros pede semper est.</p><p>Sed lectus. Praesent elementum hendrerit tortor. Sed semper lorem at felis. Vestibulum volutpat, lacus a ultrices sagittis, mi neque euismod dui, eu pulvinar nunc sapien ornare nisl. Phasellus pede arcu, dapibus eu, fermentum et, dapibus sed, urna. Morbi in sem quis dui placerat ornare. Pellentesque odio nisi, euismod in, pharetra a, ultricies in, diam. Sed arcu. Cras consequat.</p><p>Aliquam porttitor mauris sit amet orci. Aenean dignissim pellentesque felis. Donec consectetuer ligula vulputate sem tristique cursus. Nam nulla quam, gravida non, commodo a, sodales sit amet, nisi.</p>"
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

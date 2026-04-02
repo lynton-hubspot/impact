@@ -1,0 +1,69 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/home.png
+  label: "Home"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Transparent Header", label="Transparent Header", make_transparent=true %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% dnd_section full_width=true%}
+      {% dnd_module path="../modules/Hero - Two Column",
+        text={
+          "cta": [
+            {
+              "color": "primary",
+              "text": "Donate Now",
+              "link": {
+                "url": {
+                  "href": "https://www.example.com"
+                }
+              }
+            },
+            {
+              "color": "tertiary",
+              "text": "Become a Partner",
+              "link": {
+                "url": {
+                  "href": "https://www.example.com"
+                }
+              }
+            }
+          ]
+        },
+        down_arrow={"target":"main-body"}
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/counter.html' %}
+
+    {% include_dnd_partial path='../sections/two-column-text.html',
+      context={
+        "padding": {
+          "top": 100,
+          "bottom": 60
+        }
+      }
+    %}
+
+    {% include_dnd_partial path='../sections/two-column-image-left.html' %}
+
+    {% include_dnd_partial path='../sections/two-column-image-right.html', context={
+      "padding": {
+        "top": 60,
+        "bottom": 100
+      }
+    } %}
+
+    {% include_dnd_partial path='../sections/image-link-gallery.html' %}
+
+    {% include_dnd_partial path='../sections/subscription-banner.html' %}
+  {% end_dnd_area %}
+{% endblock %}

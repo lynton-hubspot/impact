@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="text-and-image-columns" transform="translate(-425 -129)">
+    <g id="overlapping-media" transform="translate(-26 -96)">
+      <rect id="Rectangle_103" data-name="Rectangle 103" width="40" height="40" transform="translate(451 225)" fill="none"/>
+    </g>
+    <g id="Group_171" data-name="Group 171" transform="translate(0 -4)">
+      <g id="Group_169" data-name="Group 169" transform="translate(427.882 139.5)">
+        <g id="Group_51" data-name="Group 51" transform="translate(19 0.647)">
+          <g id="Group_46" data-name="Group 46" transform="translate(0 0)">
+            <g id="Group_43" data-name="Group 43">
+              <rect id="Rectangle_57" data-name="Rectangle 57" width="15" height="2" rx="1" transform="translate(0.118 7.853)" fill="#383e47"/>
+              <rect id="Rectangle_59" data-name="Rectangle 59" width="15" height="2" rx="1" transform="translate(0.118 -0.147)" fill="#383e47"/>
+              <rect id="Rectangle_160" data-name="Rectangle 160" width="15" height="2" rx="1" transform="translate(0.118 3.853)" fill="#383e47"/>
+            </g>
+          </g>
+        </g>
+        <rect id="Rectangle_67" data-name="Rectangle 67" width="15" height="10" rx="1" transform="translate(0.118 0.5)" fill="#383e47"/>
+      </g>
+      <g id="Group_170" data-name="Group 170" transform="translate(446.882 156.5)">
+        <g id="Group_51-2" data-name="Group 51" transform="translate(-19 -0.353)">
+          <g id="Group_46-2" data-name="Group 46" transform="translate(0 0)">
+            <g id="Group_43-2" data-name="Group 43">
+              <rect id="Rectangle_57-2" data-name="Rectangle 57" width="15" height="2" rx="1" transform="translate(0.118 7.853)" fill="#383e47"/>
+              <rect id="Rectangle_59-2" data-name="Rectangle 59" width="15" height="2" rx="1" transform="translate(0.118 -0.147)" fill="#383e47"/>
+              <rect id="Rectangle_160-2" data-name="Rectangle 160" width="15" height="2" rx="1" transform="translate(0.118 3.853)" fill="#383e47"/>
+            </g>
+          </g>
+        </g>
+        <rect id="Rectangle_67-2" data-name="Rectangle 67" width="15" height="10" rx="1" transform="translate(0.118 -0.5)" fill="#383e47"/>
+      </g>
+    </g>
+  </g>
+</svg>

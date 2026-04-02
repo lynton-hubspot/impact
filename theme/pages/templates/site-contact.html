@@ -1,0 +1,86 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/contact.png
+  label: "Contact"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Transparent Header", label="Transparent Header", make_transparent=true %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% dnd_section full_width=true %}
+      {% dnd_module path="../modules/Hero - Full Width"
+        text={
+          "eyebrow": "",
+          "heading": "Giving Made Easy with <span style='color: #EB8BB6\'>Impact</span>",
+          "subheading": "A theme made for Nonprofit and Education."
+        },
+        media={
+          "type": "none"
+        },
+        styles={
+          "module": {
+            "max_width": 750,
+            "background": {
+              "bg_image": {
+                "src": get_asset_url('../../assets/images/contact-hero-bg.png')
+              }
+            },
+            "padding": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": 130
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/boxed-in-featured-items.html' %}
+
+    {% dnd_section max_width=1040, padding={'top': 90, 'bottom': 40}%}
+      {% dnd_module path="../modules/Theme Rich Text"
+        eyebrow="",
+        heading="Our Headquarters",
+        heading_level="h2",
+        subheading="",
+        text="",
+        add_cta=false,
+        styles={
+          "text": {
+            "alignment": "center"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=1040, padding={'bottom': 60}%}
+      {% dnd_module path="../modules/Contact Info" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section max_width=900, padding={'top': 60, 'bottom': 60}%}
+      {% dnd_module path="../modules/Collapsible Text" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60}%}
+      {% dnd_module path="../modules/Logos"
+        heading={
+          "eyebrow": "AS SEEN ON:"
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/form-callout.html' %}
+  {% end_dnd_area %}
+{% endblock %}

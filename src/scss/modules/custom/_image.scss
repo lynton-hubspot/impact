@@ -1,0 +1,36 @@
+.theme-image {
+  &--large {
+    @include bp(tablet-landscape, true) {
+      height: auto !important;
+    }
+  }
+}
+
+.vertical-align {
+  &--middle {
+    .theme-image--large {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &--bottom {
+    .theme-image--large {
+      display: flex;
+      align-items: flex-end;
+    }
+  }
+}
+
+.placement--left {
+  .theme-image--large {
+    position: relative;
+
+    img {
+      @include bp(tablet-landscape) {
+        position: absolute;
+        right: 0;
+      }
+    }
+  }
+}

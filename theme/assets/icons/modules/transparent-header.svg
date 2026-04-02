@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="transparent-header" transform="translate(-145 -194)">
+    <g id="progress-bar" transform="translate(-306 -31)">
+      <rect id="Rectangle_103" data-name="Rectangle 103" width="40" height="40" transform="translate(451 225)" fill="none"/>
+    </g>
+    <g id="Group_174" data-name="Group 174" transform="translate(2 2.625)">
+      <rect id="Rectangle_118" data-name="Rectangle 118" width="34.5" height="5.5" rx="0.25" transform="translate(145.75 197.375)" fill="none" stroke="#383e47" stroke-width="1.5"/>
+      <path id="Path_87" data-name="Path 87" d="M37,12H3a1,1,0,0,0-1,1V29a1,1,0,0,0,1,1H37a1,1,0,0,0,1-1V13a1,1,0,0,0-1-1M18.156,17.638a.914.914,0,1,1-.914.914.914.914,0,0,1,.914-.914m5.225,6H16.62c-.363,0-.51-.256-.329-.569l.276-.479.935-1.618a.348.348,0,0,1,.658,0l.789,1.368,1.839-3.188a.4.4,0,0,1,.329-.235l0,0a.4.4,0,0,1,.323.235l2.265,3.919c.18.313.032.569-.329.569" transform="translate(143 194.625)" fill="#383e47"/>
+    </g>
+  </g>
+</svg>

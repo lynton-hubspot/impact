@@ -1,0 +1,45 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.logos.height_desktop, module.styles.logos.height_mobile, module.styles.logos.space]) -%}
+  .logos {
+    {{ fields.variable(module.styles.logos.height_desktop, module.styles.logos.height_desktop~"px", "desktop-height") }}
+    {{ fields.variable(module.styles.logos.height_mobile, module.styles.logos.height_mobile~"px", "desktop-mobile") }}
+    {{ fields.variable(module.styles.logos.space, module.styles.logos.space~"px", "gap") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "logos") %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading heading--small") }}
+
+  {% if module.per_slide < module.logos|length %}
+    {% set data = {
+        perPage: module.per_slide,
+        pagination: false,
+        gap: (module.styles.logos.space~"px" if module.styles.logos.space else "25px"),
+        breakpoints: {
+          "640": {
+            perPage: 1
+          }
+        }
+      }
+    %}
+
+    {% call modules.splide(data, "logos__slider", arrow_svg="chevron-down") %}
+      {% for logo in module.logos %}
+        <li class="splide__slide logos__item">
+          {{ fields.image_field(logo) }}
+        </li>
+      {% endfor %}
+    {% endcall %}
+  {% else %}
+    <ul class="logos__list logos__list--{{ module.alignment }}">
+      {% for logo in module.logos %}
+        <li class="logos__item">
+          {{ fields.image_field(logo) }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endcall %}

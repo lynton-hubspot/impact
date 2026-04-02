@@ -1,0 +1,125 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.resource.image.aspect_ratio, module.styles.cta.bg_color.color]) -%}
+  .thumbnail-link {
+    {{ fields.variable(module.styles.resource.image.aspect_ratio, module.styles.resource.image.aspect_ratio, "aspect-ratio") }}
+    {{ fields.variable(module.styles.cta.bg_color.color, fields.field_color(module.styles.cta.bg_color), "custom-background") }}
+  }
+{%- endcall -%}
+
+{% set resources = [] %}
+{% set filters = [] %}
+
+{% for content in contents %}
+  {% set resource = {} %}
+
+  {% set thumbnail_width = 700 %}
+  {% set thumbnail_height = (content.featured_image.height / content.featured_image.width) * thumbnail_width %}
+  {% set thumbnail_url = resize_image_url(content.featured_image, thumbnail_width) %}
+  {% set publish_date_formatted = content.publish_date|datetimeformat('%b. %e, %Y') %}
+
+  {% do resource.update({
+    image: {
+      url: thumbnail_url,
+      width: thumbnail_width|round,
+      height: thumbnail_height|round
+    },
+    name: content.name,
+    url: content.absolute_url,
+    publish_date: content.publish_date,
+    publish_date_formatted: publish_date_formatted,
+    tags: []
+  }) %}
+
+  {% for tag in content.topic_list %}
+    {% do resource.tags.append({name: tag.name}) %}
+  {% endfor %}
+
+  {% do resources.append(resource) %}
+{% endfor %}
+
+{% if module.filter_tags.include_tag_filter %}
+  {% set filter = {} %}
+  {% set options = [] %}
+
+  {% if module.filter_tags.picklist|length > 0 %}
+    {% for tag in contents_topics %}
+      {% if tag.slug is within module.filter_tags.picklist %}
+        {% do options.append({name: tag.name}) %}
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    {% for tag in contents_topics %}
+      {% do options.append({name: tag.name}) %}
+    {% endfor %}
+  {% endif %}
+
+  {% do filters.append({
+    id: filter.id,
+    name: "tags",
+    label: "Tags",
+    type: "MULTISELECT",
+    options: options,
+    display_in_thumbnail: true
+  }) -%}
+{% endif %}
+
+<div id="resource-listing"></div>
+
+{% if module.add_cta %}
+  {% set classes = utility.set_classes([
+      {
+        "class": "text--" ~ module.styles.cta.alignment.horizontal_align|lower,
+        "setting": module.styles.cta.alignment
+      },
+      {
+        "class": "module-wrapper--dark",
+        "setting": module.styles.cta.dark_mode
+      }
+    ])
+  %}
+
+  <div id="resource-cta" class="{{ classes }}">
+    {{ modules.theme_text(module.cta.heading, module.styles.cta.heading, "heading heading--small") }}
+
+    {{ modules.ctas(module.cta.button, true) }}
+  </div>
+{% endif %}
+
+<script>
+  function nodeToString ( node ) {
+    var tmpNode = document.createElement( "div" );
+    tmpNode.appendChild( node.cloneNode( true ) );
+    var str = tmpNode.innerHTML;
+    tmpNode = node = null; // prevent memory leaks in IE
+    return str;
+ }
+
+  const cta = nodeToString(document.getElementById('resource-cta'));
+
+  window.resourceListingMixins = {
+    data: function () {
+      return {
+        resources: {{ resources|tojson }},
+        filters: {{ filters|tojson }},
+        hideFilters: {{ true if tag else false }},
+        perPage: {{ module.items_per_page|tojson }},
+        strings: {{ module.strings|tojson }},
+        dropdowns: {{ module.filter_tags.dropdown_filters|tojson }},
+        multiselect: {{ module.filter_tags.multiselect_filters|tojson }},
+        dropdownIcon: {{ components.inline_svg('chevron-down')|tojson }},
+        styles: {{ module.styles|tojson }},
+        addCTA: {{ module.add_cta|tojson }},
+        cta: {
+          location: {{ module.cta.location|tojson }},
+          html: cta
+        }
+      }
+    }
+  };
+
+  document.getElementById('resource-cta').remove();
+</script>

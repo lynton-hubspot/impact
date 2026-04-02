@@ -1,0 +1,136 @@
+@import "src/scss/mixins/responsive";
+
+.featured-plain {
+  $block: &;
+
+  @include bp(desktop) {
+    --gutter: 125px;
+  }
+
+  &__right,
+  &__left {
+    @include bp(desktop) {
+      --gutter: 80px;
+    }
+  }
+
+  &__right {
+    @include bp(tablet) {
+      .heading {
+        order: 2;
+        margin-left: var(--gutter);
+      }
+
+      #{$block}__items {
+        order: 1;
+        margin-left: 0;
+      }
+    }
+  }
+
+  &__wrapper {
+    @include bp(menu-break, true) {
+      display: block;
+
+      > .widget-span {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+  }
+
+  &__items {
+    &.text {
+      &--center {
+        h3 {
+          justify-content: center;
+        }
+      }
+
+      &--right {
+        h3 {
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+
+  &--item {
+    $block: &;
+
+    --gutter: 1rem;
+
+    svg {
+      max-height: var(--max-height);
+      width: auto;
+      margin: 0 auto;
+      transition: all 0.2s linear;
+      fill: var(--icon-color, var(--base-color));
+    }
+
+    &-icon {
+      font: var(--h3-font);
+
+      svg,
+      img {
+        height: var(--max-height);
+        width: auto;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    &-text {
+      h3 {
+        display: flex;
+        align-items: center;
+
+        .featured-plain--item-icon {
+          display: inline-flex;
+          margin-right: 0.9rem;
+
+          svg,
+          img {
+            margin-bottom: 0;
+          }
+        }
+      }
+
+      p,
+      .theme-ctas {
+        margin-top: 0.5rem;
+      }
+    }
+
+    &-center {
+      #{$block}-icon {
+        text-align: center;
+      }
+    }
+
+    &-right {
+      display: flex;
+
+      #{$block}-icon {
+        order: 2;
+        margin-left: var(--gutter);
+      }
+
+      #{$block}-text {
+        order: 1;
+        margin-left: 0;
+      }
+    }
+
+    &-left {
+      display: flex;
+
+      #{$block}-icon {
+        margin-left: 0;
+      }
+
+      #{$block}-text {
+        margin-left: var(--gutter);
+      }
+    }
+  }
+}

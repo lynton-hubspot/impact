@@ -1,0 +1,200 @@
+.system-page-content {
+  @include responsive-padding;
+  @include center-container(960px);
+
+  .system-page--error &,
+  .system-page--password {
+    text-align: center;
+  }
+}
+
+.hs_cos_wrapper_type_password_prompt {
+  max-width: 600px;
+  margin: auto;
+
+  form {
+    display: flex;
+  }
+}
+
+#hs-pwd-widget-password {
+  @include input;
+
+  height: auto !important;
+  margin-top: 0 !important;
+  margin-right: 1em;
+}
+
+.email-edit.hs-input {
+  width: 100% !important;
+}
+
+.system-page--unsubscribe {
+  text-align: center;
+
+  #email-prefs-form {
+    max-width: 500px;
+    margin-top: 2rem;
+    margin-left: auto;
+    margin-right: auto;
+
+    h3 {
+      @include font(h4);
+    }
+  }
+}
+
+.system-page--subscription {
+  .page-header {
+    h2 {
+      @include font(h4);
+
+      margin-top: 2rem;
+    }
+
+    br {
+      display: none;
+    }
+  }
+
+  .success {
+    font: var(--h3-font);
+    color: var(--h3-color);
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  #email-prefs-form {
+    .email-prefs {
+      .item {
+        padding: 15px;
+        background-color: var(--light-bg);
+
+        * {
+          margin-top: 0;
+          margin-bottom: 0;
+        }
+
+        + .item {
+          margin-top: 1.5em;
+        }
+
+        .item-inner {
+          .fakelabel {
+            label {
+              @include font(h5);
+
+              margin-left: 5px;
+              cursor: pointer;
+            }
+          }
+
+          p {
+            margin-left: calc(var(--choice-height) + 16px);
+            font-size: 0.95rem;
+          }
+        }
+      }
+
+      input[type=checkbox] {
+        appearance: none;
+        margin-top: 0;
+        margin-right: 10px;
+        margin-bottom: 0;
+        margin-left: 0;
+        border: var(--field-border);
+        border-radius: var(--field-radius);
+        width: var(--choice-height) !important;
+        height: var(--choice-height);
+        background-color: var(--field-bg);
+
+        &:checked {
+          background-color: var(--choice-checked-bg);
+          outline: 2px solid var(--field-bg);
+          outline-offset: -3px;
+        }
+      }
+
+      .subscribe-options {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+
+        label {
+          display: flex;
+          align-items: center;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
+
+.system-page--membership {
+  p {
+    margin-top: 0;
+  }
+
+  .hs-form-field ul {
+    @include unlist;
+  }
+
+  #hs-membership-form {
+    .hs-form-field {
+      margin: 1em 0;
+
+      label {
+        display: inline-block;
+      }
+
+      a {
+        display: inline-block;
+        font-size: 0.8em;
+      }
+    }
+
+    .hs-input {
+      &[type="checkbox"] {
+        appearance: none;
+        margin-top: 0;
+        margin-right: 10px;
+        margin-bottom: 0;
+        margin-left: 0;
+        border: var(--field-border);
+        border-radius: var(--field-radius);
+        width: var(--choice-height) !important;
+        height: var(--choice-height);
+        background-color: var(--field-bg);
+        vertical-align: middle;
+        margin-top: -3px;
+
+        &:checked {
+          background-color: var(--choice-checked-bg);
+          outline: 2px solid var(--field-bg);
+          outline-offset: -3px;
+        }
+
+        + label {
+          display: inline-block;
+        }
+      }
+    }
+
+    .hs-submit {
+      margin-bottom: 2rem;
+    }
+  }
+}
+
+#hs-membership-password-requirements {
+  .hs-error-msgs {
+    background-color: transparent;
+    color: inherit;
+    position: static;
+    padding: 0;
+    font-size: 1em;
+
+    &::after {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,267 @@
+@use "sass:map";
+
+.search-form {
+  $block: &;
+
+  display: flex;
+  align-items: center;
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid;
+    border-color: var(--borders);
+
+    &:focus-within {
+      border-color: var(--accent);
+    }
+  }
+
+  &__input {
+    border: none;
+    outline: none;
+    width: 100%;
+    height: var(--input-height);
+    transition: 0.2s border-color;
+    background-color: transparent;
+    border-radius: 0;
+    margin-right: 1em;
+    font: var(--base-font);
+    text-rendering: optimizelegibility;
+
+    &::-webkit-search-decoration,
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-results-button,
+    &::-webkit-search-results-decoration {
+      display: none;
+    }
+
+    &::-ms-clear {
+      display: none;
+    }
+
+    &::-ms-reveal {
+      display: none;
+    }
+
+    &:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    #{$block}--filter & {
+      &::placeholder {
+        text-transform: uppercase;
+        color: inherit;
+        letter-spacing: 0.125em;
+        font-weight: bold;
+      }
+    }
+  }
+
+  &__label {
+    @include visually-hidden;
+  }
+
+  &__clear {
+    @include un-button;
+
+    position: relative;
+    display: block;
+    box-sizing: content-box;
+    width: 25px;
+    height: var(--input-height);
+    border-right: var(--borders);
+    padding-right: 1em;
+    margin-right: 0.5em;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      height: 0;
+      border-top: 2px solid var(--base-color);
+      width: 18px;
+      margin: auto;
+      transition: .4s;
+      transition-property: transform,border-color;
+    }
+
+    &::before {
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+    }
+
+    @include hover-state {
+      &::before,
+      &::after {
+        border-color: var(--links-hover);
+      }
+    }
+  }
+
+  &__close {
+    @include close-button;
+
+    vertical-align: middle;
+    margin-top: -4px;
+  }
+
+  &__submit {
+    &.button {
+      min-width: 0;
+      padding-left: 50px;
+      padding-right: 50px;
+    }
+
+    &:not(.button) {
+      @include un-button;
+
+      color: var(--text-light-color);
+      margin-left: 0.5em;
+
+      @include hover-state {
+        color: var(--accent);
+      }
+    }
+  }
+}
+
+.search-results {
+  display: flex;
+  position: fixed;
+  margin: 0;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  z-index: map.get($layers, above-header);
+  flex-direction: column;
+  -webkit-overflow-scrolling: touch;
+  background-color: #fff;
+
+  &__message,
+  &__form {
+    font-family: var(--base-font);
+  }
+
+  &__message {
+    font-size: 0.95rem;
+  }
+
+  &__form {
+    @include center-container;
+
+    background-color: white;
+    border-bottom: 1px solid var(--borders);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    .search-form {
+      &__inner {
+        border: none;
+      }
+
+      &__input {
+        border-bottom: 1px solid;
+        border-color: var(--borders);
+      }
+    }
+  }
+
+  &__close {
+    @include close-button;
+  }
+
+  &__inner {
+    @include responsive-padding(2rem);
+    @include center-container;
+
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  &__list {
+    @include unlist;
+
+    padding: 0;
+    list-style: none;
+    margin-top: 60px;
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+  }
+
+  .skip-link {
+    bottom: 2em;
+    top: auto;
+  }
+}
+
+.search-result {
+  $block: &;
+
+  display: flex;
+  position: relative;
+
+  @include hover-state {
+    #{$block}__link {
+      color: var(--links-hover);
+    }
+  }
+
+  @include bp(tablet-portrait, true) {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @include bp(tablet-portrait) {
+    flex-direction: row-reverse;
+  }
+
+  & + & {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: var(--borders);
+  }
+
+  &__body {
+    flex-grow: 1;
+  }
+
+  &__tags {
+    font-size: 0.9em;
+  }
+
+  &__description {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+  &__title {
+    a {
+      background-size: 0 3px !important;
+
+      @include hover-state {
+        background-size: 100% 3px !important;
+      }
+    }
+  }
+
+  &__link {
+    font-weight: 500;
+    font-size: 0.8em;
+    letter-spacing: 0.025333em;
+  }
+}

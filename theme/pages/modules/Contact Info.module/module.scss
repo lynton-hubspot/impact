@@ -1,0 +1,41 @@
+@import "src/scss/mixins/responsive";
+
+.contact-info {
+  &__map {
+    @include bp-between(tablet, tablet-landscape) {
+      width: 50%;
+    }
+
+    iframe {
+      width: 100%;
+    }
+  }
+
+  &__text {
+    @include bp-between(tablet, tablet-landscape) {
+      width: 50%;
+    }
+
+    &-wrapper {
+      @include bp-between(tablet, tablet-landscape) {
+        display: block;
+      }
+    }
+
+    &-location,
+    &-email {
+      font-size: 1rem;
+
+      @include bp-between(tablet, tablet-landscape) {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+
+    &-email {
+      @include bp(tablet-landscape, true) {
+        margin-top: 1rem !important;
+      }
+    }
+  }
+}

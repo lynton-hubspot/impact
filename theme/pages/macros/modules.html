@@ -1,0 +1,512 @@
+{% import './utility.html' as utility %}
+{% import './fields.html' as fields %}
+{% import './components.html' as components %}
+
+{# This macro adds the standard module wrapper.
+  --Use style fields from src/json-styles/module.json
+#}
+
+  {% macro module_wrapper(group, additional_classes) %}
+    {% set styles = module.styles.module %}
+
+    {# --- Set background and padding on the module --- #}
+    {%- call components.styles([
+      (styles.background.bg_type && styles.background.bg_type != 'none'),
+      (styles.mobile_background.bg_type && styles.mobile_background.bg_type != 'none'),
+      (styles.padding.desktop.css && styles.padding.desktop.css is not string_containing "padding: 0px"),
+      (styles.padding.mobile.css && styles.padding.mobile.css is not string_containing "padding: 0px"),
+      (styles.border.style.css && styles.border.style.css is not string_containing "border: ;"),
+      (styles.border.radius)])
+    -%}
+      .module-wrapper {
+        {{ fields.background(styles.background) }}
+        {{ fields.padding(styles.padding.desktop, "desktop") }}
+        {{ fields.padding(styles.padding.mobile, "mobile") }}
+        {{ styles.border.style.css }}
+        {{ "border-radius:"~styles.border.radius~"px;" if styles.border.radius > 0 }}
+      }
+
+      {% if styles.mobile_background.bg_type == "none" && styles.background.bg_type != "none" %}
+        @media (max-width: 801px) {
+          .module-wrapper {
+            background-image: none;
+            background-color: transparent;
+          }
+        }
+      {% elif styles.mobile_background.bg_type && styles.mobile_background.bg_type != 'desktop' %}
+        @media (max-width: 801px) {
+          .module-wrapper {
+            {{ fields.background(styles.mobile_background) }}
+          }
+        }
+      {%- endif -%}
+    {%- endcall -%}
+
+    {# --- Frequently Used Settings --- #}
+    {%- set module_settings = [
+        {
+          "class": "overlap-" ~ styles.add_overlap.overlap,
+          "setting": styles.add_overlap.overlap
+        },
+        {
+          "class": "overlap--" ~ styles.add_overlap.overlap_height,
+          "setting": styles.add_overlap.overlap && styles.add_overlap.overlap_height
+        },
+        {
+          "class": "overlap--" ~ styles.add_overlap.overlap_element,
+          "setting": styles.add_overlap.overlap && styles.add_overlap.overlap_element
+        },
+        {
+          "class": "module-wrapper--dark",
+          "setting": styles.dark_mode
+        },
+        {
+          "class": "text--"~styles.alignment,
+          "setting": styles.alignment
+        }
+      ]
+    -%}
+
+    <div id="{{ group.section_id || name }}" class="lazy module-wrapper {{ additional_classes }} {{ utility.set_classes(module_settings) }}">
+      {{ caller() }}
+    </div>
+  {% endmacro %}
+
+{# CTA section
+  --Use fields from src/json-fields/cta-section.json
+#}
+  {% macro ctas(module, render) %}
+    {%- set module_settings = [
+        {
+          "class": "text--"~module.cta_alignment,
+          "setting": module.cta_alignment
+        },
+        {
+          "class": "text-mobile--"~module.cta_mobile_alignment,
+          "setting": module.cta_mobile_alignment
+        }
+      ]
+    %}
+
+    {% if module.add_cta || render == true %}
+      <div class="theme-ctas {{ utility.set_classes(module_settings) }}">
+        {% for cta in module.cta %}
+          {% set cta_settings = [
+              {
+                "class": "link",
+                "setting": (cta.color == "text-link")
+              },
+              {
+                "class": "button button--"~cta.color,
+                "setting": (cta.color != "text-link")
+              }
+            ]
+          %}
+
+          {% set cta_classes = utility.set_classes(cta_settings) %}
+
+          {% set text = cta.text %}
+          {% if cta.color == "link" %}
+            {% set text = text~"<span class='button--arrow'>"~components.inline_svg('arrow')~"</span>" %}
+          {% endif %}
+
+          {% if module.full_click %}
+            <span class="{{ cta_classes }}" aria-hidden="true" id="{{ aria_label }}">
+              {{ text }}
+            </span>
+          {% else %}
+            {{ fields.link_field(cta.link, text, cta_classes) }}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endmacro %}
+
+{# Theme Text Section
+  --Use fields from src/json-fields/text-section.json
+  --Use style fields from src/json-styles/text-section.json
+#}
+  {% macro theme_text(group, settings, text_classes, custom_text = false, ctas = true, progress = null) %}
+    {% set bullet = settings.lists.type %}
+    {% set bullet_style = settings.lists.icon.unicode if bullet == "fontawesome" else bullet %}
+
+    {%- call components.styles([bullet, settings.lists.spacing, settings.eyebrow_color != "default"]) -%}
+      {% if settings.eyebrow_color != "default" %}
+        .theme-rich-text .eyebrow {
+          color: var({{ settings.eyebrow_color }});
+        }
+      {% endif %}
+
+      .theme-rich-text ul li,
+      .theme-rich-text ul li::before {
+        {{ fields.variable(settings.lists.spacing, settings.lists.spacing~"px", "list-spacing") }}
+
+        {% if bullet == "image" %}
+          {{ fields.variable(settings.lists.image.src, "url("~settings.lists.image.src~")", "bullet-image") }}
+          {{ fields.variable(settings.lists.image.height, settings.lists.image.height~"px", "bullet-image-height") }}
+          {{ fields.variable(settings.lists.image.width, settings.lists.image.width~"px", "bullet-image-width") }}
+        {% else %}
+          {{ fields.variable(bullet_style, '\"\\'~bullet_style~'\"', "bullet-content") }}
+          {{ fields.variable(settings.lists.color.color, fields.field_color(settings.lists.color), "bullet-color") }}
+
+          {% if bullet == "fontawesome" %}
+            {% set weight = "900" if settings.lists.icon.type == "SOLID" else "400" %}
+            {{ fields.variable(settings.lists.icon.type , weight, "bullet-weight") }}
+          {% endif %}
+        {% endif %}
+      }
+    {%- endcall -%}
+
+    {% set module_settings = [
+        {
+          "class": "module-wrapper--dark",
+          "setting": settings.dark_mode
+        },
+        {
+          "class": "text--"~settings.alignment,
+          "setting": settings.alignment
+        },
+        {
+          "class": "text-mobile--"~settings.mobile_alignment,
+          "setting": settings.mobile_alignment
+        },
+        {
+          "class": "lists--split",
+          "setting": settings.lists.columns
+        },
+        {
+          "class": "lists--icon",
+          "setting": (bullet == "fontawesome")
+        },
+        {
+          "class": "lists--image",
+          "setting": (bullet == "image")
+        }
+      ]
+    %}
+
+    {% if custom_text || (group.eyebrow || group.heading || group.subheading || group.text) || progress || group.cta|length > 0 %}
+      <div class="theme-rich-text {{ text_classes }} {{ utility.set_classes(module_settings) }}">
+        <div class="theme-rich-text__main">
+          {% if custom_text %}
+            {{ caller() }}
+          {% else %}
+            {% if group.eyebrow %}
+              <p class="eyebrow">{{ group.eyebrow }}</p>
+            {% endif %}
+
+            {% if group.heading && group.heading_level %}
+              <{{ group.heading_level }}>{{ group.heading }}</{{ group.heading_level }}>
+            {% endif %}
+
+            {% if group.subheading %}
+              <div class="subheading">{{ group.subheading }}</div>
+            {% endif %}
+
+            {{ group.text }}
+          {% endif %}
+        </div>
+
+        {% if progress %}
+          {{ modules.goal_progress(progress) }}
+        {% endif %}
+
+        {% if ctas %}
+          {{ modules.ctas(group) }}
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endmacro %}
+
+{# Theme Form
+  --Use fields from src/json-fields/form.json
+  --Use style fields from src/json-styles/form.json
+#}
+  {% macro theme_form(module, settings, form_classes, alt_heading = null, animation = "") %}
+    {%- call components.styles([
+      settings.field_radius,
+      settings.boxin_styles.bg_color.color,
+      settings.boxin_styles.box_shadow.color.color,
+      settings.boxin_styles.border.radius,
+      (settings.boxin_styles.border.style.css && settings.box_styles.border.style.css is not string_containing "border: ;"),
+      (settings.boxin_styles.spacing.css && settings.boxin_styles.spacing.css is not string_containing "padding: 0px")
+    ])
+    -%}
+      .theme-form--boxin {
+        {{ fields.borders(settings.boxin_styles.border.style, "boxin-border", radius = settings.boxin_styles.border.radius) }}
+        {{ fields.box_shadow(settings.boxin_styles.box_shadow, "boxin-shadow") }}
+        {{ fields.padding(settings.boxin_styles.spacing, "boxin") }}
+        {{ fields.background(settings.boxin_styles, "color") }}
+      }
+
+      {% if settings.field_radius %}
+        .theme-form {
+          {{ fields.variable(settings.field_radius, settings.field_radius ~ "px", "field-radius") }}
+        }
+      {% endif %}
+    {%- endcall -%}
+
+    {% set module_settings = [
+      {
+        "class": "theme-form--label-"~settings.label_position,
+        "setting": settings.label_position
+      },
+      {
+        "class": "theme-form--button-"~settings.button_position,
+        "setting": settings.button_position
+      },
+      {
+        "class": "theme-form--button-"~settings.button_color,
+        "setting": settings.button_color
+      },
+      {
+        "class": "theme-form--message-"~settings.heading.alignment,
+        "setting": settings.heading.alignment
+      },
+      {
+        "class": "theme-form--boxin",
+        "setting": settings.boxin
+      },
+      {
+        "class": "module-wrapper--dark",
+        "setting": ((settings.dark_mode && !settings.boxin) || (settings.boxin && settings.boxin_styles.dark_mode))
+      },
+      {
+        "class": "animate animate--fade-"~settings.animation,
+        "setting": (settings.animation && (settings.animage != 'none'))
+      },
+      {
+        "class": animation,
+        "setting": animation
+      }
+    ] %}
+
+    <div class="theme-form {{ form_classes }} {{ utility.set_classes(module_settings) }}">
+      {% set heading = alt_heading if alt_heading else module.heading %}
+
+      {{ theme_text(heading, settings.heading, "heading heading--small") }}
+
+      <div class="theme-form__form text--{{ settings.label_alignment }}">
+        {% form
+          form_key='{{ name }}',
+          form_to_use='{{ module.form.form_id }}',
+          no_title=true,
+          follow_up_type_simple='{{ module.follow_up_type_simple }}',
+          simple_email_for_live_id='{{ module.simple_email_for_live_id }}',
+          follow_up_type_automation='{{ module.follow_up_type_automation }}',
+          response_response_type='{{ module.form.response_type }}',
+          response_redirect_id='{{ module.form.redirect_id }}',
+          response_redirect_url='{{ module.form.redirect_url }}',
+          response_message='{{ module.form.message }}',
+          notifications_are_overridden='{{ module.notifications_are_overridden }}',
+          notifications_override_email_addresses='{{ module.notifications_override_email_addresses }}'
+          gotowebinar_webinar_key='{{ module.form.gotowebinar_webinar_key }}'
+          sfdc_campaign='{{ module.sfdc_campaign }}',
+          no_wrapper=true
+        %}
+      </div>
+    </div>
+  {% endmacro %}
+
+{# Splide Slider
+  --Set Splide options in data argument
+  --Set arrow_svg argument to change what svg to use for the custom arrows
+  --Set arrows argument to false to remove arrows
+#}
+{% macro splide(data, extra_classes, arrows = true, arrow_svg = "arrow") %}
+  <div class="splide {{ extra_classes }}" data-splide='{{ data|tojson }}'>
+    {% if arrows %}
+      <div class="splide__arrows">
+        <button class="splide__arrow splide__arrow--prev">
+          {{ components.inline_svg(arrow_svg) }}
+        </button>
+        <button class="splide__arrow splide__arrow--next">
+          {{ components.inline_svg(arrow_svg) }}
+        </button>
+      </div>
+    {% endif %}
+
+    <div class="splide__track">
+      <div class="splide__list">
+        {{ caller() }}
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+
+{# Logos
+  --Use fields from src/json-fields/logo-section.json
+#}
+  {% macro logos(module, settings, dark_mode = false, render) %}
+    {% if module.add_logos || render %}
+      <div class="logos {{ 'module-wrapper--dark' if dark_mode }}">
+        <div class="logos__heading">{{ module.heading }}</div>
+        {% if settings.per_slide < module.logos|length %}
+          {% set data = {
+            type: "loop",
+            pagination: false,
+            perPage: settings.per_slide,
+            breakpoints: {
+              "600": {
+                perPage: 2
+              }
+            }
+          } %}
+
+          {% call splide(data, "logos__slider sans-pagination", arrow_svg = "chevron-down") %}
+            {% for logo in module.logos %}
+              <li class="splide__slide logos__item">
+                {{ fields.image_field(logo) }}
+              </li>
+            {% endfor %}
+          {% endcall %}
+        {% else %}
+          <ul class="logos__list">
+            {% for logo in module.logos %}
+              <li class="logos__item">
+                {{ fields.image_field(logo) }}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endmacro %}
+
+{# Video modal popup #}
+  {% macro video_modal(group, embed_id, styles, image_link = false, animation = "") %}
+    {% set styles = module.styles.video %}
+    {%- call components.styles([styles.play_color.color, styles.overlay.color]) -%}
+      .theme-video {
+        {{ fields.variable(styles.play_color.color, fields.field_color(styles.play_color), "play-color") }}
+        {{ fields.variable(styles.overlay.color, fields.field_color(styles.overlay), "overlay-color") }}
+      }
+    {%- endcall -%}
+
+    {% if image_link %}
+      <figure class="theme-video {{ animation }}">
+        {% if group.video %}
+          <button aria-controls="{{ embed_id }}" class="theme-video__image theme-video-thumbnail theme-video-button--{{ group.button_position }}" aria-label="Open video in dialog window.">
+            {{ fields.image_field(group.preview_image) }}
+            {{ components.inline_svg('play') }}
+          </button>
+        {% else %}
+          <div class="theme-video__image">
+            {{ fields.image_field(group.preview_image) }}
+          </div>
+        {% endif %}
+
+        {% if group.text %}
+          <figcaption class="theme-video__text">
+            {{ group.text }}
+          </figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+
+    <div class="dialog-wrapper" id="{{ embed_id }}">
+      <div class="dialog" role="dialog" tabindex="0" aria-label="Video Player">
+        <button class="dialog__close" aria-label="Close Video Player" type="button">&times;</button>
+        <div class="dialog__content" role="document">
+          <figure class="theme-video-embed">
+            <div class="hs-responsive-embed theme-video-embed__screen">
+              {% if group.video.source_type == 'oembed' %}
+                {{ group.video.oembed_response.html }}
+              {% elif group.video.source_type == 'html' %}
+                {{ group.video.embed_html }}
+              {% endif %}
+            </div>
+
+            {% if group.description %}
+              <figcaption class="theme-video-embed__description">
+                {{ group.description }}
+              </figcaption>
+            {% endif %}
+          </figure>
+        </div>
+      </div>
+    </div>
+  {% endmacro %}
+
+  {% macro breadcrumbs(items, alignment = "left") %}
+    <ol class="breadcrumbs breadcrumbs--align-{{ alignment }}">
+      {% for item in items %}
+        <li>
+          {% set attrs = {} %}
+          {% if item.link.url.href == content.absolute_url %}
+            {% do attrs.update({ 'aria-current': 'page' }) %}
+          {% endif %}
+          {{ fields.link_field(item.link, item.breadcrumb_label, "", attrs) }}
+        </li>
+      {% endfor %}
+    </ol>
+  {% endmacro %}
+
+{% macro media(media, form_heading, animation = "") %}
+  {% if media.type == "image" && media.image.src %}
+    {{ fields.image_field(media.image, args={animation: module.styles.image.animation || animation}) }}
+  {% elif media.type == "form" %}
+    {{ theme_form(media.form, module.styles.form, alt_heading = form_heading, animation = animation) }}
+  {% elif media.type == "video" %}
+    {{ video_modal(media.video, name~"-video", image_link = true, animation = animation) }}
+  {% endif %}
+{% endmacro %}
+
+{% macro socials(socials, classes, styles) %}
+  {%- call components.styles([
+      styles.color.color,
+      styles.hover_color.color,
+      styles.bg_color.color,
+      styles.bg_hover_color.color,
+      styles.border.style.css,
+      styles.border.hover_color.color,
+      styles.border.radius
+  ]) -%}
+    .icon-wrapper {
+      {{ fields.variable(styles.color.color, styles.color.color, "custom-color") }}
+      {{ fields.variable(styles.hover_color.color, styles.hover_color.color, "custom-hover-color") }}
+      {{ fields.variable(styles.bg_color.color, styles.bg_color.color, "custom-bg-color") }}
+      {{ fields.variable(styles.bg_hover_color.color, styles.bg_hover_color.color, "custom-bg-hover-color") }}
+      {{ fields.borders(styles.border.style, "custom-border", radius = styles.border.radius, radius_variable = "custom-radius") }}
+      {{ fields.variable(styles.border.hover_color.color, styles.border.hover_color.color, "custom-border-hover-color") }}
+    }
+  {%- endcall -%}
+
+  <div class="social-media {{ classes }} icon-wrapper {{ 'icon-wrapper--enclosed' if styles.enclose }}">
+    {% for social in socials %}
+      <a href="{{ social.link.href }}"
+          target="_blank"
+          class="social-media__service social-media__service--{{ social.platform }} icon"
+          aria-label="{{ social.aria }}">
+          {% if social.platform == "other" %}
+          {%- if social.icon_type == "custom_image" -%}
+            {{ fields.image_field(social.image_icon) }}
+          {%- else -%}
+            {{ fields.icon_field(social.icon) }}
+          {%- endif -%}
+        {% else %}
+          {{ components.inline_svg('social/' ~ social.platform) }}
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro goal_progress(progress) %}
+  <div class="goal-progress">
+    <div class="goal-progress__bar">
+      <div class="goal-progress__bar-percentage animate animate--percent" style="--percent: {{ progress.percentage }}%;"></div>
+    </div>
+    <div class="goal-progress__text">
+      <div class="goal-progress__text-left">
+        <p class="goal-progress__text-title">{{ progress.left_heading }}</p>
+        <p class="goal-progress__text-currency">{{ progress.left_currency }}</p>
+      </div>
+
+      <div class="goal-progress__text-right">
+        <p class="goal-progress__text-title">{{ progress.right_heading }}</p>
+        <p class="goal-progress__text-currency">{{ progress.right_currency }}</p>
+      </div>
+    </div>
+  </div>
+{% endmacro %}

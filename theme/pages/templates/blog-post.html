@@ -1,0 +1,45 @@
+<!--
+  templateType: blog_post
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/blog-post.png
+  label: "Blog Post"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "transparent_header" path="../modules/Transparent Header", label="Transparent Header", no_wrapper=true %}
+{% endblock %}
+
+{% block body %}
+  {% module "modifier" path="../modules/Blog Content Modifier", no_wrapper=true %}
+
+  <article class="blog-post">
+    {% global_partial path="{{ '../partials/blog-post-hero.html' }}" %}
+
+    <div class="container blog-post__inner dnd-section">
+      <div class="blog-post__body">
+        <div class="blog-post__content">
+          {{ content.post_body }}
+        </div>
+
+        {% if !content.widgets.modifier.body.cta_toggle %}
+          <div class="blog-post__cta">
+            {% module "cta_box" path="../modules/Call to Action Box" %}
+          </div>
+        {% endif %}
+
+        {% if !content.widgets.modifier.body.author_toggle %}
+          {% module "blog_author" path="../modules/Blog Author"%}
+        {% endif %}
+      </div>
+
+      {% if !content.widgets.modifier.body.sidebar_toggle %}
+        <div class="blog-post__sidebar">
+          {% global_partial path="{{ '../partials/blog-post-sidebar.html' }}" %}
+        </div>
+      {% endif %}
+    </div>
+  </article>
+{% endblock %}

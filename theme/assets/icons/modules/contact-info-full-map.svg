@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="content-info-full-map" transform="translate(-118 -13)">
+    <g id="tab-section" transform="translate(-835 -212)">
+      <rect id="Rectangle_109" data-name="Rectangle 109" width="40" height="40" transform="translate(953 225)" fill="none"/>
+      <path id="Path_94" data-name="Path 94" d="M35,0H1A1,1,0,0,0,0,1V7A1,1,0,0,0,1,8H35a1,1,0,0,0,1-1V1a1,1,0,0,0-1-1" transform="translate(955 229)" fill="#383e47"/>
+      <g id="Rectangle_11" data-name="Rectangle 11" transform="translate(955 229)" fill="none" stroke="#383e47" stroke-width="1.5">
+        <rect width="36" height="32" rx="1" stroke="none"/>
+        <rect x="0.75" y="0.75" width="34.5" height="30.5" rx="0.25" fill="none"/>
+      </g>
+      <path id="Icon_awesome-map-marked-alt" data-name="Icon awesome-map-marked-alt" d="M8.333,0A3.646,3.646,0,0,0,4.688,3.646c0,1.628,2.383,4.595,3.3,5.672a.456.456,0,0,0,.7,0c.913-1.077,3.3-4.044,3.3-5.672A3.646,3.646,0,0,0,8.333,0Zm0,4.861A1.215,1.215,0,1,1,9.549,3.646,1.215,1.215,0,0,1,8.333,4.861ZM.582,6.249A.926.926,0,0,0,0,7.108v7.243a.463.463,0,0,0,.635.43L4.63,12.963V6.219a8.763,8.763,0,0,1-.615-1.343Zm7.751,4.159a1.383,1.383,0,0,1-1.056-.491C6.708,9.245,6.1,8.481,5.556,7.7v5.266l5.556,1.852V7.7c-.547.784-1.152,1.549-1.721,2.22A1.383,1.383,0,0,1,8.333,10.407Zm7.7-5.744L12.037,6.482v8.333L16.085,13.2a.926.926,0,0,0,.582-.86V5.093A.463.463,0,0,0,16.032,4.663Z" transform="translate(964.667 240.509)" fill="#383e47"/>
+    </g>
+  </g>
+</svg>

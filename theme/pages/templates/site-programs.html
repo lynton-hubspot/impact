@@ -1,0 +1,39 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/programs.png
+  label: "Programs"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Transparent Header", label="Transparent Header", make_transparent=true %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-program.html' %}
+
+    {% include_dnd_partial path='../sections/counter-no-icons.html' %}
+
+    {% include_dnd_partial path='../sections/text-small.html' %}
+
+    {% include_dnd_partial path='../sections/large-image-right-text.html' %}
+
+    {% include_dnd_partial path='../sections/large-image-left-text.html' %}
+
+    {% include_dnd_partial path='../sections/large-image-left-text.html'
+      context={
+        "image": get_asset_url('../../assets/images/image-large-placeholder-03.png')
+      }
+    %}
+
+    {% dnd_section padding={'top': 60, 'bottom': 60} %}
+      {% dnd_module path="../modules/Related Blog Posts" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/cta-full-width.html' %}
+  {% end_dnd_area %}
+{% endblock %}

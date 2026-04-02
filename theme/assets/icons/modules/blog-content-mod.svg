@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="blog-content-mod" transform="translate(-90 -11)">
+    <g id="call-to-action-box" transform="translate(90 11)">
+      <rect id="Rectangle_101" data-name="Rectangle 101" width="40" height="40" fill="none"/>
+    </g>
+    <g id="blog-post-hero" transform="translate(-146 -218)">
+      <rect id="Rectangle_12" data-name="Rectangle 12" width="40" height="40" transform="translate(236 229)" fill="none"/>
+    </g>
+    <g id="Group_156" data-name="Group 156">
+      <g id="content-management" transform="translate(54.67 -37.3)">
+        <path id="Path_197" data-name="Path 197" d="M53.173,51.488a7.257,7.257,0,0,0-1.2-2.878c.075-.112.187-.224.262-.336.224-.3.486-.6.71-.934l-1.794-1.757a8.774,8.774,0,0,0-.934.71c-.112.075-.224.187-.336.262a7.844,7.844,0,0,0-2.878-1.2c0-.149-.037-.262-.037-.411-.037-.374-.112-.747-.187-1.159h-2.5a10.874,10.874,0,0,0-.149,1.159c0,.149-.037.262-.037.411a7.844,7.844,0,0,0-2.878,1.2c-.112-.075-.224-.187-.336-.262-.3-.224-.6-.486-.934-.71l-1.757,1.757a8.776,8.776,0,0,0,.71.934c.075.112.187.224.262.336a7.844,7.844,0,0,0-1.2,2.878c-.149,0-.262.037-.411.037-.374.037-.747.112-1.159.149v2.5c.374.075.747.112,1.159.187.149,0,.262.037.411.037a4.974,4.974,0,0,0,.374,1.271h4.223a4.434,4.434,0,0,1-.6-.86,2.893,2.893,0,0,1-.262-.6,4.414,4.414,0,0,1,0-2.541,4.328,4.328,0,0,1,2.056-2.392,2.893,2.893,0,0,1,.6-.262,4.414,4.414,0,0,1,2.541,0,4.153,4.153,0,0,1,.6.262,3.97,3.97,0,0,1,1.794,1.794,2.893,2.893,0,0,1,.262.6,3.614,3.614,0,0,1,.187,1.271,4.746,4.746,0,0,1-.187,1.271c-.075.187-.149.411-.224.6a3.532,3.532,0,0,1-.6.86h4.223a12.608,12.608,0,0,0,.374-1.271c.149,0,.262-.037.411-.037.374-.037.747-.112,1.159-.187v-2.5c-.374-.075-.785-.112-1.159-.187A2.636,2.636,0,0,1,53.173,51.488Z" transform="translate(18.938 29.2)" fill="#383e47"/>
+      </g>
+      <g id="Group_95" data-name="Group 95" transform="translate(-146 -218)">
+        <g id="Group_68" data-name="Group 68" transform="translate(5 62)">
+          <g id="Group_25" data-name="Group 25" transform="translate(233 191.737)">
+            <rect id="Rectangle_7" data-name="Rectangle 7" width="15.5" height="2" rx="1" transform="translate(0 5)" fill="#383e47"/>
+            <rect id="Rectangle_8" data-name="Rectangle 8" width="15.5" height="2" rx="1" transform="translate(0 10)" fill="#383e47"/>
+            <rect id="Rectangle_39" data-name="Rectangle 39" width="15.5" height="2" rx="1" fill="#383e47"/>
+          </g>
+        </g>
+        <g id="Group_69" data-name="Group 69" transform="translate(5 44.892)">
+          <rect id="Rectangle_6" data-name="Rectangle 6" width="36" height="2" rx="1" transform="translate(233 187.108)" fill="#383e47"/>
+        </g>
+        <path id="Path_21" data-name="Path 21" d="M3906.453,2277.34h33.529a1.121,1.121,0,0,1,.985,1.219v7.313a1.121,1.121,0,0,1-.985,1.219h-33.529a1.121,1.121,0,0,1-.987-1.219v-7.312A1.122,1.122,0,0,1,3906.453,2277.34Z" transform="translate(-3666.967 -2038.84)" fill="none" stroke="#383e47" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

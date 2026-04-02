@@ -1,0 +1,57 @@
+.icon-wrapper {
+  $block: &;
+
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    color: var(--custom-color, var(--icon-color));
+    transition: transform 0.3s;
+
+    svg {
+      width: auto;
+      height: 1.2rem;
+      fill: var(--custom-color, var(--icon-color));
+    }
+  }
+
+  a.icon {
+    @include hover-state {
+      color: var(--custom-hover-color, var(--icon-hover-color));
+      transform: scale(1.1);
+
+      svg {
+        fill: var(--custom-hover-color, var(--icon-hover-color));
+      }
+    }
+  }
+
+  &--enclosed {
+    .icon {
+      width: 36px;
+      height: 36px;
+      background-color: var(--custom-bg-color, var(--icon-enclosed-bg-color));
+      border: var(--custom-border, var(--icon-enclosed-border));
+      border-radius: var(--custom-radius, var(--icon-enclosed-radius));
+      color: var(--custom-color, var(--icon-enclosed-color));
+
+      svg {
+        fill: var(--custom-color, var(--icon-enclosed-color));
+        max-width: 60%;
+      }
+    }
+
+    a.icon {
+      @include hover-state {
+        background-color: var(--custom-bg-hover-color, var(--icon-enclosed-bg-hover-color));
+        border-color: var(--custom-border-hover-color, var(--icon-enclosed-border-hover-color));
+        color: var(--custom-color-hover, var(--icon-enclosed-hover-color));
+
+        svg {
+          fill: var(--custom-color-hover, var(--icon-enclosed-hover-color));
+        }
+      }
+    }
+  }
+}

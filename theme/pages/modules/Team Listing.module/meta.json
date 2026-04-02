@@ -1,0 +1,18 @@
+{
+  "global": false,
+  "host_template_types": [
+    "PAGE",
+    "BLOG_POST",
+    "BLOG_LISTING"
+  ],
+  "icon": "../../../assets/icons/modules/team-listing.svg",
+  "label": "Team Listing",
+  "smart_type": "NOT_SMART",
+  "is_available_for_new_content": true,
+  "inline_help_text": "List out team members with their name, title, social links, and profile image.",
+  "js_assets": [
+    {
+      "path": "../../../assets/vue-components/LinkNav.js"
+    }
+  ]
+}

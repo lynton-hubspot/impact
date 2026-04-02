@@ -1,0 +1,10 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/modules.html' as modules %}
+
+{% call modules.module_wrapper(module, "theme-image") %}
+  {% if module.link.url.href %}
+    {{ fields.link_field(module.link, fields.image_field(module.image, args={animation: module.styles.animation})) }}
+  {% else %}
+    {{ fields.image_field(module.image, args={animation: module.styles.image.animation}) }}
+  {% endif %}
+{% endcall %}

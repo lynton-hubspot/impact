@@ -1,0 +1,41 @@
+@use "sass:map";
+
+// These are used for .container elements, which are your generic centered content blocks of a particular width. "base" is the default, everything else will
+// be used as a modifier. You can also use these with the center-container() mixin.
+$containers: (
+  tiny: 680px,
+  small: 940px,
+  base: 1175px,
+  large: 1270px,
+  full: 1920px
+);
+
+// For use in the bp() mixin. These will define the media queries you use repeatedly. "mobile", "tablet", "desktop", and "large" all match HubSpot's grid system.
+// Remember that you usually want to use these mobile first (where it makes sense to do so) - the default is the smaller size, and your media queries
+// layer styles for larger screens on top.
+$breakpoints: (
+  mobile: 600px,
+  tablet: 801px,
+  tablet-portrait: 801px,
+  tablet-landscape: 1024px,
+  desktop: 1280px,
+  large: 1440px,
+  container: map.get($containers, base),
+  menu-break: 1120px
+);
+
+// Use these to keep your layers straight when using z-index.
+$layers: (
+  behind: -50,
+  base: 0,
+  lower: 10,
+  middle: 50,
+  top: 100,
+  below-header: 150,
+  header: 200,
+  above-header: 250
+);
+
+// Make sure to set the portal ID to your current project! This is required to use the file() function.
+$portal-id: 74005;
+$theme-slug: 'impact';

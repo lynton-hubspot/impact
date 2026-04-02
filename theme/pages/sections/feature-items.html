@@ -1,0 +1,72 @@
+<!--
+  templateType: section
+  label: Featured Items
+  description: "Set of 6 featured items."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/featured-items.png
+-->
+
+{% dnd_section max_width="1175", padding={'top': 60, 'bottom': 60} %}
+  {% dnd_module path="../modules/Feature Items",
+    heading={
+      "heading": "Our Values"
+    },
+    content=[
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Core Value",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/hands-icon.svg') }}"
+        },
+        "title": "Core Value",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Core Value",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/hands-icon.svg') }}"
+        },
+        "title": "Core Value",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/ocean-icon.svg') }}"
+        },
+        "title": "Core Value",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": false
+      },
+      {
+        "icon_type": "custom",
+        "custom_icon": {
+          "src": "{{ get_asset_url('../../assets/images/hands-icon.svg') }}"
+        },
+        "title": "Core Value",
+        "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing. Aliquam tincidunt mauris risus.",
+        "add_cta": false
+      }
+    ]
+  %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

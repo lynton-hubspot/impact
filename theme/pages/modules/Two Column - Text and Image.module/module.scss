@@ -1,0 +1,17 @@
+@import "src/scss/mixins/responsive";
+
+.two-column {
+  --gutter: 145px;
+
+  .goal-progress {
+    margin-top: 35px;
+  }
+
+  .theme-image {
+    img {
+      @include bp(tablet-landscape) {
+        max-width: calc((100vw / 2) - 10%);
+      }
+    }
+  }
+}

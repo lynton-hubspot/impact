@@ -1,0 +1,66 @@
+{% import '../../macros/utility.html' as utility %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{% call components.styles([module.styles.logos.height_desktop, module.styles.logos.height_mobile]) %}
+  .logos__item {
+    {{ fields.variable(module.styles.logos.height_mobile, module.styles.logos.height_mobile~"px", "mobile-height") }}
+    {{ fields.variable(module.styles.logos.height_desktop, module.styles.logos.height_desktop~"px", "desktop-height") }}
+  }
+{% endcall %}
+
+{% set classes = utility.set_classes([
+  {
+    "class": "placement--"~module.layout.placement,
+    "setting": module.layout.placement
+  },
+  {
+    "class": "placement-mobile--"~module.layout.mobile_placement,
+    "setting": module.layout.mobile_placement
+  },
+  {
+    "class": "vertical-align--"~module.layout.vertical_alignment,
+    "setting": module.layout.vertical_alignment
+  }
+]) %}
+
+{% call modules.module_wrapper(module, "hero") %}
+  <div class="container row-fluid row-custom {{ classes }}">
+    {% set media_animation = "animate animate--fade-"~module.styles.media.animation if (module.styles.media.animation && module.styles.media.animation != 'none') %}
+
+    <div class="hero__media widget-span span6">
+      {{ modules.media(module.media, animation = media_animation) }}
+    </div>
+
+    <div class="hero__text widget-span span6">
+      {% if module.text.add_logo %}
+        {% logo
+          override_inherited_src="{{ module.text.logo.override_inherited_src }}"
+          src="{{ module.text.logo.src }}"
+          alt="{{ module.text.logo.alt }}"
+          width="{{ module.text.logo.width }}"
+          height="{{ module.text.logo.height }}"
+          loading="{{ loadingAttr }}"
+          suppress_company_name="{{ module.text.logo.suppress_company_name }}"
+        %}
+      {% endif %}
+
+      {% if module.text.add_progress %}
+        {{ modules.theme_text(module.text, module.styles.text, progress = module.text.progress) }}
+      {% else %}
+        {{ modules.theme_text(module.text, module.styles.text) }}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container row_fluid">
+    {{ modules.logos(module.logos_section, module.layout.logos, module.styles.text.dark_mode )}}
+  </div>
+
+  {% if module.down_arrow.target %}
+    <a href="#{{ module.down_arrow.target }}" class="hero__down">
+      {{ components.inline_svg("down-arrow") }}
+    </a>
+  {% endif %}
+{% endcall %}

@@ -1,0 +1,104 @@
+<!--
+  templateType: "global_partial"
+  isAvailableForNewContent: false
+  label: Website Footer
+-->
+
+<footer class="site-footer">
+  {% dnd_area 'footer_dnd_main' label='Footer Main'%}
+    {% dnd_section padding={'top': 45},  vertical_alignment='MIDDLE' %}
+      {% dnd_column width=2 %}
+        {% dnd_row %}
+          {% dnd_module "Logo" path="@hubspot/logo", img={"height": 40} %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=8, offset=2 %}
+        {% dnd_row %}
+          {% dnd_module path="@hubspot/simple_menu", label="Links Column 1", orientation="horizontal", horizontal_alignment="CENTER", menu_tree=[
+              {
+                "isPublished" : false,
+                "pageLinkId" : null,
+                "pageLinkName" : null,
+                "isDeleted" : null,
+                "categoryId" : null,
+                "subCategory" : null,
+                "contentType" : null,
+                "state" : null,
+                "linkLabel" : "Our Movement",
+                "linkUrl" : "https://www.example.com",
+                "linkParams" : null,
+                "linkTarget" : null,
+                "type" : "URL_LINK" 
+              },
+              {
+                "isPublished" : false,
+                "pageLinkId" : null,
+                "pageLinkName" : null,
+                "isDeleted" : null,
+                "categoryId" : null,
+                "subCategory" : null,
+                "contentType" : null,
+                "state" : null,
+                "linkLabel" : "About Us",
+                "linkUrl" : "https://www.example.com",
+                "linkParams" : null,
+                "linkTarget" : null,
+                "type" : "URL_LINK"
+              },
+              {
+                "isPublished" : false,
+                "pageLinkId" : null,
+                "pageLinkName" : null,
+                "isDeleted" : null,
+                "categoryId" : null,
+                "subCategory" : null,
+                "contentType" : null,
+                "state" : null,
+                "linkLabel" : "Blog",
+                "linkUrl" : "https://www.example.com",
+                "linkParams" : null,
+                "linkTarget" : null,
+                "type" : "URL_LINK"
+              },
+              {
+                "isPublished" : false,
+                "pageLinkId" : null,
+                "pageLinkName" : null,
+                "isDeleted" : null,
+                "categoryId" : null,
+                "subCategory" : null,
+                "contentType" : null,
+                "state" : null,
+                "linkLabel" : "Contact Us",
+                "linkUrl" : "https://www.example.com",
+                "linkParams" : null,
+                "linkTarget" : null,
+                "type" : "URL_LINK"
+              }
+            ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=2, offset=10 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Social Follow", label="Social Follow", horizontal_alignment="RIGHT" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 45, 'bottom': 45} %}
+        {% dnd_module
+          path='@hubspot/rich_text',
+          label='Copyright'
+        %}
+          {% module_attribute 'html' %}
+            <p style="text-align: center;">©Lynton. All rights reserved. <a href="https://www.example.com">Legal Notice</a> | <a href="https://www.example.com">Privacy Policy</a> | <a href="https://www.example.com">Site Map</a><br>♥ Made with Care by HubSpot Experts</p>
+          {% end_module_attribute %}
+        {% end_dnd_module %}
+      {# End copyright #}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+</footer>
